@@ -272,8 +272,15 @@ export class GeoMindMap {
     this.map.addControl(new ml.NavigationControl({ showCompass: true, visualizePitch: true }), 'bottom-right');
 
     let styleErrShown = false;
+    this._styleLoaded = false;
+    this._fellBack = false;
+    // If the vector style never finishes loading, switch to the raster backup.
+    this._loadTimer = setTimeout(() => { if (!this._styleLoaded) this._useRasterFallback('timeout'); }, 10000);
     this.map.on('error', (ev) => {
       const status = ev && ev.error && ev.error.status;
+      if (!this._styleLoaded && (status === 401 || status === 403 || status === 404 || /style|Failed to fetch|NetworkError/i.test(String((ev && ev.error && ev.error.message) || '')))) {
+        this._useRasterFallback('error ' + (status || 'network'));
+      }
       if (status === 401 || status === 403) {
         if (!styleErrShown) { styleErrShown = true; this._showToast('Map style was refused (401/403). The CARTO key may be invalid or not allowed for this domain.', 9000); }
       } else if (!styleErrShown && ev && ev.error && /style|Failed to fetch|NetworkError/i.test(String(ev.error.message || ev.error))) {
@@ -283,12 +290,31 @@ export class GeoMindMap {
     });
     this.map.on('click', (ev) => this._onMapClick(ev));
     this.map.on('load', () => {
+      this._styleLoaded = true; clearTimeout(this._loadTimer);
       // Re-apply projection after the style (re)loads. Style loads reset it in some builds.
       this._applyProjection();
       this._emit('ready');
     });
     this.map.on('style.load', () => this._applyProjection());
     return this;
+  }
+
+  /** Swap to the raster backup style once. Keeps camera, marker, selection and 2D/3D mode. */
+  _useRasterFallback(reason) {
+    const st = this.cfg.style;
+    if (this._fellBack || !this.map || !st || !st.rasterFallback) return;
+    this._fellBack = true;
+    clearTimeout(this._loadTimer);
+    const key = st.cartoKey ? '?key=' + encodeURIComponent(st.cartoKey) : '';
+    try {
+      this.map.setStyle({
+        version: 8,
+        sources: { base: { type: 'raster', tiles: [st.rasterFallback + key], tileSize: 256, maxzoom: 18, attribution: this.cfg.attribution } },
+        layers: [{ id: 'base', type: 'raster', source: 'base' }]
+      });
+      this._showToast('Using backup map style (' + reason + ').', 6000);
+      this._emit('fallback', reason);
+    } catch (err) { this._emit('error', 'fallback', err); }
   }
 
   // -------------------------------------------------- 2D / 3D switching
@@ -442,7 +468,7 @@ export class GeoMindMap {
     this._destroyed = true;
     if (this._revAbort) this._revAbort.abort();
     if (this._searchAbort) this._searchAbort.abort();
-    clearTimeout(this._toastT);
+    clearTimeout(this._toastT); clearTimeout(this._loadTimer);
     if (this.map) { try { this.map.remove(); } catch (e) { /* ignore */ } this.map = null; }
     this.container.innerHTML = '';
   }

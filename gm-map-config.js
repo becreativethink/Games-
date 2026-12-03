@@ -28,6 +28,8 @@ export const GM_MAP_CONFIG = {
     provider: 'carto',
     cartoStyle: 'dark-matter-gl-style', // or 'positron-gl-style' | 'voyager-gl-style'
     cartoKey: 'cb1_5j62_1_d91e51f3a63c90d1629c1292',
+    // Backup used automatically if the vector style above is refused or does not load (raster tiles, same CARTO key).
+    rasterFallback: 'https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png',
     url: '' // if set, overrides everything above (any MapLibre style.json URL)
   },
 

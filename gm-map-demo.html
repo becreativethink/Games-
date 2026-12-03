@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>GeoMind Map Engine - Demo</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0f17;color:#e6edf6;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:10px 14px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{color:#00d4a0}
+nav button{background:#16202f;color:#e6edf6;border:1px solid #2a3547;border-radius:8px;padding:8px 12px;cursor:pointer}
+nav button[aria-pressed=true]{background:#00d4a0;color:#04120d}
+#single{height:calc(100% - 100px)}
+#cmp{display:none;height:calc(100% - 100px);grid-template-columns:1fr 1fr;gap:6px;padding:0 6px}
+#cmp>div{min-height:260px}
+@media(max-width:700px){#cmp{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}
+#log{font:12px ui-monospace,monospace;color:#9fb0c6;padding:6px 14px;height:40px;overflow:auto;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header><b>GeoMind map engine demo</b>
+<nav><button id="tabS" aria-pressed="true">Single map</button> <button id="tabC" aria-pressed="false">Compare A / B</button> <button id="cmpBtn" disabled>Compare (needs A and B)</button></nav></header>
+<div id="single"></div>
+<div id="cmp"><div id="mapA"></div><div id="mapB"></div></div>
+<div id="log">events appear here</div>
+<script type="module">
+import { GeoMindMap, LocationStore } from './gm-map-engine.js';
+const log = (m) => { const l = document.getElementById('log'); l.textContent = m + '\n' + l.textContent.slice(0, 600); };
+
+const single = new GeoMindMap(document.getElementById('single'), { slot: 'single' });
+single.on('locationchange', (l, s) => log('single ' + s + ' ' + (l ? l.latitude.toFixed(3) + ',' + l.longitude.toFixed(3) + ' ' + l.country : 'cleared')));
+single.on('sendreport', (l) => log('SEND REPORT pressed -> ' + JSON.stringify(l)));   // <- hook your existing report code here
+
+let a, b, store;
+function startCompare() {
+  if (a) return;
+  store = new LocationStore(() => { document.getElementById('cmpBtn').disabled = !store.bothReady(); });
+  a = new GeoMindMap(document.getElementById('mapA'), { slot: 'A', store, sendButton: false });
+  b = new GeoMindMap(document.getElementById('mapB'), { slot: 'B', store, sendButton: false });
+}
+document.getElementById('cmpBtn').onclick = () => log('COMPARE A=' + JSON.stringify(store.get('A')) + '\nB=' + JSON.stringify(store.get('B')));
+const tabS = document.getElementById('tabS'), tabC = document.getElementById('tabC');
+tabS.onclick = () => { tabS.setAttribute('aria-pressed', 'true'); tabC.setAttribute('aria-pressed', 'false'); document.getElementById('single').style.display = 'block'; document.getElementById('cmp').style.display = 'none'; single.resize(); };
+tabC.onclick = () => { startCompare(); tabC.setAttribute('aria-pressed', 'true'); tabS.setAttribute('aria-pressed', 'false'); document.getElementById('single').style.display = 'none'; document.getElementById('cmp').style.display = 'grid'; setTimeout(() => { a.resize(); b.resize(); }, 50); };
+window.__gm = { single, get a() { return a; }, get b() { return b; } };
+</script>
+</body>
+</html>

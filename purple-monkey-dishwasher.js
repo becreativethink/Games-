@@ -1,7 +1,7 @@
 import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // src/App.tsx : Student Portal (/student), Teacher Portal (/teacher), Admin Portal (/admin)
-import { createContext, useCallback, useContext, useEffect, useState, } from "react";
-import { CalendarDays, CheckCircle2, ClipboardList, Download, FileText, GraduationCap, Image as ImageIcon, KeyRound, LayoutDashboard, Loader2, LogOut, Menu, Plus, Search, ShieldCheck, Upload, User, UserCog, Users, X, } from "lucide-react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, } from "react";
+import { Building2, CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, ClipboardList, Download, FileText, GraduationCap, Image as ImageIcon, KeyRound, LayoutDashboard, Loader2, LogOut, Menu, Plus, Search, ShieldCheck, Upload, User, UserCog, Users, X, } from "lucide-react";
 const ROWS = [
     ["app", "School Activity & Leave Portal", "ਸਕੂਲ ਗਤੀਵਿਧੀ ਅਤੇ ਛੁੱਟੀ ਪੋਰਟਲ", "School Activity & Leave Portal"],
     ["student", "Student", "ਵਿਦਿਆਰਥੀ", "Student"],
@@ -110,6 +110,35 @@ const ROWS = [
     ["add_staff", "Add teacher / admin", "ਅਧਿਆਪਕ / ਐਡਮਿਨ ਜੋੜੋ", "Teacher / admin add karo"],
     ["saved", "Saved.", "ਸੇਵ ਹੋ ਗਿਆ।", "Save ho gaya."],
     ["loading", "Loading…", "ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…", "Load ho raha hai…"],
+    ["school", "School", "ਸਕੂਲ", "School"],
+    ["schools", "Schools", "ਸਕੂਲ", "Schools"],
+    ["classes", "Classes", "ਜਮਾਤਾਂ", "Classes"],
+    ["schools_classes", "Schools & classes", "ਸਕੂਲ ਅਤੇ ਜਮਾਤਾਂ", "Schools aur classes"],
+    ["select_school", "Select school", "ਸਕੂਲ ਚੁਣੋ", "School chuno"],
+    ["select_class", "Select class", "ਜਮਾਤ ਚੁਣੋ", "Class chuno"],
+    ["all_schools", "All schools", "ਸਾਰੇ ਸਕੂਲ", "Saare schools"],
+    ["all_classes", "All classes", "ਸਾਰੀਆਂ ਜਮਾਤਾਂ", "Saari classes"],
+    ["class_name", "Class (example: 11th)", "ਜਮਾਤ (ਜਿਵੇਂ 11ਵੀਂ)", "Class (jaise 11th)"],
+    ["section_name", "Section (example: Q)", "ਸੈਕਸ਼ਨ (ਜਿਵੇਂ Q)", "Section (jaise Q)"],
+    ["school_name", "School name", "ਸਕੂਲ ਦਾ ਨਾਮ", "School ka naam"],
+    ["add_school", "Add school", "ਸਕੂਲ ਜੋੜੋ", "School add karo"],
+    ["add_class", "Add class", "ਜਮਾਤ ਜੋੜੋ", "Class add karo"],
+    ["rename", "Rename", "ਨਾਮ ਬਦਲੋ", "Naam badlo"],
+    ["students_n", "students", "ਵਿਦਿਆਰਥੀ", "students"],
+    ["teachers_n", "teachers", "ਅਧਿਆਪਕ", "teachers"],
+    ["assign_classes", "Classes this teacher can access", "ਇਸ ਅਧਿਆਪਕ ਦੀਆਂ ਜਮਾਤਾਂ", "Is teacher ki classes"],
+    ["edit_access", "Edit access", "ਪਹੁੰਚ ਬਦਲੋ", "Access badlo"],
+    ["no_class_access", "No class is assigned to you yet. Please ask the admin.", "ਤੁਹਾਨੂੰ ਅਜੇ ਕੋਈ ਜਮਾਤ ਨਹੀਂ ਦਿੱਤੀ ਗਈ। ਐਡਮਿਨ ਨੂੰ ਕਹੋ।", "Aapko abhi koi class nahi mili. Admin se kaho."],
+    ["pick_class", "Please choose a class.", "ਕਿਰਪਾ ਕਰਕੇ ਜਮਾਤ ਚੁਣੋ।", "Pehle class chuno."],
+    ["today", "Today", "ਅੱਜ", "Aaj"],
+    ["apps_on", "applications on", "ਅਰਜ਼ੀਆਂ", "applications"],
+    ["no_leaves_day", "No leave applications on this date.", "ਇਸ ਮਿਤੀ 'ਤੇ ਕੋਈ ਛੁੱਟੀ ਦੀ ਅਰਜ਼ੀ ਨਹੀਂ।", "Is date par koi leave application nahi."],
+    ["send_to", "Send to classes", "ਇਹਨਾਂ ਜਮਾਤਾਂ ਲਈ", "In classes ke liye"],
+    ["tot_schools", "Schools", "ਸਕੂਲ", "Schools"],
+    ["tot_classes", "Classes", "ਜਮਾਤਾਂ", "Classes"],
+    ["pick_one_class", "Choose at least one class.", "ਘੱਟੋ-ਘੱਟ ਇੱਕ ਜਮਾਤ ਚੁਣੋ।", "Kam se kam ek class chuno."],
+    ["locked", "Includes other classes (view only)", "ਹੋਰ ਜਮਾਤਾਂ ਵੀ ਸ਼ਾਮਲ (ਸਿਰਫ਼ ਵੇਖੋ)", "Dusri classes bhi shamil (sirf dekho)"],
+    ["no_classes_yet", "No classes yet.", "ਅਜੇ ਕੋਈ ਜਮਾਤ ਨਹੀਂ।", "Abhi koi class nahi."],
 ];
 const DICT = { en: {}, pa: {}, hi: {} };
 for (const [k, en, pa, hi] of ROWS) {
@@ -426,21 +455,46 @@ function StudentApp() {
     if (me.must_change_password)
         return _jsx(ChangePassword, { role: "student", forced: true, onDone: loadMe });
     const tabs = [["activities", ClipboardList, t("activities")], ["leave", CalendarDays, t("leave")], ["profile", User, t("profile")]];
-    return (_jsxs("div", { className: "min-h-screen bg-slate-50 pb-24", children: [_jsx("header", { className: "sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur", children: _jsxs("div", { className: "mx-auto flex max-w-2xl items-center gap-3 px-4 py-3", children: [_jsx(Avatar, { url: me.photo_url, name: me.student_name }), _jsxs("div", { className: "min-w-0 flex-1", children: [_jsx("p", { className: "truncate text-sm font-semibold text-[#0f2a5c]", children: me.student_name }), _jsxs("p", { className: "text-xs text-slate-500", children: [me.classes.class_name, " ", me.classes.section, " \u00B7 ", t("roll"), " ", me.roll_number] })] }), _jsx(LangSwitch, {})] }) }), _jsxs("main", { className: "mx-auto max-w-2xl space-y-4 px-4 py-4", children: [tab === "activities" && _jsx(ActivitiesTab, {}), tab === "leave" && _jsx(LeaveTab, { me: me }), tab === "profile" && _jsx(ProfileTab, { me: me, onChanged: loadMe })] }), _jsx("nav", { className: "fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white", children: _jsx("div", { className: "mx-auto grid max-w-2xl grid-cols-3", children: tabs.map(([id, Icon, label]) => (_jsxs("button", { onClick: () => setTab(id), className: `flex flex-col items-center gap-1 py-3 text-xs font-medium ${tab === id ? "text-[#0f2a5c]" : "text-slate-400"}`, children: [_jsx(Icon, { className: "h-6 w-6" }), label] }, id))) }) })] }));
+    return (_jsxs("div", { className: "min-h-screen bg-slate-50 pb-24", children: [_jsx("header", { className: "sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur", children: _jsxs("div", { className: "mx-auto flex max-w-2xl items-center gap-3 px-4 py-3", children: [_jsx(Avatar, { url: me.photo_url, name: me.student_name }), _jsxs("div", { className: "min-w-0 flex-1", children: [_jsx("p", { className: "truncate text-sm font-semibold text-[#0f2a5c]", children: me.student_name }), _jsxs("p", { className: "text-xs text-slate-500", children: [me.classes.schools?.name ? me.classes.schools.name + " · " : "", me.classes.class_name, " ", me.classes.section, " \u00B7 ", t("roll"), " ", me.roll_number] })] }), _jsx(LangSwitch, {})] }) }), _jsxs("main", { className: "mx-auto max-w-2xl space-y-4 px-4 py-4", children: [tab === "activities" && _jsx(ActivitiesTab, {}), tab === "leave" && _jsx(LeaveTab, { me: me }), tab === "profile" && _jsx(ProfileTab, { me: me, onChanged: loadMe })] }), _jsx("nav", { className: "fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white", children: _jsx("div", { className: "mx-auto grid max-w-2xl grid-cols-3", children: tabs.map(([id, Icon, label]) => (_jsxs("button", { onClick: () => setTab(id), className: `flex flex-col items-center gap-1 py-3 text-xs font-medium ${tab === id ? "text-[#0f2a5c]" : "text-slate-400"}`, children: [_jsx(Icon, { className: "h-6 w-6" }), label] }, id))) }) })] }));
 }
 function StudentLogin({ onDone }) {
     const { t } = useT();
+    const dir = useLoad(() => api("directory", {}, "student"), []);
+    const [schoolId, setSchoolId] = useState(localStorage.getItem("sp_last_school") ?? "");
+    const [classId, setClassId] = useState(localStorage.getItem("sp_last_class") ?? "");
     const [roll, setRoll] = useState(localStorage.getItem("sp_last_roll") ?? ""), [pw, setPw] = useState("");
     const [first, setFirst] = useState(false), [epid, setEpid] = useState(""), [dob, setDob] = useState("");
     const [busy, setBusy] = useState(false), [err, setErr] = useState("");
+    const schools = dir.data?.schools ?? [];
+    const classes = schools.find((x) => x.id === schoolId)?.classes ?? [];
+    useEffect(() => {
+        if (!schools.length)
+            return;
+        let sid = schoolId;
+        if (!schools.some((x) => x.id === sid))
+            sid = schools.length === 1 ? schools[0].id : "";
+        if (sid !== schoolId)
+            setSchoolId(sid);
+        const cl = schools.find((x) => x.id === sid)?.classes ?? [];
+        let cid = classId;
+        if (!cl.some((x) => x.id === cid))
+            cid = cl.length === 1 ? cl[0].id : "";
+        if (cid !== classId)
+            setClassId(cid);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [dir.data, schoolId]);
     const go = async (e) => {
         e.preventDefault();
-        setBusy(true);
         setErr("");
+        if (!classId)
+            return setErr(t("pick_class"));
+        setBusy(true);
         try {
-            const r = await api("login_student", { roll_number: roll, password: pw, ...(first ? { e_punjab_id: epid, dob } : {}) }, "student");
+            const r = await api("login_student", { class_id: classId, roll_number: roll, password: pw, ...(first ? { e_punjab_id: epid, dob } : {}) }, "student");
             localStorage.setItem(TOKEN_KEY.student, r.token);
             localStorage.setItem("sp_last_roll", roll);
+            localStorage.setItem("sp_last_school", schoolId);
+            localStorage.setItem("sp_last_class", classId);
             onDone();
         }
         catch (x) {
@@ -450,7 +504,7 @@ function StudentLogin({ onDone }) {
             setBusy(false);
         }
     };
-    return (_jsx(AuthShell, { title: t("student"), sub: t("app"), children: _jsxs("form", { onSubmit: go, className: "space-y-4", children: [_jsx(Field, { label: t("roll"), children: _jsx("input", { className: inp, inputMode: "numeric", value: roll, onChange: (e) => setRoll(e.target.value), required: true }) }), _jsx(Field, { label: t("password"), children: _jsx("input", { type: "password", className: inp, value: pw, onChange: (e) => setPw(e.target.value), autoComplete: "current-password", required: true }) }), _jsxs("label", { className: "flex items-center gap-2 text-sm text-slate-700", children: [_jsx("input", { type: "checkbox", checked: first, onChange: (e) => setFirst(e.target.checked), className: "h-4 w-4" }), t("first_time")] }), first && (_jsxs("div", { className: "space-y-4 rounded-xl bg-blue-50 p-3", children: [_jsx("p", { className: "text-xs text-blue-900", children: t("first_help") }), _jsx(Field, { label: t("epid"), children: _jsx("input", { className: inp, value: epid, onChange: (e) => setEpid(e.target.value) }) }), _jsx(Field, { label: t("dob"), children: _jsx("input", { type: "date", className: inp, value: dob, onChange: (e) => setDob(e.target.value) }) })] })), _jsx(Err, { msg: err }), _jsx(Btn, { type: "submit", busy: busy, className: "w-full py-4 text-base", children: t("login") })] }) }));
+    return (_jsx(AuthShell, { title: t("student"), sub: t("app"), children: dir.loading && !dir.data ? _jsx(Spinner, {}) : dir.err ? _jsx(ErrorBox, { msg: dir.err, retry: dir.reload }) : (_jsxs("form", { onSubmit: go, className: "space-y-4", children: [_jsx(Field, { label: t("school"), children: _jsxs("select", { className: inp, value: schoolId, onChange: (e) => { setSchoolId(e.target.value); setClassId(""); }, required: true, children: [_jsx("option", { value: "", children: t("select_school") }), schools.map((x) => _jsx("option", { value: x.id, children: x.name }, x.id))] }) }), _jsx(Field, { label: t("class"), children: _jsxs("select", { className: inp, value: classId, onChange: (e) => setClassId(e.target.value), required: true, disabled: !schoolId, children: [_jsx("option", { value: "", children: t("select_class") }), classes.map((x) => _jsxs("option", { value: x.id, children: [x.class_name, " ", x.section] }, x.id))] }) }), _jsx(Field, { label: t("roll"), children: _jsx("input", { className: inp, inputMode: "numeric", value: roll, onChange: (e) => setRoll(e.target.value), required: true }) }), _jsx(Field, { label: t("password"), children: _jsx("input", { type: "password", className: inp, value: pw, onChange: (e) => setPw(e.target.value), autoComplete: "current-password", required: true }) }), _jsxs("label", { className: "flex items-center gap-2 text-sm text-slate-700", children: [_jsx("input", { type: "checkbox", checked: first, onChange: (e) => setFirst(e.target.checked), className: "h-4 w-4" }), t("first_time")] }), first && (_jsxs("div", { className: "space-y-4 rounded-xl bg-blue-50 p-3", children: [_jsx("p", { className: "text-xs text-blue-900", children: t("first_help") }), _jsx(Field, { label: t("epid"), children: _jsx("input", { className: inp, value: epid, onChange: (e) => setEpid(e.target.value) }) }), _jsx(Field, { label: t("dob"), children: _jsx("input", { type: "date", className: inp, value: dob, onChange: (e) => setDob(e.target.value) }) })] })), _jsx(Err, { msg: err }), _jsx(Btn, { type: "submit", busy: busy, className: "w-full py-4 text-base", children: t("login") })] })) }));
 }
 function ActivitiesTab() {
     const { t } = useT();
@@ -534,7 +588,7 @@ function LeaveTab({ me }) {
         }
     };
     const leaves = hist.data?.leaves ?? [];
-    return (_jsxs(_Fragment, { children: [_jsxs(Card, { children: [_jsx("p", { className: "mb-2 text-xs font-semibold uppercase text-slate-500", children: t("auto_info") }), _jsxs("div", { className: "grid grid-cols-2 gap-2 text-sm", children: [_jsxs("div", { children: [_jsx("span", { className: "text-slate-500", children: t("name") }), _jsx("p", { className: "font-medium", children: me.student_name })] }), _jsxs("div", { children: [_jsx("span", { className: "text-slate-500", children: t("father") }), _jsx("p", { className: "font-medium", children: me.father_name })] }), _jsxs("div", { children: [_jsx("span", { className: "text-slate-500", children: t("class") }), _jsxs("p", { className: "font-medium", children: [me.classes.class_name, " ", me.classes.section] })] }), _jsxs("div", { children: [_jsx("span", { className: "text-slate-500", children: t("roll") }), _jsx("p", { className: "font-medium", children: me.roll_number })] })] })] }), done && (_jsxs("div", { className: "rounded-2xl bg-emerald-50 p-4 text-sm text-emerald-800", children: [_jsxs("p", { className: "flex items-center gap-2 font-semibold", children: [_jsx(CheckCircle2, { className: "h-5 w-5" }), t("done_leave")] }), _jsxs("p", { className: "mt-1", children: [t("app_id"), ": ", _jsxs("b", { children: ["#", String(done.id).slice(0, 8).toUpperCase()] }), " \u00B7 ", fmtDT(done.submitted_at)] })] })), _jsx(Card, { children: _jsxs("form", { onSubmit: go, className: "space-y-4", children: [_jsx(Field, { label: t("subject"), children: _jsx("input", { className: inp, value: f.subject, maxLength: 150, onChange: (e) => setF({ ...f, subject: e.target.value }), required: true, minLength: 3 }) }), _jsxs("div", { className: "grid grid-cols-2 gap-3", children: [_jsx(Field, { label: t("start"), children: _jsx("input", { type: "date", className: inp, value: f.start, onChange: (e) => setF({ ...f, start: e.target.value }), required: true }) }), _jsx(Field, { label: t("end"), children: _jsx("input", { type: "date", className: inp, min: f.start, value: f.end, onChange: (e) => setF({ ...f, end: e.target.value }), required: true }) })] }), _jsx(Field, { label: t("reason"), children: _jsx("textarea", { className: inp, rows: 4, maxLength: 2000, value: f.reason, onChange: (e) => setF({ ...f, reason: e.target.value }), required: true, minLength: 5 }) }), _jsx(FilePick, { label: `${t("attachment")} (${t("optional")})`, hint: t("file_rules"), accept: IMG_PDF.join(","), onPick: pick, file: file, error: ferr }), busy && _jsxs("div", { children: [_jsxs("p", { className: "mb-1 text-xs text-slate-500", children: [t("uploading"), " ", pct, "%"] }), _jsx(Progress, { pct: pct })] }), _jsx(Err, { msg: err }), _jsx(Btn, { type: "submit", busy: busy, className: "w-full py-4 text-base", children: t("submit") })] }) }), _jsx("h2", { className: "pt-2 text-base font-semibold text-[#0f2a5c]", children: t("my_leaves") }), hist.loading && !hist.data ? _jsx(Spinner, {}) : hist.err ? _jsx(ErrorBox, { msg: hist.err, retry: hist.reload }) : !leaves.length ? _jsx(Empty, { text: t("no_leaves") }) : leaves.map((l) => (_jsxs(Card, { children: [_jsxs("div", { className: "flex items-start justify-between gap-2", children: [_jsx("h3", { className: "font-semibold", children: l.subject }), _jsxs("span", { className: "text-xs text-slate-400", children: ["#", String(l.id).slice(0, 8).toUpperCase()] })] }), _jsxs("p", { className: "text-sm text-slate-600", children: [fmtD(l.leave_start_date), " \u2192 ", fmtD(l.leave_end_date)] }), _jsx("p", { className: "mt-1 text-sm text-slate-600", children: l.reason }), _jsxs("p", { className: "mt-2 text-xs text-slate-500", children: [fmtDT(l.submitted_at), l.attachment_url && _jsxs(_Fragment, { children: [" \u00B7 ", _jsx("a", { className: "text-blue-800 underline", href: l.attachment_url, target: "_blank", rel: "noreferrer", children: t("view") })] })] })] }, l.id)))] }));
+    return (_jsxs(_Fragment, { children: [_jsxs(Card, { children: [_jsx("p", { className: "mb-2 text-xs font-semibold uppercase text-slate-500", children: t("auto_info") }), _jsxs("div", { className: "grid grid-cols-2 gap-2 text-sm", children: [_jsxs("div", { children: [_jsx("span", { className: "text-slate-500", children: t("name") }), _jsx("p", { className: "font-medium", children: me.student_name })] }), _jsxs("div", { children: [_jsx("span", { className: "text-slate-500", children: t("father") }), _jsx("p", { className: "font-medium", children: me.father_name })] }), _jsxs("div", { children: [_jsx("span", { className: "text-slate-500", children: t("school") }), _jsx("p", { className: "font-medium", children: me.classes.schools?.name ?? "" })] }), _jsxs("div", { children: [_jsx("span", { className: "text-slate-500", children: t("class") }), _jsxs("p", { className: "font-medium", children: [me.classes.class_name, " ", me.classes.section] })] }), _jsxs("div", { children: [_jsx("span", { className: "text-slate-500", children: t("roll") }), _jsx("p", { className: "font-medium", children: me.roll_number })] })] })] }), done && (_jsxs("div", { className: "rounded-2xl bg-emerald-50 p-4 text-sm text-emerald-800", children: [_jsxs("p", { className: "flex items-center gap-2 font-semibold", children: [_jsx(CheckCircle2, { className: "h-5 w-5" }), t("done_leave")] }), _jsxs("p", { className: "mt-1", children: [t("app_id"), ": ", _jsxs("b", { children: ["#", String(done.id).slice(0, 8).toUpperCase()] }), " \u00B7 ", fmtDT(done.submitted_at)] })] })), _jsx(Card, { children: _jsxs("form", { onSubmit: go, className: "space-y-4", children: [_jsx(Field, { label: t("subject"), children: _jsx("input", { className: inp, value: f.subject, maxLength: 150, onChange: (e) => setF({ ...f, subject: e.target.value }), required: true, minLength: 3 }) }), _jsxs("div", { className: "grid grid-cols-2 gap-3", children: [_jsx(Field, { label: t("start"), children: _jsx("input", { type: "date", className: inp, value: f.start, onChange: (e) => setF({ ...f, start: e.target.value }), required: true }) }), _jsx(Field, { label: t("end"), children: _jsx("input", { type: "date", className: inp, min: f.start, value: f.end, onChange: (e) => setF({ ...f, end: e.target.value }), required: true }) })] }), _jsx(Field, { label: t("reason"), children: _jsx("textarea", { className: inp, rows: 4, maxLength: 2000, value: f.reason, onChange: (e) => setF({ ...f, reason: e.target.value }), required: true, minLength: 5 }) }), _jsx(FilePick, { label: `${t("attachment")} (${t("optional")})`, hint: t("file_rules"), accept: IMG_PDF.join(","), onPick: pick, file: file, error: ferr }), busy && _jsxs("div", { children: [_jsxs("p", { className: "mb-1 text-xs text-slate-500", children: [t("uploading"), " ", pct, "%"] }), _jsx(Progress, { pct: pct })] }), _jsx(Err, { msg: err }), _jsx(Btn, { type: "submit", busy: busy, className: "w-full py-4 text-base", children: t("submit") })] }) }), _jsx("h2", { className: "pt-2 text-base font-semibold text-[#0f2a5c]", children: t("my_leaves") }), hist.loading && !hist.data ? _jsx(Spinner, {}) : hist.err ? _jsx(ErrorBox, { msg: hist.err, retry: hist.reload }) : !leaves.length ? _jsx(Empty, { text: t("no_leaves") }) : leaves.map((l) => (_jsxs(Card, { children: [_jsxs("div", { className: "flex items-start justify-between gap-2", children: [_jsx("h3", { className: "font-semibold", children: l.subject }), _jsxs("span", { className: "text-xs text-slate-400", children: ["#", String(l.id).slice(0, 8).toUpperCase()] })] }), _jsxs("p", { className: "text-sm text-slate-600", children: [fmtD(l.leave_start_date), " \u2192 ", fmtD(l.leave_end_date)] }), _jsx("p", { className: "mt-1 text-sm text-slate-600", children: l.reason }), _jsxs("p", { className: "mt-2 text-xs text-slate-500", children: [fmtDT(l.submitted_at), l.attachment_url && _jsxs(_Fragment, { children: [" \u00B7 ", _jsx("a", { className: "text-blue-800 underline", href: l.attachment_url, target: "_blank", rel: "noreferrer", children: t("view") })] })] })] }, l.id)))] }));
 }
 function ProfileTab({ me, onChanged }) {
     const { t } = useT();
@@ -563,7 +617,7 @@ function ProfileTab({ me, onChanged }) {
             setBusy(false);
         }
     };
-    const rows = [[t("name"), me.student_name], [t("father"), me.father_name], [t("class"), `${me.classes.class_name} ${me.classes.section}`], [t("roll"), String(me.roll_number)], [t("epid"), me.e_punjab_id]];
+    const rows = [[t("name"), me.student_name], [t("father"), me.father_name], [t("school"), me.classes.schools?.name ?? ""], [t("class"), `${me.classes.class_name} ${me.classes.section}`], [t("roll"), String(me.roll_number)], [t("epid"), me.e_punjab_id]];
     return (_jsxs(_Fragment, { children: [_jsxs(Card, { children: [_jsxs("div", { className: "mb-4 flex items-center gap-4", children: [_jsx(Avatar, { url: me.photo_url, name: me.student_name, size: 72 }), _jsxs("div", { children: [_jsx("p", { className: "text-lg font-semibold text-[#0f2a5c]", children: me.student_name }), _jsxs("p", { className: "text-sm text-slate-500", children: [me.classes.class_name, " ", me.classes.section] })] })] }), _jsx("dl", { className: "grid grid-cols-2 gap-3 text-sm", children: rows.map(([k, v]) => (_jsxs("div", { children: [_jsx("dt", { className: "text-slate-500", children: k }), _jsx("dd", { className: "font-medium", children: v })] }, k))) })] }), _jsx(Card, { children: _jsxs("form", { onSubmit: go, className: "space-y-4", children: [_jsx(Field, { label: t("mobile"), children: _jsx("input", { className: inp, inputMode: "numeric", value: mobile, onChange: (e) => setMobile(e.target.value), required: true }) }), _jsx(FilePick, { label: `${t("photo")} (${t("optional")})`, hint: "JPG / PNG / WEBP", accept: IMG.join(","), onPick: pick, file: photo, error: ferr }), busy && photo && _jsx(Progress, { pct: pct }), _jsx(Err, { msg: err }), _jsx(Btn, { type: "submit", busy: busy, className: "w-full", children: t("update_details") })] }) }), _jsx("p", { className: "rounded-xl bg-blue-50 p-3 text-xs text-blue-900", children: t("storage_note") }), _jsxs("div", { className: "flex flex-wrap gap-3", children: [_jsxs(Btn, { variant: "ghost", onClick: () => setShowPw(!showPw), children: [_jsx(KeyRound, { className: "h-4 w-4" }), t("change_pw")] }), _jsxs(Btn, { variant: "ghost", onClick: () => { localStorage.removeItem(TOKEN_KEY.student); location.reload(); }, children: [_jsx(LogOut, { className: "h-4 w-4" }), t("logout")] })] }), showPw && _jsx(ChangePassword, { role: "student", onDone: () => setShowPw(false) })] }));
 }
 /* ========================= TEACHER / ADMIN PORTAL ========================= */
@@ -632,32 +686,61 @@ function AdminSetup({ onDone }) {
     };
     return (_jsx(AuthShell, { title: "First-time admin setup", sub: "Create the first admin account", children: _jsxs("form", { onSubmit: go, className: "space-y-4", children: [_jsx(Field, { label: t("name"), children: _jsx("input", { className: inp, value: f.name, onChange: (e) => setF({ ...f, name: e.target.value }), required: true }) }), _jsx(Field, { label: t("username"), children: _jsx("input", { className: inp, value: f.username, onChange: (e) => setF({ ...f, username: e.target.value }), autoCapitalize: "none", required: true }) }), _jsx(Field, { label: t("password"), hint: "Min 8 characters", children: _jsx("input", { type: "password", className: inp, value: f.password, onChange: (e) => setF({ ...f, password: e.target.value }), required: true, minLength: 8 }) }), _jsx(Field, { label: "Setup key", hint: "The SETUP_KEY secret you set on the server", children: _jsx("input", { type: "password", className: inp, value: f.setup_key, onChange: (e) => setF({ ...f, setup_key: e.target.value }), required: true }) }), _jsx(Err, { msg: err }), _jsx(Btn, { type: "submit", busy: busy, className: "w-full", children: t("save") })] }) }));
 }
+const ScopeCtx = createContext({ me: null, classes: [], schools: [], reload: () => { } });
+const useScope = () => useContext(ScopeCtx);
+const classLabel = (c, withSchool = false) => `${withSchool && c.school_name ? c.school_name + " · " : ""}${c.class_name} ${c.section}`;
+function ScopePicker({ value, onChange }) {
+    const { t } = useT();
+    const { me, classes, schools } = useScope();
+    const isAdmin = me?.role === "admin";
+    const opts = classes.filter((c) => !value.school_id || c.school_id === value.school_id);
+    return (_jsxs(_Fragment, { children: [isAdmin && schools.length > 1 && (_jsx(Field, { label: t("school"), children: _jsxs("select", { className: inp, value: value.school_id, onChange: (e) => onChange({ school_id: e.target.value, class_id: "" }), children: [_jsx("option", { value: "", children: t("all_schools") }), schools.map((x) => _jsx("option", { value: x.id, children: x.name }, x.id))] }) })), classes.length > 1 && (_jsx(Field, { label: t("class"), children: _jsxs("select", { className: inp, value: value.class_id, onChange: (e) => onChange({ ...value, class_id: e.target.value }), children: [_jsx("option", { value: "", children: t("all_classes") }), opts.map((c) => _jsx("option", { value: c.id, children: classLabel(c, isAdmin && !value.school_id && schools.length > 1) }, c.id))] }) }))] }));
+}
+function ClassChecks({ schoolId, picked, setPicked }) {
+    const { t } = useT();
+    const { classes } = useScope();
+    const list = classes.filter((c) => c.school_id === schoolId);
+    if (!schoolId)
+        return _jsx("p", { className: "text-xs text-slate-500", children: t("select_school") });
+    if (!list.length)
+        return _jsx("p", { className: "text-xs text-slate-500", children: t("no_classes_yet") });
+    return (_jsx("div", { className: "space-y-2 rounded-xl bg-slate-50 p-3", children: list.map((c) => (_jsxs("label", { className: "flex items-center gap-2 text-sm", children: [_jsx("input", { type: "checkbox", className: "h-4 w-4", checked: picked.includes(c.id), onChange: () => setPicked(picked.includes(c.id) ? picked.filter((x) => x !== c.id) : [...picked, c.id]) }), c.class_name, " ", c.section] }, c.id))) }));
+}
 function StaffShell({ me, portal, logout }) {
     const { t } = useT();
     const [page, setPage] = useState("dashboard"), [menu, setMenu] = useState(false);
     const isAdmin = me.role === "admin";
+    const sc = useLoad(() => api("my_classes"), []);
     const nav = [
         ["dashboard", LayoutDashboard, t("dashboard")], ["activities", ClipboardList, t("activities")], ["leaves", CalendarDays, t("leaves")],
-        ["submissions", ImageIcon, t("submissions")], ["students", Users, t("students")],
+        ["submissions", ImageIcon, t("submissions")], ["students", Users, t("students")], ["schools", Building2, t("schools_classes")],
         ...(isAdmin ? [["staff", UserCog, t("staff")]] : []), ["password", KeyRound, t("change_pw")],
     ];
-    const sidebar = (_jsxs("div", { className: "flex h-full flex-col bg-[#0f2a5c] p-4 text-white", children: [_jsxs("div", { className: "mb-6 flex items-center gap-3", children: [_jsx("div", { className: "flex h-10 w-10 items-center justify-center rounded-xl bg-white/10", children: _jsx(GraduationCap, { className: "h-6 w-6" }) }), _jsxs("div", { children: [_jsx("p", { className: "text-sm font-bold", children: t(portal) }), _jsx("p", { className: "text-xs text-blue-200", children: me.name })] })] }), _jsx("nav", { className: "flex-1 space-y-1", children: nav.map(([id, Icon, label]) => (_jsxs("button", { onClick: () => { setPage(id); setMenu(false); }, className: `flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium ${page === id ? "bg-white text-[#0f2a5c]" : "text-blue-100 hover:bg-white/10"}`, children: [_jsx(Icon, { className: "h-5 w-5" }), label] }, id))) }), _jsxs("button", { onClick: logout, className: "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-blue-100 hover:bg-white/10", children: [_jsx(LogOut, { className: "h-5 w-5" }), t("logout")] })] }));
-    return (_jsxs("div", { className: "min-h-screen bg-slate-50 lg:pl-64", children: [_jsx("aside", { className: "fixed inset-y-0 left-0 hidden w-64 lg:block", children: sidebar }), menu && _jsx("div", { className: "fixed inset-0 z-40 lg:hidden", onClick: () => setMenu(false), children: _jsx("div", { className: "h-full w-64", onClick: (e) => e.stopPropagation(), children: sidebar }) }), _jsxs("header", { className: "sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3", children: [_jsx("button", { className: "rounded-lg p-1 lg:hidden", onClick: () => setMenu(true), "aria-label": "menu", children: _jsx(Menu, { className: "h-6 w-6" }) }), _jsx("h1", { className: "text-base font-semibold text-[#0f2a5c]", children: nav.find((n) => n[0] === page)?.[2] }), _jsx(LangSwitch, {})] }), _jsxs("main", { className: "mx-auto max-w-6xl space-y-4 p-4", children: [page === "dashboard" && _jsx(DashboardPage, {}), page === "activities" && _jsx(ActivitiesAdmin, {}), page === "leaves" && _jsx(LeavesPage, {}), page === "submissions" && _jsx(SubmissionsPage, {}), page === "students" && _jsx(StudentsPage, { isAdmin: isAdmin }), page === "staff" && isAdmin && _jsx(StaffPage, {}), page === "password" && _jsx(ChangePassword, { role: "staff", onDone: () => { } })] })] }));
+    const ctx = { me, classes: sc.data?.classes ?? [], schools: sc.data?.schools ?? [], reload: sc.reload };
+    const sidebar = (_jsxs("div", { className: "flex h-full flex-col bg-[#0f2a5c] p-4 text-white", children: [_jsxs("div", { className: "mb-6 flex items-center gap-3", children: [_jsx("div", { className: "flex h-10 w-10 items-center justify-center rounded-xl bg-white/10", children: _jsx(GraduationCap, { className: "h-6 w-6" }) }), _jsxs("div", { className: "min-w-0", children: [_jsx("p", { className: "text-sm font-bold", children: t(portal) }), _jsxs("p", { className: "truncate text-xs text-blue-200", children: [me.name, me.school_name ? ` · ${me.school_name}` : ""] })] })] }), _jsx("nav", { className: "flex-1 space-y-1", children: nav.map(([id, Icon, label]) => (_jsxs("button", { onClick: () => { setPage(id); setMenu(false); }, className: `flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium ${page === id ? "bg-white text-[#0f2a5c]" : "text-blue-100 hover:bg-white/10"}`, children: [_jsx(Icon, { className: "h-5 w-5" }), label] }, id))) }), _jsxs("button", { onClick: logout, className: "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-blue-100 hover:bg-white/10", children: [_jsx(LogOut, { className: "h-5 w-5" }), t("logout")] })] }));
+    return (_jsxs("div", { className: "min-h-screen bg-slate-50 lg:pl-64", children: [_jsx("aside", { className: "fixed inset-y-0 left-0 hidden w-64 lg:block", children: sidebar }), menu && _jsx("div", { className: "fixed inset-0 z-40 lg:hidden", onClick: () => setMenu(false), children: _jsx("div", { className: "h-full w-64", onClick: (e) => e.stopPropagation(), children: sidebar }) }), _jsxs("header", { className: "sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3", children: [_jsx("button", { className: "rounded-lg p-1 lg:hidden", onClick: () => setMenu(true), "aria-label": "menu", children: _jsx(Menu, { className: "h-6 w-6" }) }), _jsx("h1", { className: "text-base font-semibold text-[#0f2a5c]", children: nav.find((n) => n[0] === page)?.[2] }), _jsx(LangSwitch, {})] }), _jsx("main", { className: "mx-auto max-w-6xl space-y-4 p-4", children: sc.loading && !sc.data ? _jsx(Spinner, {}) : sc.err ? _jsx(ErrorBox, { msg: sc.err, retry: sc.reload }) : (_jsxs(ScopeCtx.Provider, { value: ctx, children: [!isAdmin && ctx.classes.length === 0 && _jsx("p", { className: "rounded-xl bg-amber-50 p-3 text-sm text-amber-800", children: t("no_class_access") }), page === "dashboard" && _jsx(DashboardPage, {}), page === "activities" && _jsx(ActivitiesAdmin, {}), page === "leaves" && _jsx(LeavesPage, {}), page === "submissions" && _jsx(SubmissionsPage, {}), page === "students" && _jsx(StudentsPage, { isAdmin: isAdmin }), page === "schools" && _jsx(SchoolsPage, {}), page === "staff" && isAdmin && _jsx(StaffPage, {}), page === "password" && _jsx(ChangePassword, { role: "staff", onDone: () => { } })] })) })] }));
 }
 function DashboardPage() {
     const { t } = useT();
+    const { me } = useScope();
     const { data, loading, err, reload } = useLoad(() => api("dashboard"), []);
     if (loading && !data)
         return _jsx(Spinner, {});
     if (err)
         return _jsx(ErrorBox, { msg: err, retry: reload });
-    const cards = [[t("tot_students"), data.students, Users], [t("tot_leaves"), data.leaves, CalendarDays], [t("tot_acts"), data.activities, ClipboardList], [t("tot_subs"), data.submissions, ImageIcon]];
-    return (_jsx("div", { className: "grid grid-cols-2 gap-4 lg:grid-cols-4", children: cards.map(([label, n, Icon]) => (_jsxs(Card, { children: [_jsx("div", { className: "mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-900", children: _jsx(Icon, { className: "h-5 w-5" }) }), _jsx("p", { className: "text-3xl font-bold text-[#0f2a5c]", children: n }), _jsx("p", { className: "text-sm text-slate-500", children: label })] }, label))) }));
+    const cards = [
+        ...(me?.role === "admin" ? [[t("tot_schools"), data.schools, Building2], [t("tot_classes"), data.classes, ClipboardList]] : []),
+        [t("tot_students"), data.students, Users], [t("tot_leaves"), data.leaves, CalendarDays], [t("tot_acts"), data.activities, ClipboardList], [t("tot_subs"), data.submissions, ImageIcon],
+    ];
+    return (_jsx("div", { className: "grid grid-cols-2 gap-4 lg:grid-cols-3", children: cards.map(([label, n, Icon]) => (_jsxs(Card, { children: [_jsx("div", { className: "mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-900", children: _jsx(Icon, { className: "h-5 w-5" }) }), _jsx("p", { className: "text-3xl font-bold text-[#0f2a5c]", children: n }), _jsx("p", { className: "text-sm text-slate-500", children: label })] }, label))) }));
 }
 function ActivitiesAdmin() {
     const { t } = useT();
-    const { data, loading, err, reload } = useLoad(() => api("activities_list"), []);
+    const { me, schools } = useScope();
+    const [scope, setScope] = useState({ school_id: "", class_id: "" });
+    const { data, loading, err, reload } = useLoad(() => api("activities_list", scope), [scope.school_id, scope.class_id]);
     const [edit, setEdit] = useState(null), [showArch, setShowArch] = useState(false);
+    const withSchool = me?.role === "admin" && schools.length > 1;
     const setStatus = async (a, status, msg) => {
         if (msg && !window.confirm(msg))
             return;
@@ -675,17 +758,23 @@ function ActivitiesAdmin() {
     if (err)
         return _jsx(ErrorBox, { msg: err, retry: reload });
     const list = (data?.activities ?? []).filter((a) => showArch || a.status !== "archived");
-    return (_jsxs(_Fragment, { children: [_jsxs("div", { className: "flex flex-wrap items-center justify-between gap-3", children: [_jsxs(Btn, { onClick: () => setEdit({}), children: [_jsx(Plus, { className: "h-4 w-4" }), t("new_act")] }), _jsxs("label", { className: "flex items-center gap-2 text-sm text-slate-600", children: [_jsx("input", { type: "checkbox", checked: showArch, onChange: (e) => setShowArch(e.target.checked) }), t("show_archived")] })] }), !list.length ? _jsx(Empty, { text: t("no_activities") }) : list.map((a) => (_jsx(Card, { children: _jsxs("div", { className: "flex flex-wrap items-start justify-between gap-3", children: [_jsxs("div", { className: "min-w-0 flex-1", children: [_jsxs("div", { className: "mb-1 flex flex-wrap gap-2", children: [_jsx(Chip, { tone: a.status === "published" ? "green" : a.status === "closed" ? "amber" : "slate", children: a.status }), _jsxs(Chip, { tone: "blue", children: [a.submission_count, " ", t("submissions")] }), a.allow_resubmit && _jsx(Chip, { tone: "slate", children: "\u21BB" })] }), _jsx("h3", { className: "font-semibold text-[#0f2a5c]", children: a.title }), _jsx("p", { className: "line-clamp-2 text-sm text-slate-600", children: a.description }), _jsxs("p", { className: "mt-1 text-xs text-slate-500", children: [t("posted"), ": ", fmtD(a.created_at), a.deadline ? ` · ${t("deadline")}: ${fmtDT(a.deadline)}` : ""] })] }), _jsxs("div", { className: "flex flex-wrap gap-2", children: [_jsx(Btn, { variant: "ghost", onClick: () => setEdit(a), children: t("edit") }), a.status === "published" && _jsx(Btn, { variant: "ghost", onClick: () => setStatus(a, "closed", t("confirm_close")), children: t("close_act") }), a.status !== "published" && _jsx(Btn, { variant: "ghost", onClick: () => setStatus(a, "published"), children: t("reopen") }), a.status !== "archived" && _jsx(Btn, { variant: "ghost", onClick: () => setStatus(a, "archived", t("confirm_archive")), children: t("archive") })] })] }) }, a.id))), edit && _jsx(ActivityForm, { a: edit, onClose: () => setEdit(null), onSaved: () => { setEdit(null); reload(); } })] }));
+    return (_jsxs(_Fragment, { children: [_jsxs("div", { className: "flex flex-wrap items-end gap-3", children: [_jsxs(Btn, { onClick: () => setEdit({}), children: [_jsx(Plus, { className: "h-4 w-4" }), t("new_act")] }), _jsx(ScopePicker, { value: scope, onChange: setScope }), _jsxs("label", { className: "flex items-center gap-2 pb-3 text-sm text-slate-600", children: [_jsx("input", { type: "checkbox", checked: showArch, onChange: (e) => setShowArch(e.target.checked) }), t("show_archived")] })] }), !list.length ? _jsx(Empty, { text: t("no_activities") }) : list.map((a) => (_jsx(Card, { children: _jsxs("div", { className: "flex flex-wrap items-start justify-between gap-3", children: [_jsxs("div", { className: "min-w-0 flex-1", children: [_jsxs("div", { className: "mb-1 flex flex-wrap gap-2", children: [_jsx(Chip, { tone: a.status === "published" ? "green" : a.status === "closed" ? "amber" : "slate", children: a.status }), _jsxs(Chip, { tone: "blue", children: [a.submission_count, " ", t("submissions")] }), a.allow_resubmit && _jsx(Chip, { tone: "slate", children: "\u21BB" }), !a.can_edit && _jsx(Chip, { tone: "amber", children: t("locked") })] }), _jsx("h3", { className: "font-semibold text-[#0f2a5c]", children: a.title }), _jsx("p", { className: "line-clamp-2 text-sm text-slate-600", children: a.description }), _jsx("div", { className: "mt-2 flex flex-wrap gap-1.5", children: (a.classes ?? []).map((c) => _jsx(Chip, { tone: "slate", children: classLabel(c, withSchool) }, c.id)) }), _jsxs("p", { className: "mt-1 text-xs text-slate-500", children: [t("posted"), ": ", fmtD(a.created_at), a.deadline ? ` · ${t("deadline")}: ${fmtDT(a.deadline)}` : ""] })] }), a.can_edit && _jsxs("div", { className: "flex flex-wrap gap-2", children: [_jsx(Btn, { variant: "ghost", onClick: () => setEdit(a), children: t("edit") }), a.status === "published" && _jsx(Btn, { variant: "ghost", onClick: () => setStatus(a, "closed", t("confirm_close")), children: t("close_act") }), a.status !== "published" && _jsx(Btn, { variant: "ghost", onClick: () => setStatus(a, "published"), children: t("reopen") }), a.status !== "archived" && _jsx(Btn, { variant: "ghost", onClick: () => setStatus(a, "archived", t("confirm_archive")), children: t("archive") })] })] }) }, a.id))), edit && _jsx(ActivityForm, { a: edit, onClose: () => setEdit(null), onSaved: () => { setEdit(null); reload(); } })] }));
 }
 function ActivityForm({ a, onClose, onSaved }) {
     const { t } = useT();
+    const { me, classes, schools } = useScope();
     const [f, setF] = useState({ title: a.title ?? "", description: a.description ?? "", instructions: a.instructions ?? "", deadline: toLocalInput(a.deadline), allow_resubmit: !!a.allow_resubmit });
+    const [picked, setPicked] = useState(a.class_ids ?? (classes.length === 1 ? [classes[0].id] : []));
     const [file, setFile] = useState(null), [ferr, setFerr] = useState(null), [removeRef, setRemoveRef] = useState(false);
     const [pct, setPct] = useState(0), [busy, setBusy] = useState(false), [err, setErr] = useState("");
+    const withSchool = me?.role === "admin" && schools.length > 1;
     const pick = (x) => { setFile(x); setFerr(x ? checkFile(x, REF_TYPES, 10) : null); };
+    const toggle = (id) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
     const go = async (e) => {
         e.preventDefault();
         setErr("");
+        if (!picked.length)
+            return setErr(t("pick_one_class"));
         if (ferr)
             return setErr(ferr);
         setBusy(true);
@@ -693,7 +782,7 @@ function ActivityForm({ a, onClose, onSaved }) {
             let reference_file_path;
             if (file)
                 reference_file_path = await uploadFile("reference", file, file.name, "staff", setPct);
-            await api("save_activity", { id: a.id, ...f, deadline: f.deadline ? new Date(f.deadline).toISOString() : null, reference_file_path, reference_file_name: file?.name, remove_reference: removeRef });
+            await api("save_activity", { id: a.id, ...f, class_ids: picked, deadline: f.deadline ? new Date(f.deadline).toISOString() : null, reference_file_path, reference_file_name: file?.name, remove_reference: removeRef });
             notify(t("saved"));
             onSaved();
         }
@@ -704,28 +793,58 @@ function ActivityForm({ a, onClose, onSaved }) {
             setBusy(false);
         }
     };
-    return (_jsx(Modal, { title: a.id ? t("edit") : t("new_act"), onClose: onClose, children: _jsxs("form", { onSubmit: go, className: "space-y-4", children: [_jsx(Field, { label: t("title"), children: _jsx("input", { className: inp, value: f.title, maxLength: 150, onChange: (e) => setF({ ...f, title: e.target.value }), required: true, minLength: 3 }) }), _jsx(Field, { label: t("description"), children: _jsx("textarea", { className: inp, rows: 3, value: f.description, onChange: (e) => setF({ ...f, description: e.target.value }), required: true }) }), _jsx(Field, { label: `${t("instructions")} (${t("optional")})`, children: _jsx("textarea", { className: inp, rows: 3, value: f.instructions, onChange: (e) => setF({ ...f, instructions: e.target.value }) }) }), _jsx(Field, { label: `${t("deadline")} (${t("optional")})`, children: _jsx("input", { type: "datetime-local", className: inp, value: f.deadline, onChange: (e) => setF({ ...f, deadline: e.target.value }) }) }), _jsxs("label", { className: "flex items-center gap-2 text-sm", children: [_jsx("input", { type: "checkbox", checked: f.allow_resubmit, onChange: (e) => setF({ ...f, allow_resubmit: e.target.checked }), className: "h-4 w-4" }), t("allow_resub")] }), _jsx(FilePick, { label: `${t("reference")} (${t("optional")})`, hint: "JPG, PNG, WEBP, PDF, DOCX \u00B7 max 10 MB", accept: REF_TYPES.join(","), onPick: pick, file: file, error: ferr }), a.reference_url && !file && _jsxs("label", { className: "flex items-center gap-2 text-sm text-slate-600", children: [_jsx("input", { type: "checkbox", checked: removeRef, onChange: (e) => setRemoveRef(e.target.checked) }), "Remove current file (", a.reference_file_name, ")"] }), busy && file && _jsx(Progress, { pct: pct }), _jsx(Err, { msg: err }), _jsxs("div", { className: "flex gap-3", children: [_jsx(Btn, { type: "submit", busy: busy, className: "flex-1", children: a.id ? t("save") : t("publish") }), _jsx(Btn, { type: "button", variant: "ghost", onClick: onClose, children: t("cancel") })] })] }) }));
+    return (_jsx(Modal, { title: a.id ? t("edit") : t("new_act"), onClose: onClose, children: _jsxs("form", { onSubmit: go, className: "space-y-4", children: [_jsx(Field, { label: t("title"), children: _jsx("input", { className: inp, value: f.title, maxLength: 150, onChange: (e) => setF({ ...f, title: e.target.value }), required: true, minLength: 3 }) }), _jsx(Field, { label: t("description"), children: _jsx("textarea", { className: inp, rows: 3, value: f.description, onChange: (e) => setF({ ...f, description: e.target.value }), required: true }) }), _jsx(Field, { label: `${t("instructions")} (${t("optional")})`, children: _jsx("textarea", { className: inp, rows: 3, value: f.instructions, onChange: (e) => setF({ ...f, instructions: e.target.value }) }) }), _jsx(Field, { label: t("send_to"), children: _jsxs("div", { className: "max-h-48 space-y-2 overflow-y-auto rounded-xl bg-slate-50 p-3", children: [classes.map((c) => (_jsxs("label", { className: "flex items-center gap-2 text-sm", children: [_jsx("input", { type: "checkbox", className: "h-4 w-4", checked: picked.includes(c.id), onChange: () => toggle(c.id) }), classLabel(c, withSchool)] }, c.id))), !classes.length && _jsx("p", { className: "text-xs text-slate-500", children: t("no_classes_yet") })] }) }), _jsx(Field, { label: `${t("deadline")} (${t("optional")})`, children: _jsx("input", { type: "datetime-local", className: inp, value: f.deadline, onChange: (e) => setF({ ...f, deadline: e.target.value }) }) }), _jsxs("label", { className: "flex items-center gap-2 text-sm", children: [_jsx("input", { type: "checkbox", checked: f.allow_resubmit, onChange: (e) => setF({ ...f, allow_resubmit: e.target.checked }), className: "h-4 w-4" }), t("allow_resub")] }), _jsx(FilePick, { label: `${t("reference")} (${t("optional")})`, hint: "JPG, PNG, WEBP, PDF, DOCX \u00B7 max 10 MB", accept: REF_TYPES.join(","), onPick: pick, file: file, error: ferr }), a.reference_url && !file && _jsxs("label", { className: "flex items-center gap-2 text-sm text-slate-600", children: [_jsx("input", { type: "checkbox", checked: removeRef, onChange: (e) => setRemoveRef(e.target.checked) }), "Remove current file (", a.reference_file_name, ")"] }), busy && file && _jsx(Progress, { pct: pct }), _jsx(Err, { msg: err }), _jsxs("div", { className: "flex gap-3", children: [_jsx(Btn, { type: "submit", busy: busy, className: "flex-1", children: a.id ? t("save") : t("publish") }), _jsx(Btn, { type: "button", variant: "ghost", onClick: onClose, children: t("cancel") })] })] }) }));
 }
 function Filters({ onApply, children }) {
     const { t } = useT();
     const [q, setQ] = useState("");
     return (_jsxs("form", { onSubmit: (e) => { e.preventDefault(); onApply(q); }, className: "flex flex-wrap items-end gap-3 rounded-2xl bg-white p-3 ring-1 ring-slate-200", children: [_jsxs("div", { className: "relative min-w-[200px] flex-1", children: [_jsx(Search, { className: "absolute left-3 top-3.5 h-4 w-4 text-slate-400" }), _jsx("input", { className: `${inp} pl-9`, placeholder: t("search"), value: q, onChange: (e) => setQ(e.target.value) })] }), children, _jsx(Btn, { type: "submit", children: t("apply") })] }));
 }
+const pad2 = (n) => String(n).padStart(2, "0");
+const isoDay = (y, m, d) => `${y}-${pad2(m + 1)}-${pad2(d)}`;
 function LeavesPage() {
     const { t } = useT();
-    const [flt, setFlt] = useState({ q: "", from: "", to: "" }), [sel, setSel] = useState(null);
-    const { data, loading, err, reload } = useLoad(() => api("leaves_list", flt), [flt]);
-    const [dates, setDates] = useState({ from: "", to: "" });
+    const now = new Date();
+    const todayIso = isoDay(now.getFullYear(), now.getMonth(), now.getDate());
+    const [ym, setYm] = useState({ y: now.getFullYear(), m: now.getMonth() });
+    const [selDate, setSelDate] = useState(todayIso);
+    const [scope, setScope] = useState({ school_id: "", class_id: "" });
+    const [q, setQ] = useState(""), [qApplied, setQApplied] = useState("");
+    const [sel, setSel] = useState(null);
+    const last = new Date(ym.y, ym.m + 1, 0).getDate();
+    const from = isoDay(ym.y, ym.m, 1), to = isoDay(ym.y, ym.m, last);
+    const { data, loading, err, reload } = useLoad(() => api("leaves_list", { from, to, q: qApplied, school_id: scope.school_id, class_id: scope.class_id }), [from, qApplied, scope.school_id, scope.class_id]);
     const list = data?.leaves ?? [];
-    return (_jsxs(_Fragment, { children: [_jsxs(Filters, { onApply: (q) => setFlt({ q, ...dates }), children: [_jsx(Field, { label: t("from"), children: _jsx("input", { type: "date", className: inp, value: dates.from, onChange: (e) => setDates({ ...dates, from: e.target.value }) }) }), _jsx(Field, { label: t("to"), children: _jsx("input", { type: "date", className: inp, value: dates.to, onChange: (e) => setDates({ ...dates, to: e.target.value }) }) })] }), loading && !data ? _jsx(Spinner, {}) : err ? _jsx(ErrorBox, { msg: err, retry: reload }) : !list.length ? _jsx(Empty, { text: t("nothing") }) : (_jsx("div", { className: "overflow-x-auto rounded-2xl bg-white ring-1 ring-slate-200", children: _jsxs("table", { className: "w-full min-w-[900px] text-left text-sm", children: [_jsx("thead", { className: "bg-slate-50 text-xs uppercase text-slate-500", children: _jsx("tr", { children: [t("name"), t("father"), t("class"), t("roll"), t("epid"), t("subject"), "Dates", t("submitted_on")].map((h) => _jsx("th", { className: "px-3 py-3", children: h }, h)) }) }), _jsx("tbody", { children: list.map((l) => (_jsxs("tr", { onClick: () => setSel(l), className: "cursor-pointer border-t border-slate-100 hover:bg-blue-50/40", children: [_jsx("td", { className: "px-3 py-3", children: _jsxs("div", { className: "flex items-center gap-2", children: [_jsx(Avatar, { url: l.photo_url, name: l.student_name_snapshot, size: 32 }), l.student_name_snapshot] }) }), _jsx("td", { className: "px-3 py-3", children: l.father_name_snapshot }), _jsxs("td", { className: "px-3 py-3", children: [l.class_snapshot, " ", l.section_snapshot] }), _jsx("td", { className: "px-3 py-3", children: l.roll_number_snapshot }), _jsx("td", { className: "px-3 py-3", children: l.e_punjab_id_snapshot }), _jsx("td", { className: "px-3 py-3", children: l.subject }), _jsxs("td", { className: "whitespace-nowrap px-3 py-3", children: [fmtD(l.leave_start_date), " \u2192 ", fmtD(l.leave_end_date)] }), _jsx("td", { className: "whitespace-nowrap px-3 py-3", children: fmtDT(l.submitted_at) })] }, l.id))) })] }) })), sel && (_jsx(Modal, { title: sel.subject, onClose: () => setSel(null), wide: true, children: _jsxs("div", { className: "space-y-4 text-sm", children: [_jsxs("div", { className: "flex items-center gap-3", children: [_jsx(Avatar, { url: sel.photo_url, name: sel.student_name_snapshot, size: 56 }), _jsxs("div", { children: [_jsx("p", { className: "font-semibold", children: sel.student_name_snapshot }), _jsx("p", { className: "text-slate-500", children: sel.father_name_snapshot })] })] }), _jsx("dl", { className: "grid grid-cols-2 gap-3 sm:grid-cols-3", children: [[t("class"), `${sel.class_snapshot} ${sel.section_snapshot}`], [t("roll"), sel.roll_number_snapshot], [t("epid"), sel.e_punjab_id_snapshot], [t("mobile"), sel.mobile_number ?? "-"], [t("start"), fmtD(sel.leave_start_date)], [t("end"), fmtD(sel.leave_end_date)], [t("submitted_on"), fmtDT(sel.submitted_at)], [t("app_id"), "#" + String(sel.id).slice(0, 8).toUpperCase()]].map(([k, v]) => (_jsxs("div", { children: [_jsx("dt", { className: "text-slate-500", children: k }), _jsx("dd", { className: "font-medium", children: v })] }, k))) }), _jsxs("div", { children: [_jsx("p", { className: "text-slate-500", children: t("reason") }), _jsx("p", { className: "whitespace-pre-wrap", children: sel.reason })] }), sel.attachment_url && (_jsxs("div", { className: "space-y-2", children: [/\.(jpg|png|webp)$/i.test(sel.attachment_path) && _jsx("img", { src: sel.attachment_url, alt: "", className: "max-h-96 rounded-xl" }), _jsxs("div", { className: "flex gap-3", children: [_jsxs("a", { className: "inline-flex items-center gap-2 text-blue-800 underline", href: sel.attachment_url, target: "_blank", rel: "noreferrer", children: [_jsx(FileText, { className: "h-4 w-4" }), t("view")] }), _jsxs("button", { className: "inline-flex items-center gap-2 text-blue-800 underline", onClick: () => saveAs(sel.attachment_url, safeName(`leave_${sel.roll_number_snapshot}_${sel.student_name_snapshot}`) + "." + extOf(sel.attachment_path)), children: [_jsx(Download, { className: "h-4 w-4" }), t("download")] })] })] }))] }) }))] }));
+    const days = Array.from({ length: last }, (_, i) => i + 1);
+    const countOn = (iso) => list.filter((l) => l.leave_start_date <= iso && l.leave_end_date >= iso).length;
+    const dayList = list.filter((l) => l.leave_start_date <= selDate && l.leave_end_date >= selDate);
+    const stripRef = useRef(null);
+    useEffect(() => {
+        const el = stripRef.current?.querySelector('[data-sel="1"]');
+        if (el && stripRef.current)
+            stripRef.current.scrollTo({ left: el.offsetLeft - stripRef.current.clientWidth / 2 + el.clientWidth / 2, behavior: "smooth" });
+    }, [selDate, ym.y, ym.m]);
+    const shift = (delta) => {
+        const d = new Date(ym.y, ym.m + delta, 1);
+        setYm({ y: d.getFullYear(), m: d.getMonth() });
+        setSelDate(isoDay(d.getFullYear(), d.getMonth(), 1));
+    };
+    const goToday = () => { setYm({ y: now.getFullYear(), m: now.getMonth() }); setSelDate(todayIso); };
+    const monthLabel = new Date(ym.y, ym.m, 1).toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+    return (_jsxs(_Fragment, { children: [_jsxs("form", { onSubmit: (e) => { e.preventDefault(); setQApplied(q.trim()); }, className: "flex flex-wrap items-end gap-3 rounded-2xl bg-white p-3 ring-1 ring-slate-200", children: [_jsxs("div", { className: "relative min-w-[200px] flex-1", children: [_jsx(Search, { className: "absolute left-3 top-3.5 h-4 w-4 text-slate-400" }), _jsx("input", { className: `${inp} pl-9`, placeholder: t("search"), value: q, onChange: (e) => setQ(e.target.value) })] }), _jsx(ScopePicker, { value: scope, onChange: setScope }), _jsx(Btn, { type: "submit", children: t("apply") })] }), _jsxs(Card, { children: [_jsxs("div", { className: "mb-3 flex items-center justify-between gap-2", children: [_jsx("button", { type: "button", onClick: () => shift(-1), "aria-label": "previous month", className: "rounded-full p-2 hover:bg-slate-100", children: _jsx(ChevronLeft, { className: "h-5 w-5" }) }), _jsxs("div", { className: "text-center", children: [_jsx("p", { className: "font-semibold text-[#0f2a5c]", children: monthLabel }), _jsx("button", { type: "button", onClick: goToday, className: "text-xs text-blue-800 underline", children: t("today") })] }), _jsx("button", { type: "button", onClick: () => shift(1), "aria-label": "next month", className: "rounded-full p-2 hover:bg-slate-100", children: _jsx(ChevronRight, { className: "h-5 w-5" }) })] }), _jsx("div", { ref: stripRef, className: "relative flex gap-2 overflow-x-auto pb-2", children: days.map((d) => {
+                            const iso = isoDay(ym.y, ym.m, d), n = countOn(iso), on = iso === selDate;
+                            const wd = new Date(ym.y, ym.m, d).toLocaleDateString("en-IN", { weekday: "short" });
+                            return (_jsxs("button", { type: "button", "data-sel": on ? "1" : "0", onClick: () => setSelDate(iso), className: `flex min-w-[56px] shrink-0 flex-col items-center rounded-2xl px-2 py-2 text-sm ring-1 ${on ? "bg-[#0f2a5c] text-white ring-[#0f2a5c]" : iso === todayIso ? "bg-blue-50 text-blue-900 ring-blue-300" : "bg-white text-slate-700 ring-slate-200"}`, children: [_jsx("span", { className: "text-[11px] opacity-80", children: wd }), _jsx("span", { className: "text-lg font-semibold", children: d }), _jsx("span", { className: `mt-1 min-w-[22px] rounded-full px-1.5 text-[11px] font-semibold ${n ? (on ? "bg-white text-[#0f2a5c]" : "bg-amber-100 text-amber-800") : "opacity-0"}`, children: n })] }, d));
+                        }) })] }), _jsxs("p", { className: "text-sm font-semibold text-slate-700", children: [dayList.length, " ", t("apps_on"), " ", fmtD(selDate)] }), loading && !data ? _jsx(Spinner, {}) : err ? _jsx(ErrorBox, { msg: err, retry: reload }) : !dayList.length ? _jsx(Empty, { text: t("no_leaves_day") }) : dayList.map((l) => (_jsxs("button", { type: "button", onClick: () => setSel(l), className: "flex w-full items-center gap-3 rounded-2xl bg-white p-3 text-left shadow-sm ring-1 ring-slate-200 hover:ring-blue-400", children: [_jsx(Avatar, { url: l.photo_url, name: l.student_name_snapshot, size: 44 }), _jsxs("div", { className: "min-w-0 flex-1", children: [_jsxs("p", { className: "truncate font-semibold", children: [l.student_name_snapshot, " ", _jsxs("span", { className: "font-normal text-slate-500", children: ["\u00B7 ", t("roll"), " ", l.roll_number_snapshot] })] }), _jsx("p", { className: "truncate text-sm text-slate-600", children: l.subject }), _jsxs("p", { className: "truncate text-xs text-slate-500", children: [l.school_snapshot ? l.school_snapshot + " · " : "", l.class_snapshot, " ", l.section_snapshot, " \u00B7 ", fmtD(l.leave_start_date), " \u2192 ", fmtD(l.leave_end_date)] })] })] }, l.id))), sel && (_jsx(Modal, { title: sel.subject, onClose: () => setSel(null), wide: true, children: _jsxs("div", { className: "space-y-4 text-sm", children: [_jsxs("div", { className: "flex items-center gap-3", children: [_jsx(Avatar, { url: sel.photo_url, name: sel.student_name_snapshot, size: 56 }), _jsxs("div", { children: [_jsx("p", { className: "font-semibold", children: sel.student_name_snapshot }), _jsx("p", { className: "text-slate-500", children: sel.father_name_snapshot })] })] }), _jsx("dl", { className: "grid grid-cols-2 gap-3 sm:grid-cols-3", children: [[t("school"), sel.school_snapshot ?? "-"], [t("class"), `${sel.class_snapshot} ${sel.section_snapshot}`], [t("roll"), sel.roll_number_snapshot], [t("epid"), sel.e_punjab_id_snapshot], [t("mobile"), sel.mobile_number ?? "-"], [t("start"), fmtD(sel.leave_start_date)], [t("end"), fmtD(sel.leave_end_date)], [t("submitted_on"), fmtDT(sel.submitted_at)], [t("app_id"), "#" + String(sel.id).slice(0, 8).toUpperCase()]].map(([k, v]) => (_jsxs("div", { children: [_jsx("dt", { className: "text-slate-500", children: k }), _jsx("dd", { className: "font-medium", children: v })] }, k))) }), _jsxs("div", { children: [_jsx("p", { className: "text-slate-500", children: t("reason") }), _jsx("p", { className: "whitespace-pre-wrap", children: sel.reason })] }), sel.attachment_url && (_jsxs("div", { className: "space-y-2", children: [/\.(jpg|png|webp)$/i.test(sel.attachment_path) && _jsx("img", { src: sel.attachment_url, alt: "", className: "max-h-96 rounded-xl" }), _jsxs("div", { className: "flex gap-3", children: [_jsxs("a", { className: "inline-flex items-center gap-2 text-blue-800 underline", href: sel.attachment_url, target: "_blank", rel: "noreferrer", children: [_jsx(FileText, { className: "h-4 w-4" }), t("view")] }), _jsxs("button", { className: "inline-flex items-center gap-2 text-blue-800 underline", onClick: () => saveAs(sel.attachment_url, safeName(`leave_${sel.roll_number_snapshot}_${sel.student_name_snapshot}`) + "." + extOf(sel.attachment_path)), children: [_jsx(Download, { className: "h-4 w-4" }), t("download")] })] })] }))] }) }))] }));
 }
 function SubmissionsPage() {
     const { t } = useT();
-    const acts = useLoad(() => api("activities_list"), []);
+    const [scope, setScope] = useState({ school_id: "", class_id: "" });
+    const acts = useLoad(() => api("activities_list", scope), [scope.school_id, scope.class_id]);
     const [flt, setFlt] = useState({ q: "", activity_id: "" }), [actId, setActId] = useState(""), [sel, setSel] = useState(null), [zipBusy, setZipBusy] = useState(false);
-    const { data, loading, err, reload } = useLoad(() => api("submissions_list", flt), [flt]);
+    const { data, loading, err, reload } = useLoad(() => api("submissions_list", { ...flt, school_id: scope.school_id, class_id: scope.class_id }), [flt, scope.school_id, scope.class_id]);
     const list = data?.submissions ?? [];
-    const fname = (s) => safeName(`${s.roll_number_snapshot}_${s.student_name_snapshot}_${s.activity_title}`) + "." + extOf(s.screenshot_path);
+    const fname = (s) => safeName(`${s.class_snapshot ?? ""}${s.section_snapshot ?? ""}_${s.roll_number_snapshot}_${s.student_name_snapshot}_${s.activity_title}`) + "." + extOf(s.screenshot_path);
     const zip = async () => {
         setZipBusy(true);
         try {
@@ -753,11 +872,13 @@ function SubmissionsPage() {
             setZipBusy(false);
         }
     };
-    return (_jsxs(_Fragment, { children: [_jsx(Filters, { onApply: (q) => setFlt({ q, activity_id: actId }), children: _jsx(Field, { label: t("activities"), children: _jsxs("select", { className: inp, value: actId, onChange: (e) => setActId(e.target.value), children: [_jsx("option", { value: "", children: t("all_acts") }), (acts.data?.activities ?? []).map((a) => _jsx("option", { value: a.id, children: a.title }, a.id))] }) }) }), list.length > 0 && _jsx("div", { className: "flex justify-end", children: _jsxs(Btn, { variant: "ghost", busy: zipBusy, onClick: zip, children: [_jsx(Download, { className: "h-4 w-4" }), t("download_zip"), " (", list.length, ")"] }) }), loading && !data ? _jsx(Spinner, {}) : err ? _jsx(ErrorBox, { msg: err, retry: reload }) : !list.length ? _jsx(Empty, { text: t("nothing") }) : (_jsx("div", { className: "grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4", children: list.map((s) => (_jsxs("button", { onClick: () => setSel(s), className: "overflow-hidden rounded-2xl bg-white text-left shadow-sm ring-1 ring-slate-200 hover:ring-blue-400", children: [s.screenshot_url ? _jsx("img", { src: s.screenshot_url, alt: "", loading: "lazy", className: "aspect-[4/3] w-full bg-slate-100 object-cover" }) : _jsx("div", { className: "aspect-[4/3] bg-slate-100" }), _jsxs("div", { className: "space-y-1 p-3", children: [_jsxs("div", { className: "flex items-center gap-2", children: [_jsx(Avatar, { url: s.photo_url, name: s.student_name_snapshot, size: 24 }), _jsx("p", { className: "truncate text-sm font-semibold", children: s.student_name_snapshot })] }), _jsxs("p", { className: "truncate text-xs text-slate-500", children: [t("roll"), " ", s.roll_number_snapshot, " \u00B7 ", s.activity_title] }), _jsxs("div", { className: "flex items-center gap-2", children: [_jsx("span", { className: "text-xs text-slate-400", children: fmtDT(s.submitted_at) }), s.is_late && _jsx(Chip, { tone: "red", children: t("late") })] })] })] }, s.id))) })), sel && (_jsx(Modal, { title: sel.student_name_snapshot, onClose: () => setSel(null), wide: true, children: _jsxs("div", { className: "space-y-3 text-sm", children: [sel.screenshot_url && _jsx("img", { src: sel.screenshot_url, alt: "", className: "mx-auto max-h-[60vh] rounded-xl" }), _jsxs("p", { className: "text-slate-600", children: [sel.activity_title, " \u00B7 ", t("roll"), " ", sel.roll_number_snapshot, " \u00B7 ", t("epid"), " ", sel.e_punjab_id_snapshot, " \u00B7 ", sel.father_name, " \u00B7 ", sel.mobile_number] }), _jsxs("p", { children: [fmtDT(sel.submitted_at), " ", sel.is_late && _jsx(Chip, { tone: "red", children: t("late") })] }), sel.description && _jsx("p", { className: "rounded-xl bg-slate-50 p-3", children: sel.description }), sel.screenshot_url && _jsxs(Btn, { onClick: () => saveAs(sel.screenshot_url, fname(sel)), children: [_jsx(Download, { className: "h-4 w-4" }), t("download")] })] }) }))] }));
+    return (_jsxs(_Fragment, { children: [_jsxs(Filters, { onApply: (q) => setFlt({ q, activity_id: actId }), children: [_jsx(ScopePicker, { value: scope, onChange: (v) => { setScope(v); setActId(""); setFlt((f) => ({ ...f, activity_id: "" })); } }), _jsx(Field, { label: t("activities"), children: _jsxs("select", { className: inp, value: actId, onChange: (e) => setActId(e.target.value), children: [_jsx("option", { value: "", children: t("all_acts") }), (acts.data?.activities ?? []).map((a) => _jsx("option", { value: a.id, children: a.title }, a.id))] }) })] }), list.length > 0 && _jsx("div", { className: "flex justify-end", children: _jsxs(Btn, { variant: "ghost", busy: zipBusy, onClick: zip, children: [_jsx(Download, { className: "h-4 w-4" }), t("download_zip"), " (", list.length, ")"] }) }), loading && !data ? _jsx(Spinner, {}) : err ? _jsx(ErrorBox, { msg: err, retry: reload }) : !list.length ? _jsx(Empty, { text: t("nothing") }) : (_jsx("div", { className: "grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4", children: list.map((s) => (_jsxs("button", { onClick: () => setSel(s), className: "overflow-hidden rounded-2xl bg-white text-left shadow-sm ring-1 ring-slate-200 hover:ring-blue-400", children: [s.screenshot_url ? _jsx("img", { src: s.screenshot_url, alt: "", loading: "lazy", className: "aspect-[4/3] w-full bg-slate-100 object-cover" }) : _jsx("div", { className: "aspect-[4/3] bg-slate-100" }), _jsxs("div", { className: "space-y-1 p-3", children: [_jsxs("div", { className: "flex items-center gap-2", children: [_jsx(Avatar, { url: s.photo_url, name: s.student_name_snapshot, size: 24 }), _jsx("p", { className: "truncate text-sm font-semibold", children: s.student_name_snapshot })] }), _jsxs("p", { className: "truncate text-xs text-slate-500", children: [s.class_snapshot, " ", s.section_snapshot, " \u00B7 ", t("roll"), " ", s.roll_number_snapshot, " \u00B7 ", s.activity_title] }), _jsxs("div", { className: "flex items-center gap-2", children: [_jsx("span", { className: "text-xs text-slate-400", children: fmtDT(s.submitted_at) }), s.is_late && _jsx(Chip, { tone: "red", children: t("late") })] })] })] }, s.id))) })), sel && (_jsx(Modal, { title: sel.student_name_snapshot, onClose: () => setSel(null), wide: true, children: _jsxs("div", { className: "space-y-3 text-sm", children: [sel.screenshot_url && _jsx("img", { src: sel.screenshot_url, alt: "", className: "mx-auto max-h-[60vh] rounded-xl" }), _jsxs("p", { className: "text-slate-600", children: [sel.activity_title, " \u00B7 ", sel.school_snapshot ? sel.school_snapshot + " · " : "", sel.class_snapshot, " ", sel.section_snapshot, " \u00B7 ", t("roll"), " ", sel.roll_number_snapshot, " \u00B7 ", t("epid"), " ", sel.e_punjab_id_snapshot, " \u00B7 ", sel.father_name, " \u00B7 ", sel.mobile_number] }), _jsxs("p", { children: [fmtDT(sel.submitted_at), " ", sel.is_late && _jsx(Chip, { tone: "red", children: t("late") })] }), sel.description && _jsx("p", { className: "rounded-xl bg-slate-50 p-3", children: sel.description }), sel.screenshot_url && _jsxs(Btn, { onClick: () => saveAs(sel.screenshot_url, fname(sel)), children: [_jsx(Download, { className: "h-4 w-4" }), t("download")] })] }) }))] }));
 }
 function StudentsPage({ isAdmin }) {
     const { t } = useT();
-    const { data, loading, err, reload } = useLoad(() => api("students_list"), []);
+    const { schools } = useScope();
+    const [scope, setScope] = useState({ school_id: "", class_id: "" });
+    const { data, loading, err, reload } = useLoad(() => api("students_list", scope), [scope.school_id, scope.class_id]);
     const [q, setQ] = useState(""), [form, setForm] = useState(null), [bulk, setBulk] = useState(false);
     const act = async (fn) => { try {
         await fn();
@@ -772,19 +893,27 @@ function StudentsPage({ isAdmin }) {
     if (err)
         return _jsx(ErrorBox, { msg: err, retry: reload });
     const s = q.trim().toLowerCase();
-    const list = (data?.students ?? []).filter((x) => !s || `${x.student_name} ${x.roll_number} ${x.e_punjab_id}`.toLowerCase().includes(s));
-    return (_jsxs(_Fragment, { children: [_jsxs("div", { className: "flex flex-wrap items-center gap-3", children: [_jsx("input", { className: `${inp} max-w-xs`, placeholder: t("search"), value: q, onChange: (e) => setQ(e.target.value) }), _jsxs(Btn, { onClick: () => setForm({}), children: [_jsx(Plus, { className: "h-4 w-4" }), t("add_student")] }), isAdmin && _jsxs(Btn, { variant: "ghost", onClick: () => setBulk(true), children: [_jsx(Upload, { className: "h-4 w-4" }), t("bulk")] })] }), _jsx("p", { className: "text-xs text-slate-500", children: t("default_pw_note") }), !list.length ? _jsx(Empty, { text: t("nothing") }) : (_jsx("div", { className: "overflow-x-auto rounded-2xl bg-white ring-1 ring-slate-200", children: _jsxs("table", { className: "w-full min-w-[760px] text-left text-sm", children: [_jsx("thead", { className: "bg-slate-50 text-xs uppercase text-slate-500", children: _jsx("tr", { children: [t("name"), t("father"), t("roll"), t("epid"), t("mobile"), ""].map((h, i) => _jsx("th", { className: "px-3 py-3", children: h }, i)) }) }), _jsx("tbody", { children: list.map((x) => (_jsxs("tr", { className: "border-t border-slate-100", children: [_jsx("td", { className: "px-3 py-3", children: _jsxs("div", { className: "flex items-center gap-2", children: [_jsx(Avatar, { url: x.photo_url, name: x.student_name, size: 32 }), x.student_name, !x.is_active && _jsx(Chip, { tone: "slate", children: t("inactive") })] }) }), _jsx("td", { className: "px-3 py-3", children: x.father_name }), _jsx("td", { className: "px-3 py-3", children: x.roll_number }), _jsx("td", { className: "px-3 py-3", children: x.e_punjab_id }), _jsx("td", { className: "px-3 py-3", children: x.mobile_number }), _jsx("td", { className: "px-3 py-3 text-right", children: isAdmin && _jsxs("div", { className: "flex justify-end gap-2", children: [_jsx(Btn, { variant: "ghost", className: "!px-3 !py-2", onClick: () => setForm(x), children: t("edit") }), _jsx(Btn, { variant: "ghost", className: "!px-3 !py-2", onClick: () => window.confirm(t("confirm_reset")) && act(() => api("reset_student_password", { id: x.id })), children: t("reset_pw") })] }) })] }, x.id))) })] }) })), form && _jsx(StudentForm, { s: form, isAdmin: isAdmin, onClose: () => setForm(null), onSaved: () => { setForm(null); reload(); } }), bulk && _jsx(BulkModal, { onClose: () => setBulk(false), onDone: reload })] }));
+    const showSchool = isAdmin && schools.length > 1;
+    const list = (data?.students ?? [])
+        .filter((x) => !s || `${x.student_name} ${x.roll_number} ${x.e_punjab_id}`.toLowerCase().includes(s))
+        .sort((a, b) => `${a.school_name} ${a.class_name} ${a.section}`.localeCompare(`${b.school_name} ${b.class_name} ${b.section}`, undefined, { numeric: true }) || a.roll_number - b.roll_number);
+    return (_jsxs(_Fragment, { children: [_jsxs("div", { className: "flex flex-wrap items-end gap-3", children: [_jsx("div", { className: "min-w-[200px] max-w-xs flex-1", children: _jsx("input", { className: inp, placeholder: t("search"), value: q, onChange: (e) => setQ(e.target.value) }) }), _jsx(ScopePicker, { value: scope, onChange: setScope }), _jsxs(Btn, { onClick: () => setForm({ class_id: scope.class_id }), children: [_jsx(Plus, { className: "h-4 w-4" }), t("add_student")] }), isAdmin && _jsxs(Btn, { variant: "ghost", onClick: () => setBulk(true), children: [_jsx(Upload, { className: "h-4 w-4" }), t("bulk")] })] }), _jsx("p", { className: "text-xs text-slate-500", children: t("default_pw_note") }), !list.length ? _jsx(Empty, { text: t("nothing") }) : (_jsx("div", { className: "overflow-x-auto rounded-2xl bg-white ring-1 ring-slate-200", children: _jsxs("table", { className: "w-full min-w-[820px] text-left text-sm", children: [_jsx("thead", { className: "bg-slate-50 text-xs uppercase text-slate-500", children: _jsx("tr", { children: [t("name"), t("father"), ...(showSchool ? [t("school")] : []), t("class"), t("roll"), t("epid"), t("mobile"), ""].map((h, i) => _jsx("th", { className: "px-3 py-3", children: h }, i)) }) }), _jsx("tbody", { children: list.map((x) => (_jsxs("tr", { className: "border-t border-slate-100", children: [_jsx("td", { className: "px-3 py-3", children: _jsxs("div", { className: "flex items-center gap-2", children: [_jsx(Avatar, { url: x.photo_url, name: x.student_name, size: 32 }), x.student_name, !x.is_active && _jsx(Chip, { tone: "slate", children: t("inactive") })] }) }), _jsx("td", { className: "px-3 py-3", children: x.father_name }), showSchool && _jsx("td", { className: "px-3 py-3", children: x.school_name }), _jsxs("td", { className: "px-3 py-3", children: [x.class_name, " ", x.section] }), _jsx("td", { className: "px-3 py-3", children: x.roll_number }), _jsx("td", { className: "px-3 py-3", children: x.e_punjab_id }), _jsx("td", { className: "px-3 py-3", children: x.mobile_number }), _jsx("td", { className: "px-3 py-3 text-right", children: isAdmin && _jsxs("div", { className: "flex justify-end gap-2", children: [_jsx(Btn, { variant: "ghost", className: "!px-3 !py-2", onClick: () => setForm(x), children: t("edit") }), _jsx(Btn, { variant: "ghost", className: "!px-3 !py-2", onClick: () => window.confirm(t("confirm_reset")) && act(() => api("reset_student_password", { id: x.id })), children: t("reset_pw") })] }) })] }, x.id))) })] }) })), form && _jsx(StudentForm, { s: form, isAdmin: isAdmin, onClose: () => setForm(null), onSaved: () => { setForm(null); reload(); } }), bulk && _jsx(BulkModal, { defaultClass: scope.class_id, onClose: () => setBulk(false), onDone: reload })] }));
 }
 function StudentForm({ s, isAdmin, onClose, onSaved }) {
     const { t } = useT();
+    const { me, classes, schools } = useScope();
+    const withSchool = me?.role === "admin" && schools.length > 1;
     const [f, setF] = useState({ student_name: s.student_name ?? "", father_name: s.father_name ?? "", roll_number: s.roll_number ?? "", dob: s.dob ?? "", mobile_number: s.mobile_number ?? "", e_punjab_id: s.e_punjab_id ?? "", is_active: s.is_active !== false });
+    const [classId, setClassId] = useState(s.class_id || (classes.length === 1 ? classes[0].id : ""));
     const [busy, setBusy] = useState(false), [err, setErr] = useState("");
     const go = async (e) => {
         e.preventDefault();
-        setBusy(true);
         setErr("");
+        if (!classId)
+            return setErr(t("pick_class"));
+        setBusy(true);
         try {
-            await api(s.id ? "update_student" : "add_student", { ...f, id: s.id });
+            await api(s.id ? "update_student" : "add_student", { ...f, class_id: classId, id: s.id });
             notify(t("saved"));
             onSaved();
         }
@@ -796,10 +925,13 @@ function StudentForm({ s, isAdmin, onClose, onSaved }) {
         }
     };
     const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
-    return (_jsx(Modal, { title: s.id ? t("edit") : t("add_student"), onClose: onClose, children: _jsxs("form", { onSubmit: go, className: "space-y-4", children: [_jsx(Field, { label: t("name"), children: _jsx("input", { className: inp, value: f.student_name, onChange: set("student_name"), required: true }) }), _jsx(Field, { label: t("father"), children: _jsx("input", { className: inp, value: f.father_name, onChange: set("father_name"), required: true }) }), _jsxs("div", { className: "grid grid-cols-2 gap-3", children: [_jsx(Field, { label: t("roll"), children: _jsx("input", { className: inp, inputMode: "numeric", value: f.roll_number, onChange: set("roll_number"), required: true }) }), _jsx(Field, { label: t("dob"), children: _jsx("input", { type: "date", className: inp, value: f.dob, onChange: set("dob"), required: true }) })] }), _jsx(Field, { label: t("mobile"), children: _jsx("input", { className: inp, inputMode: "numeric", value: f.mobile_number, onChange: set("mobile_number"), required: true }) }), _jsx(Field, { label: t("epid"), children: _jsx("input", { className: inp, value: f.e_punjab_id, onChange: set("e_punjab_id"), required: true }) }), s.id && isAdmin && _jsxs("label", { className: "flex items-center gap-2 text-sm", children: [_jsx("input", { type: "checkbox", checked: f.is_active, onChange: (e) => setF({ ...f, is_active: e.target.checked }) }), t("active")] }), !s.id && _jsx("p", { className: "text-xs text-slate-500", children: t("default_pw_note") }), _jsx(Err, { msg: err }), _jsxs("div", { className: "flex gap-3", children: [_jsx(Btn, { type: "submit", busy: busy, className: "flex-1", children: t("save") }), _jsx(Btn, { type: "button", variant: "ghost", onClick: onClose, children: t("cancel") })] })] }) }));
+    return (_jsx(Modal, { title: s.id ? t("edit") : t("add_student"), onClose: onClose, children: _jsxs("form", { onSubmit: go, className: "space-y-4", children: [_jsx(Field, { label: t("class"), children: _jsxs("select", { className: inp, value: classId, onChange: (e) => setClassId(e.target.value), required: true, children: [_jsx("option", { value: "", children: t("select_class") }), classes.map((c) => _jsx("option", { value: c.id, children: classLabel(c, withSchool) }, c.id))] }) }), _jsx(Field, { label: t("name"), children: _jsx("input", { className: inp, value: f.student_name, onChange: set("student_name"), required: true }) }), _jsx(Field, { label: t("father"), children: _jsx("input", { className: inp, value: f.father_name, onChange: set("father_name"), required: true }) }), _jsxs("div", { className: "grid grid-cols-2 gap-3", children: [_jsx(Field, { label: t("roll"), children: _jsx("input", { className: inp, inputMode: "numeric", value: f.roll_number, onChange: set("roll_number"), required: true }) }), _jsx(Field, { label: t("dob"), children: _jsx("input", { type: "date", className: inp, value: f.dob, onChange: set("dob"), required: true }) })] }), _jsx(Field, { label: t("mobile"), children: _jsx("input", { className: inp, inputMode: "numeric", value: f.mobile_number, onChange: set("mobile_number"), required: true }) }), _jsx(Field, { label: t("epid"), children: _jsx("input", { className: inp, value: f.e_punjab_id, onChange: set("e_punjab_id"), required: true }) }), s.id && isAdmin && _jsxs("label", { className: "flex items-center gap-2 text-sm", children: [_jsx("input", { type: "checkbox", checked: f.is_active, onChange: (e) => setF({ ...f, is_active: e.target.checked }) }), t("active")] }), !s.id && _jsx("p", { className: "text-xs text-slate-500", children: t("default_pw_note") }), _jsx(Err, { msg: err }), _jsxs("div", { className: "flex gap-3", children: [_jsx(Btn, { type: "submit", busy: busy, className: "flex-1", children: t("save") }), _jsx(Btn, { type: "button", variant: "ghost", onClick: onClose, children: t("cancel") })] })] }) }));
 }
-function BulkModal({ onClose, onDone }) {
+function BulkModal({ defaultClass, onClose, onDone }) {
     const { t } = useT();
+    const { me, classes, schools } = useScope();
+    const withSchool = me?.role === "admin" && schools.length > 1;
+    const [classId, setClassId] = useState(defaultClass || (classes.length === 1 ? classes[0].id : ""));
     const [rows, setRows] = useState([]), [res, setRes] = useState(null), [busy, setBusy] = useState(false), [err, setErr] = useState("");
     const KEYS = ["student_name", "father_name", "roll_number", "dob", "mobile_number", "e_punjab_id"];
     const load = async (file) => {
@@ -816,10 +948,12 @@ function BulkModal({ onClose, onDone }) {
         setRows(table.slice(1).map((r) => Object.fromEntries(head.map((h, i) => [h, (r[i] ?? "").trim()]))));
     };
     const send = async () => {
+        if (!classId)
+            return setErr(t("pick_class"));
         setBusy(true);
         setErr("");
         try {
-            const r = await api("bulk_add_students", { rows });
+            const r = await api("bulk_add_students", { class_id: classId, rows });
             setRes(r);
             onDone();
         }
@@ -838,44 +972,147 @@ function BulkModal({ onClose, onDone }) {
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 2000);
     };
-    return (_jsx(Modal, { title: t("bulk"), onClose: onClose, children: _jsxs("div", { className: "space-y-4 text-sm", children: [_jsxs("p", { className: "text-slate-600", children: ["CSV columns: ", _jsx("code", { children: KEYS.join(", ") }), ". Date: YYYY-MM-DD or DD-MM-YYYY. In Excel use Save As \u2192 CSV. Max 100 rows."] }), _jsxs(Btn, { variant: "ghost", onClick: template, children: [_jsx(Download, { className: "h-4 w-4" }), "Template"] }), _jsx("input", { type: "file", accept: ".csv,text/csv", onChange: (e) => load(e.target.files?.[0] ?? null) }), rows.length > 0 && !res && _jsxs("p", { children: [rows.length, " rows ready."] }), _jsx(Err, { msg: err }), res && (_jsxs("div", { className: "space-y-2", children: [_jsxs("p", { className: "font-semibold text-emerald-700", children: [res.added, " / ", res.results.length, " added."] }), res.results.filter((r) => !r.ok).map((r) => _jsxs("p", { className: "text-red-700", children: ["Row ", r.row, ": ", r.error] }, r.row))] })), _jsx("p", { className: "text-xs text-slate-500", children: t("default_pw_note") }), !res && _jsxs(Btn, { busy: busy, disabled: !rows.length, onClick: send, className: "w-full", children: [_jsx(Upload, { className: "h-4 w-4" }), t("submit")] })] }) }));
+    return (_jsx(Modal, { title: t("bulk"), onClose: onClose, children: _jsxs("div", { className: "space-y-4 text-sm", children: [_jsx(Field, { label: t("class"), children: _jsxs("select", { className: inp, value: classId, onChange: (e) => setClassId(e.target.value), children: [_jsx("option", { value: "", children: t("select_class") }), classes.map((c) => _jsx("option", { value: c.id, children: classLabel(c, withSchool) }, c.id))] }) }), _jsxs("p", { className: "text-slate-600", children: ["CSV columns: ", _jsx("code", { children: KEYS.join(", ") }), ". Date: YYYY-MM-DD or DD-MM-YYYY. In Excel use Save As \u2192 CSV. Max 100 rows. All rows go into the class chosen above."] }), _jsxs(Btn, { variant: "ghost", onClick: template, children: [_jsx(Download, { className: "h-4 w-4" }), "Template"] }), _jsx("input", { type: "file", accept: ".csv,text/csv", onChange: (e) => load(e.target.files?.[0] ?? null) }), rows.length > 0 && !res && _jsxs("p", { children: [rows.length, " rows ready."] }), _jsx(Err, { msg: err }), res && (_jsxs("div", { className: "space-y-2", children: [_jsxs("p", { className: "font-semibold text-emerald-700", children: [res.added, " / ", res.results.length, " added."] }), res.results.filter((r) => !r.ok).map((r) => _jsxs("p", { className: "text-red-700", children: ["Row ", r.row, ": ", r.error] }, r.row))] })), _jsx("p", { className: "text-xs text-slate-500", children: t("default_pw_note") }), !res && _jsxs(Btn, { busy: busy, disabled: !rows.length, onClick: send, className: "w-full", children: [_jsx(Upload, { className: "h-4 w-4" }), t("submit")] })] }) }));
 }
 function StaffPage() {
     const { t } = useT();
+    const { schools, reload: reloadScope } = useScope();
     const { data, loading, err, reload } = useLoad(() => api("list_staff"), []);
-    const [add, setAdd] = useState(false), [f, setF] = useState({ name: "", username: "", role: "teacher", password: "" }), [busy, setBusy] = useState(false), [e2, setE2] = useState("");
+    const [add, setAdd] = useState(false), [access, setAccess] = useState(null);
     const run = async (fn) => { try {
         await fn();
         notify(t("saved"));
         reload();
+        reloadScope();
     }
     catch (x) {
         notify(x.message, "err");
     } };
+    if (loading && !data)
+        return _jsx(Spinner, {});
+    if (err)
+        return _jsx(ErrorBox, { msg: err, retry: reload });
+    return (_jsxs(_Fragment, { children: [_jsxs(Btn, { onClick: () => setAdd(true), children: [_jsx(Plus, { className: "h-4 w-4" }), t("add_staff")] }), _jsx("div", { className: "grid gap-3 md:grid-cols-2", children: (data?.staff ?? []).map((s) => (_jsxs(Card, { children: [_jsxs("div", { className: "flex items-center justify-between gap-2", children: [_jsxs("div", { children: [_jsx("p", { className: "font-semibold", children: s.name }), _jsxs("p", { className: "text-xs text-slate-500", children: ["@", s.username, s.school_name ? ` · ${s.school_name}` : ""] })] }), _jsxs("div", { className: "flex gap-2", children: [_jsx(Chip, { tone: "blue", children: s.role }), _jsx(Chip, { tone: s.is_active ? "green" : "slate", children: s.is_active ? t("active") : t("inactive") })] })] }), s.role === "teacher" && _jsx("div", { className: "mt-2 flex flex-wrap gap-1.5", children: s.classes.length ? s.classes.map((c) => _jsxs(Chip, { tone: "slate", children: [c.class_name, " ", c.section] }, c.id)) : _jsx("span", { className: "text-xs text-slate-500", children: t("no_classes_yet") }) }), _jsxs("div", { className: "mt-3 flex flex-wrap gap-2", children: [s.role === "teacher" && _jsx(Btn, { variant: "ghost", className: "!px-3 !py-2", onClick: () => setAccess(s), children: t("edit_access") }), _jsx(Btn, { variant: "ghost", className: "!px-3 !py-2", onClick: () => { const p = window.prompt(t("new_pw")); if (p)
+                                        run(() => api("reset_staff_password", { id: s.id, new_password: p })); }, children: t("reset_pw") }), _jsx(Btn, { variant: "ghost", className: "!px-3 !py-2", onClick: () => run(() => api("set_staff_active", { id: s.id, is_active: !s.is_active })), children: s.is_active ? t("inactive") : t("active") })] })] }, s.id))) }), add && _jsx(StaffAddModal, { schools: schools, onClose: () => setAdd(false), onDone: () => { setAdd(false); reload(); } }), access && _jsx(TeacherAccessModal, { st: access, schools: schools, onClose: () => setAccess(null), onDone: () => { setAccess(null); reload(); } })] }));
+}
+function StaffAddModal({ schools, onClose, onDone }) {
+    const { t } = useT();
+    const [f, setF] = useState({ name: "", username: "", role: "teacher", password: "", school_id: schools.length === 1 ? schools[0].id : "" });
+    const [picked, setPicked] = useState([]);
+    const [busy, setBusy] = useState(false), [err, setErr] = useState("");
     const create = async (e) => {
         e.preventDefault();
+        setErr("");
+        if (f.role === "teacher" && !f.school_id)
+            return setErr(t("select_school"));
         setBusy(true);
-        setE2("");
         try {
-            await api("add_staff", f);
+            await api("add_staff", { ...f, class_ids: picked });
             notify(t("saved"));
-            setAdd(false);
-            setF({ name: "", username: "", role: "teacher", password: "" });
-            reload();
+            onDone();
         }
         catch (x) {
-            setE2(x.message);
+            setErr(x.message);
         }
         finally {
             setBusy(false);
         }
     };
-    if (loading && !data)
+    return (_jsx(Modal, { title: t("add_staff"), onClose: onClose, children: _jsxs("form", { onSubmit: create, className: "space-y-4", children: [_jsx(Field, { label: t("name"), children: _jsx("input", { className: inp, value: f.name, onChange: (e) => setF({ ...f, name: e.target.value }), required: true }) }), _jsx(Field, { label: t("username"), children: _jsx("input", { className: inp, value: f.username, autoCapitalize: "none", onChange: (e) => setF({ ...f, username: e.target.value }), required: true }) }), _jsx(Field, { label: t("role"), children: _jsxs("select", { className: inp, value: f.role, onChange: (e) => setF({ ...f, role: e.target.value }), children: [_jsx("option", { value: "teacher", children: t("teacher") }), _jsx("option", { value: "admin", children: t("admin") })] }) }), _jsx(Field, { label: t("password"), hint: "Min 8", children: _jsx("input", { type: "password", className: inp, value: f.password, onChange: (e) => setF({ ...f, password: e.target.value }), required: true, minLength: 8 }) }), f.role === "teacher" && (_jsxs(_Fragment, { children: [_jsx(Field, { label: t("school"), children: _jsxs("select", { className: inp, value: f.school_id, onChange: (e) => { setF({ ...f, school_id: e.target.value }); setPicked([]); }, required: true, children: [_jsx("option", { value: "", children: t("select_school") }), schools.map((x) => _jsx("option", { value: x.id, children: x.name }, x.id))] }) }), _jsx(Field, { label: t("assign_classes"), children: _jsx(ClassChecks, { schoolId: f.school_id, picked: picked, setPicked: setPicked }) })] })), _jsx(Err, { msg: err }), _jsx(Btn, { type: "submit", busy: busy, className: "w-full", children: t("save") })] }) }));
+}
+function TeacherAccessModal({ st, schools, onClose, onDone }) {
+    const { t } = useT();
+    const [schoolId, setSchoolId] = useState(st.school_id ?? "");
+    const [picked, setPicked] = useState(st.class_ids ?? []);
+    const [busy, setBusy] = useState(false), [err, setErr] = useState("");
+    const go = async (e) => {
+        e.preventDefault();
+        setErr("");
+        if (!schoolId)
+            return setErr(t("select_school"));
+        setBusy(true);
+        try {
+            await api("set_teacher_access", { id: st.id, school_id: schoolId, class_ids: picked });
+            notify(t("saved"));
+            onDone();
+        }
+        catch (x) {
+            setErr(x.message);
+        }
+        finally {
+            setBusy(false);
+        }
+    };
+    return (_jsx(Modal, { title: `${t("edit_access")}: ${st.name}`, onClose: onClose, children: _jsxs("form", { onSubmit: go, className: "space-y-4", children: [_jsx(Field, { label: t("school"), children: _jsxs("select", { className: inp, value: schoolId, onChange: (e) => { setSchoolId(e.target.value); setPicked([]); }, required: true, children: [_jsx("option", { value: "", children: t("select_school") }), schools.map((x) => _jsx("option", { value: x.id, children: x.name }, x.id))] }) }), _jsx(Field, { label: t("assign_classes"), children: _jsx(ClassChecks, { schoolId: schoolId, picked: picked, setPicked: setPicked }) }), _jsx(Err, { msg: err }), _jsx(Btn, { type: "submit", busy: busy, className: "w-full", children: t("save") })] }) }));
+}
+function SchoolsPage() {
+    const { t } = useT();
+    const { me, classes, reload: reloadScope } = useScope();
+    const isAdmin = me?.role === "admin";
+    const ov = useLoad(() => (isAdmin ? api("schools_overview") : Promise.resolve(null)), []);
+    const [modal, setModal] = useState(null);
+    const done = () => { setModal(null); ov.reload(); reloadScope(); };
+    const act = async (fn) => { try {
+        await fn();
+        notify(t("saved"));
+        ov.reload();
+        reloadScope();
+    }
+    catch (x) {
+        notify(x.message, "err");
+    } };
+    if (!isAdmin) {
+        return (_jsxs(_Fragment, { children: [_jsxs(Btn, { onClick: () => setModal({ type: "class" }), children: [_jsx(Plus, { className: "h-4 w-4" }), t("add_class")] }), !classes.length ? _jsx(Empty, { text: t("no_classes_yet") }) : (_jsx("div", { className: "grid gap-3 sm:grid-cols-2 lg:grid-cols-3", children: classes.map((c) => (_jsxs(Card, { children: [_jsx("p", { className: "text-xs text-slate-500", children: c.school_name }), _jsxs("p", { className: "text-lg font-semibold text-[#0f2a5c]", children: [c.class_name, " ", c.section] })] }, c.id))) })), modal?.type === "class" && _jsx(ClassModal, { onClose: () => setModal(null), onDone: done })] }));
+    }
+    if (ov.loading && !ov.data)
         return _jsx(Spinner, {});
-    if (err)
-        return _jsx(ErrorBox, { msg: err, retry: reload });
-    return (_jsxs(_Fragment, { children: [_jsxs(Btn, { onClick: () => setAdd(true), children: [_jsx(Plus, { className: "h-4 w-4" }), t("add_staff")] }), _jsx("div", { className: "grid gap-3 md:grid-cols-2", children: (data?.staff ?? []).map((s) => (_jsxs(Card, { children: [_jsxs("div", { className: "flex items-center justify-between gap-2", children: [_jsxs("div", { children: [_jsx("p", { className: "font-semibold", children: s.name }), _jsxs("p", { className: "text-xs text-slate-500", children: ["@", s.username] })] }), _jsxs("div", { className: "flex gap-2", children: [_jsx(Chip, { tone: "blue", children: s.role }), _jsx(Chip, { tone: s.is_active ? "green" : "slate", children: s.is_active ? t("active") : t("inactive") })] })] }), _jsxs("div", { className: "mt-3 flex flex-wrap gap-2", children: [_jsx(Btn, { variant: "ghost", className: "!px-3 !py-2", onClick: () => { const p = window.prompt(t("new_pw")); if (p)
-                                        run(() => api("reset_staff_password", { id: s.id, new_password: p })); }, children: t("reset_pw") }), _jsx(Btn, { variant: "ghost", className: "!px-3 !py-2", onClick: () => run(() => api("set_staff_active", { id: s.id, is_active: !s.is_active })), children: s.is_active ? t("inactive") : t("active") })] })] }, s.id))) }), add && (_jsx(Modal, { title: t("add_staff"), onClose: () => setAdd(false), children: _jsxs("form", { onSubmit: create, className: "space-y-4", children: [_jsx(Field, { label: t("name"), children: _jsx("input", { className: inp, value: f.name, onChange: (e) => setF({ ...f, name: e.target.value }), required: true }) }), _jsx(Field, { label: t("username"), children: _jsx("input", { className: inp, value: f.username, autoCapitalize: "none", onChange: (e) => setF({ ...f, username: e.target.value }), required: true }) }), _jsx(Field, { label: t("role"), children: _jsxs("select", { className: inp, value: f.role, onChange: (e) => setF({ ...f, role: e.target.value }), children: [_jsx("option", { value: "teacher", children: t("teacher") }), _jsx("option", { value: "admin", children: t("admin") })] }) }), _jsx(Field, { label: t("password"), hint: "Min 8", children: _jsx("input", { type: "password", className: inp, value: f.password, onChange: (e) => setF({ ...f, password: e.target.value }), required: true, minLength: 8 }) }), _jsx(Err, { msg: e2 }), _jsx(Btn, { type: "submit", busy: busy, className: "w-full", children: t("save") })] }) }))] }));
+    if (ov.err)
+        return _jsx(ErrorBox, { msg: ov.err, retry: ov.reload });
+    const schools = ov.data?.schools ?? [];
+    return (_jsxs(_Fragment, { children: [_jsxs(Btn, { onClick: () => setModal({ type: "school" }), children: [_jsx(Plus, { className: "h-4 w-4" }), t("add_school")] }), !schools.length ? _jsx(Empty, { text: t("nothing") }) : schools.map((sc) => (_jsxs(Card, { children: [_jsxs("div", { className: "flex flex-wrap items-start justify-between gap-3", children: [_jsxs("div", { children: [_jsxs("div", { className: "mb-1 flex flex-wrap items-center gap-2", children: [_jsx("h3", { className: "text-base font-semibold text-[#0f2a5c]", children: sc.name }), _jsx(Chip, { tone: sc.is_active ? "green" : "slate", children: sc.is_active ? t("active") : t("inactive") })] }), _jsxs("p", { className: "text-xs text-slate-500", children: [sc.classes.length, " ", t("classes"), " \u00B7 ", sc.student_count, " ", t("students_n"), " \u00B7 ", sc.teacher_count, " ", t("teachers_n")] })] }), _jsxs("div", { className: "flex flex-wrap gap-2", children: [_jsxs(Btn, { variant: "ghost", className: "!px-3 !py-2", onClick: () => setModal({ type: "class", school_id: sc.id, school_name: sc.name }), children: [_jsx(Plus, { className: "h-4 w-4" }), t("add_class")] }), _jsx(Btn, { variant: "ghost", className: "!px-3 !py-2", onClick: () => { const n = window.prompt(t("school_name"), sc.name); if (n && n.trim() !== sc.name)
+                                            act(() => api("update_school", { id: sc.id, name: n.trim() })); }, children: t("rename") }), _jsx(Btn, { variant: "ghost", className: "!px-3 !py-2", onClick: () => window.confirm(sc.is_active ? "Deactivate this school? Its teachers and students will not be able to log in." : "Activate this school?") && act(() => api("update_school", { id: sc.id, is_active: !sc.is_active })), children: sc.is_active ? t("inactive") : t("active") })] })] }), _jsx("div", { className: "mt-3 flex flex-wrap gap-2", children: sc.classes.length ? sc.classes.map((c) => _jsxs(Chip, { tone: "blue", children: [c.class_name, " ", c.section, " \u00B7 ", c.student_count] }, c.id)) : _jsx("span", { className: "text-xs text-slate-500", children: t("no_classes_yet") }) })] }, sc.id))), modal?.type === "school" && _jsx(SchoolModal, { onClose: () => setModal(null), onDone: done }), modal?.type === "class" && _jsx(ClassModal, { schoolId: modal.school_id, schoolName: modal.school_name, onClose: () => setModal(null), onDone: done })] }));
+}
+function SchoolModal({ onClose, onDone }) {
+    const { t } = useT();
+    const [name, setName] = useState(""), [busy, setBusy] = useState(false), [err, setErr] = useState("");
+    const go = async (e) => {
+        e.preventDefault();
+        setBusy(true);
+        setErr("");
+        try {
+            await api("add_school", { name });
+            notify(t("saved"));
+            onDone();
+        }
+        catch (x) {
+            setErr(x.message);
+        }
+        finally {
+            setBusy(false);
+        }
+    };
+    return (_jsx(Modal, { title: t("add_school"), onClose: onClose, children: _jsxs("form", { onSubmit: go, className: "space-y-4", children: [_jsx(Field, { label: t("school_name"), children: _jsx("input", { className: inp, value: name, maxLength: 80, onChange: (e) => setName(e.target.value), required: true, minLength: 2 }) }), _jsx(Err, { msg: err }), _jsx(Btn, { type: "submit", busy: busy, className: "w-full", children: t("save") })] }) }));
+}
+function ClassModal({ schoolId, schoolName, onClose, onDone }) {
+    const { t } = useT();
+    const [cn, setCn] = useState(""), [sec, setSec] = useState(""), [busy, setBusy] = useState(false), [err, setErr] = useState("");
+    const go = async (e) => {
+        e.preventDefault();
+        setBusy(true);
+        setErr("");
+        try {
+            await api("add_class", { school_id: schoolId, class_name: cn, section: sec });
+            notify(t("saved"));
+            onDone();
+        }
+        catch (x) {
+            setErr(x.message);
+        }
+        finally {
+            setBusy(false);
+        }
+    };
+    return (_jsx(Modal, { title: `${t("add_class")}${schoolName ? ` · ${schoolName}` : ""}`, onClose: onClose, children: _jsxs("form", { onSubmit: go, className: "space-y-4", children: [_jsx(Field, { label: t("class_name"), children: _jsx("input", { className: inp, value: cn, maxLength: 20, onChange: (e) => setCn(e.target.value), required: true }) }), _jsx(Field, { label: t("section_name"), children: _jsx("input", { className: inp, value: sec, maxLength: 10, onChange: (e) => setSec(e.target.value), required: true }) }), _jsx(Err, { msg: err }), _jsx(Btn, { type: "submit", busy: busy, className: "w-full", children: t("save") })] }) }));
 }
 /* ================================== ROOT ================================== */
 function Home() {

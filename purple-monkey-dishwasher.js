@@ -100,7 +100,7 @@ const ROWS = [
     ["nothing", "Nothing found.", "ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ।", "Kuch nahi mila."],
     ["add_student", "Add student", "ਵਿਦਿਆਰਥੀ ਜੋੜੋ", "Student add karo"],
     ["bulk", "Bulk upload (CSV)", "ਬਲਕ ਅਪਲੋਡ (CSV)", "Bulk upload (CSV)"],
-    ["default_pw_note", "New students get the default password 12345678 and must change it on first login.", "ਨਵੇਂ ਵਿਦਿਆਰਥੀਆਂ ਦਾ ਡਿਫਾਲਟ ਪਾਸਵਰਡ 12345678 ਹੁੰਦਾ ਹੈ, ਪਹਿਲੀ ਲਾਗਇਨ 'ਤੇ ਬਦਲਣਾ ਪਵੇਗਾ।", "Naye students ka default password 12345678 hota hai, pehli login par badalna padega."],
+    ["default_pw_note", "New students: on the login page tick \"first time login\", enter roll number, e-Punjab ID and date of birth, then set a new password. (The default password 12345678 works only together with e-Punjab ID and date of birth.)", "ਨਵੇਂ ਵਿਦਿਆਰਥੀ: ਲਾਗਇਨ ਪੰਨੇ 'ਤੇ \"ਪਹਿਲੀ ਵਾਰ ਲਾਗਇਨ\" ਚੁਣੋ, ਰੋਲ ਨੰਬਰ, ਈ-ਪੰਜਾਬ ਆਈਡੀ ਅਤੇ ਜਨਮ ਮਿਤੀ ਭਰੋ, ਫਿਰ ਨਵਾਂ ਪਾਸਵਰਡ ਬਣਾਓ। (ਡਿਫਾਲਟ ਪਾਸਵਰਡ 12345678 ਸਿਰਫ਼ ਈ-ਪੰਜਾਬ ਆਈਡੀ ਅਤੇ ਜਨਮ ਮਿਤੀ ਨਾਲ ਹੀ ਚੱਲਦਾ ਹੈ।)", "Naye students: login page par \"first time login\" tick karo, roll number, e-Punjab ID aur date of birth bharo, phir naya password banao. (Default password 12345678 sirf e-Punjab ID aur date of birth ke saath chalta hai.)"],
     ["reset_pw", "Reset password", "ਪਾਸਵਰਡ ਰੀਸੈੱਟ", "Password reset"],
     ["confirm_reset", "Reset to default password 12345678?", "ਡਿਫਾਲਟ ਪਾਸਵਰਡ 12345678 'ਤੇ ਰੀਸੈੱਟ ਕਰਨਾ ਹੈ?", "Default password 12345678 par reset karna hai?"],
     ["active", "Active", "ਚਾਲੂ", "Active"],
@@ -180,120 +180,125 @@ const ROWS = [
     ["edit_staff", "Edit details", "ਵੇਰਵੇ ਸੋਧੋ", "Details edit karo"],
     ["staff_name", "Full name", "ਪੂਰਾ ਨਾਮ", "Poora naam"],
     ["created", "Created", "ਬਣਾਇਆ", "Created"],
-    ["link_hint", "Tip: web links (https://…) become clickable automatically.", "", "Tip: web links (https://…) apne aap clickable ho jaate hain."],
-    ["shots", "Screenshots", "", "Screenshots"],
-    ["shots_hint", "JPG, PNG or WEBP · up to {n} images · 5 MB each", "", "JPG, PNG ya WEBP · {n} images tak · har ek 5 MB"],
-    ["max_shots", "You can add up to {n} screenshots.", "", "Aap sirf {n} screenshots laga sakte ho."],
-    ["i_add", "Add", "", "Add"],
-    ["open_image", "Open full image", "", "Poori image kholo"],
-    ["d_open", "Open", "", "Open"],
-    ["d_answered", "Answered", "", "Answered"],
-    ["d_resolved", "Resolved", "", "Resolved"],
-    ["mark_open", "Reopen", "", "Dobara open karo"],
-    ["mark_answered", "Mark answered", "", "Answered mark karo"],
-    ["mark_resolved", "Mark resolved", "", "Resolved mark karo"],
-    ["my_doubts", "My doubts", "", "Mere doubts"],
-    ["ask_doubt", "Ask a doubt", "", "Doubt poochho"],
-    ["no_doubts", "No questions yet.", "", "Abhi koi question nahi."],
-    ["doubt_sent", "Your question was sent to the teacher.", "", "Aapka question teacher ko bhej diya gaya."],
-    ["your_question", "Your question", "", "Aapka question"],
-    ["all_acts", "All activities", "", "Sab activities"],
-    ["st_label", "Status", "", "Status"],
-    ["doubts", "Doubts", "", "Doubts"],
-    ["i_preview", "Preview (not saved yet)", "", "Preview (abhi save nahi hua)"],
-    ["remove_photo", "Remove photo", "", "Photo hatao"],
-    ["csv_empty", "The file has no rows.", "", "File mein koi row nahi hai."],
-    ["csv_need_epid", "The file needs an e_punjab_id column.", "", "File mein e_punjab_id column zaroori hai."],
-    ["csv_max", "Maximum 200 rows per file.", "", "Ek file mein max 200 rows."],
-    ["csv_help", "Columns (only e_punjab_id is required for existing students; empty cells never overwrite saved data):", "", "Columns (existing students ke liye sirf e_punjab_id zaroori hai; khali cell purana data kabhi overwrite nahi karta):"],
-    ["i_template", "Template", "", "Template"],
-    ["rows_ready", "rows ready.", "", "rows ready hain."],
-    ["check_file", "Check file (preview)", "", "File check karo (preview)"],
-    ["recent_imports", "Recent imports", "", "Pichhle imports"],
-    ["i_undo", "Undo import", "", "Import undo karo"],
-    ["i_undone", "Undone", "", "Undo ho gaya"],
-    ["confirm_undo", "Undo this import? Updated students are restored and newly added students are deactivated.", "", "Ye import undo karein? Update hue students purane data par aayenge aur naye added students deactivate honge."],
-    ["grp_new", "New students", "", "Naye students"],
-    ["grp_existing", "Existing students", "", "Maujooda students"],
-    ["grp_review", "Needs your review", "", "Aapki review chahiye"],
-    ["grp_error", "Errors", "", "Errors"],
-    ["csv_rules", "Matching: exact e-Punjab ID is trusted first. Similar students (score {h}%+ recommended update, {r}–{h}% manual review) are NEVER merged automatically.", "", "Matching: pehle exact e-Punjab ID. Milte-julte students (score {h}%+ update recommend, {r}–{h}% manual review) kabhi automatically merge nahi hote."],
-    ["confidence", "Match", "", "Match"],
-    ["existing_is", "Existing record", "", "Maujooda record"],
-    ["act_update", "Same student – update", "", "Wahi student – update"],
-    ["act_create", "Different student – add new", "", "Alag student – naya add"],
-    ["act_skip", "Skip", "", "Skip"],
-    ["confirm_import", "Confirm import", "", "Import confirm karo"],
-    ["i_back", "Back", "", "Wapas"],
-    ["import_done", "Import finished", "", "Import ho gaya"],
-    ["i_total", "Total", "", "Total"],
-    ["i_added", "Added", "", "Added"],
-    ["i_updated", "Updated", "", "Updated"],
-    ["i_skipped", "Skipped", "", "Skipped"],
-    ["i_failed", "Failed", "", "Failed"],
-    ["dups_prevented", "Duplicates prevented", "", "Duplicates roke gaye"],
-    ["error_report", "Download error report", "", "Error report download"],
-    ["first_nopw", "No password needed for first login. We verify your e-Punjab ID and date of birth, then you set a new password.", "", "Pehli baar login mein password nahi chahiye. e-Punjab ID aur date of birth se verify hoga, phir aap naya password banaoge."],
-    ["start_date", "Start date (optional)", "", "Start date (optional)"],
-    ["save_draft", "Save as draft", "", "Draft save karo"],
-    ["st_draft", "Draft", "", "Draft"],
-    ["st_published", "Active", "", "Active"],
-    ["st_completed", "Completed", "", "Completed"],
-    ["st_closed", "Closed", "", "Closed"],
-    ["st_archived", "Archived", "", "Archived"],
-    ["complete_act", "Mark completed", "", "Completed mark karo"],
-    ["separate_note", "A separate activity is created for each selected class. Closing one class never closes the others.", "", "Har selected class ke liye alag activity banti hai. Ek class band karne se doosri band nahi hoti."],
-    ["other_classes", "Other classes", "", "Doosri classes"],
-    ["starts", "Starts", "", "Shuru"],
-    ["delete", "Delete", "", "Delete"],
-    ["deleted", "Deleted permanently.", "", "Permanently delete ho gaya."],
-    ["delete_title", "Delete permanently?", "", "Permanently delete karna hai?"],
-    ["del_forever", "This cannot be undone.", "", "Ye undo nahi ho sakta."],
-    ["delete_forever", "Delete forever", "", "Hamesha ke liye delete"],
-    ["admin_pw", "Your admin password", "", "Aapka admin password"],
-    ["del_warn_school", "Deletes this school with ALL its classes, teachers' access, students, activities, submissions, leaves, doubts, notices and files.", "", "Ye school aur uski SAARI classes, students, activities, submissions, leaves, doubts, notices aur files delete kar dega."],
-    ["del_warn_class", "Deletes this class with its students, activities, submissions, leaves, doubts, notices and files.", "", "Ye class aur uske students, activities, submissions, leaves, doubts, notices aur files delete kar dega."],
-    ["del_warn_teacher", "Deletes this teacher account and the teacher's own support tickets. Students and activities stay.", "", "Ye teacher account aur uske support tickets delete karega. Students aur activities rahenge."],
-    ["del_warn_student", "Deletes this student with leaves, submissions, doubts, photo and files.", "", "Ye student aur uski leaves, submissions, doubts, photo aur files delete karega."],
-    ["del_warn_activity", "Deletes this activity with all submissions, doubts and files.", "", "Ye activity aur uski saari submissions, doubts aur files delete karega."],
-    ["del_warn_submission", "Deletes this submission and its screenshot.", "", "Ye submission aur uska screenshot delete karega."],
-    ["del_warn_leave", "Deletes this leave application and its attachment.", "", "Ye leave application aur uska attachment delete karega."],
-    ["del_warn_doubt", "Deletes this doubt with all replies and screenshots.", "", "Ye doubt aur uske saare replies aur screenshots delete karega."],
-    ["del_warn_ticket", "Deletes this support ticket with all replies and screenshots.", "", "Ye support ticket aur uske saare replies aur screenshots delete karega."],
-    ["del_warn_notice", "Deletes this notice.", "", "Ye notice delete karega."],
-    ["notices", "Notices", "", "Notices"],
-    ["new_notice", "New notice", "", "Naya notice"],
-    ["notice_title", "Notice title", "", "Notice ka title"],
-    ["notice_body", "Message", "", "Message"],
-    ["notice_for", "Send to classes", "", "Kin classes ko bhejna hai"],
-    ["notice_sent", "Notice sent.", "", "Notice bhej diya."],
-    ["no_notices", "No notices yet.", "", "Abhi koi notice nahi."],
-    ["pick_one_class", "Pick at least one class.", "", "Kam se kam ek class chuno."],
-    ["monitor", "Live activity", "", "Live activity"],
-    ["online_now", "Online now (5 min)", "", "Abhi online (5 min)"],
-    ["active_24h", "Active in 24 hours", "", "24 ghante me active"],
-    ["logins_day", "Logins (24h)", "", "Logins (24 ghante)"],
-    ["logins_week", "Logins (7 days)", "", "Logins (7 din)"],
-    ["students_n2", "Students", "", "Students"],
-    ["teachers_n2", "Teachers", "", "Teachers"],
-    ["of_total", "of", "", "me se"],
-    ["who_online", "Who is online", "", "Kaun online hai"],
-    ["recent_logins", "Recent logins", "", "Haal ke logins"],
-    ["nobody", "Nobody online right now.", "", "Abhi koi online nahi."],
-    ["refresh", "Refresh", "", "Refresh"],
-    ["auto_refresh", "Updates every 30 seconds", "", "Har 30 second me update hota hai"],
-    ["backup_reset", "Backup & restart", "", "Backup aur restart"],
-    ["backup_h", "Download a backup", "", "Backup download karo"],
-    ["backup_p", "One ZIP with a CSV file for every table (no passwords). Do this before any big delete or restart.", "", "Ek ZIP jisme har table ki CSV file hogi (passwords nahi). Bade delete ya restart se pehle ye karo."],
-    ["backup_btn", "Download backup ZIP", "", "Backup ZIP download karo"],
-    ["backup_done", "Backup downloaded.", "", "Backup download ho gaya."],
-    ["reset_h", "Full restart of the website", "", "Website ka full restart"],
-    ["reset_p", "Deletes EVERYTHING: all schools, classes, teachers, students, activities, leaves, doubts, tickets, notices, photos and files, and also this admin account. Afterwards the first-time setup (with the setup key) starts again.", "", "SAB KUCH delete kar deta hai: saare schools, classes, teachers, students, activities, leaves, doubts, tickets, notices, photos, files aur ye admin account bhi. Uske baad first-time setup (setup key ke saath) dobara shuru hoga."],
-    ["setup_key", "Setup key", "", "Setup key"],
-    ["type_reset", "Type RESET to confirm", "", "Confirm karne ke liye RESET likho"],
-    ["reset_btn", "Delete everything and restart", "", "Sab delete karo aur restart karo"],
-    ["reset_ok", "Website reset. Setup will start again.", "", "Website reset ho gayi. Setup dobara shuru hoga."],
-    ["export_csv", "Export CSV", "", "CSV export"],
+    ["link_hint", "Tip: web links (https://…) become clickable automatically.", "ਸੁਝਾਅ: ਵੈੱਬ ਲਿੰਕ (https://…) ਆਪਣੇ ਆਪ ਕਲਿੱਕ ਕਰਨ ਯੋਗ ਬਣ ਜਾਂਦੇ ਹਨ।", "Tip: web links (https://…) apne aap clickable ho jaate hain."],
+    ["shots", "Screenshots", "ਸਕ੍ਰੀਨਸ਼ਾਟ", "Screenshots"],
+    ["shots_hint", "JPG, PNG or WEBP · up to {n} images · 5 MB each", "JPG, PNG ਜਾਂ WEBP · {n} ਤੱਕ ਤਸਵੀਰਾਂ · ਹਰ ਇੱਕ 5 MB ਤੱਕ", "JPG, PNG ya WEBP · {n} images tak · har ek 5 MB"],
+    ["max_shots", "You can add up to {n} screenshots.", "ਤੁਸੀਂ {n} ਤੱਕ ਸਕ੍ਰੀਨਸ਼ਾਟ ਜੋੜ ਸਕਦੇ ਹੋ।", "Aap sirf {n} screenshots laga sakte ho."],
+    ["i_add", "Add", "ਜੋੜੋ", "Add"],
+    ["open_image", "Open full image", "ਪੂਰੀ ਤਸਵੀਰ ਖੋਲ੍ਹੋ", "Poori image kholo"],
+    ["d_open", "Open", "ਖੁੱਲ੍ਹਾ", "Open"],
+    ["d_answered", "Answered", "ਜਵਾਬ ਦਿੱਤਾ", "Answered"],
+    ["d_resolved", "Resolved", "ਹੱਲ ਹੋ ਗਿਆ", "Resolved"],
+    ["mark_open", "Reopen", "ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ", "Dobara open karo"],
+    ["mark_answered", "Mark answered", "ਜਵਾਬ ਦਿੱਤਾ ਵਜੋਂ ਚਿੰਨ੍ਹਿਤ ਕਰੋ", "Answered mark karo"],
+    ["mark_resolved", "Mark resolved", "ਹੱਲ ਹੋਇਆ ਵਜੋਂ ਚਿੰਨ੍ਹਿਤ ਕਰੋ", "Resolved mark karo"],
+    ["my_doubts", "My doubts", "ਮੇਰੇ ਸਵਾਲ", "Mere doubts"],
+    ["ask_doubt", "Ask a doubt", "ਸਵਾਲ ਪੁੱਛੋ", "Doubt poochho"],
+    ["no_doubts", "No questions yet.", "ਹਾਲੇ ਕੋਈ ਸਵਾਲ ਨਹੀਂ।", "Abhi koi question nahi."],
+    ["doubt_sent", "Your question was sent to the teacher.", "ਤੁਹਾਡਾ ਸਵਾਲ ਅਧਿਆਪਕ ਨੂੰ ਭੇਜ ਦਿੱਤਾ ਗਿਆ।", "Aapka question teacher ko bhej diya gaya."],
+    ["your_question", "Your question", "ਤੁਹਾਡਾ ਸਵਾਲ", "Aapka question"],
+    ["all_acts", "All activities", "ਸਾਰੀਆਂ ਗਤੀਵਿਧੀਆਂ", "Sab activities"],
+    ["st_label", "Status", "ਸਥਿਤੀ", "Status"],
+    ["doubts", "Doubts", "ਸਵਾਲ", "Doubts"],
+    ["i_preview", "Preview (not saved yet)", "ਝਲਕ (ਹਾਲੇ ਸੇਵ ਨਹੀਂ ਹੋਈ)", "Preview (abhi save nahi hua)"],
+    ["remove_photo", "Remove photo", "ਫੋਟੋ ਹਟਾਓ", "Photo hatao"],
+    ["csv_empty", "The file has no rows.", "ਫ਼ਾਈਲ ਵਿੱਚ ਕੋਈ ਕਤਾਰ ਨਹੀਂ ਹੈ।", "File mein koi row nahi hai."],
+    ["csv_need_epid", "The file needs an e_punjab_id column.", "ਫ਼ਾਈਲ ਵਿੱਚ e_punjab_id ਕਾਲਮ ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ।", "File mein e_punjab_id column zaroori hai."],
+    ["csv_max", "Maximum 200 rows per file.", "ਹਰ ਫ਼ਾਈਲ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ 200 ਕਤਾਰਾਂ।", "Ek file mein max 200 rows."],
+    ["csv_help", "Columns (only e_punjab_id is required for existing students; empty cells never overwrite saved data):", "ਕਾਲਮ (ਮੌਜੂਦਾ ਵਿਦਿਆਰਥੀਆਂ ਲਈ ਸਿਰਫ਼ e_punjab_id ਜ਼ਰੂਰੀ ਹੈ; ਖਾਲੀ ਖਾਨੇ ਸੇਵ ਕੀਤਾ ਡਾਟਾ ਕਦੇ ਨਹੀਂ ਬਦਲਦੇ):", "Columns (existing students ke liye sirf e_punjab_id zaroori hai; khali cell purana data kabhi overwrite nahi karta):"],
+    ["i_template", "Template", "ਟੈਂਪਲੇਟ", "Template"],
+    ["rows_ready", "rows ready.", "ਕਤਾਰਾਂ ਤਿਆਰ ਹਨ।", "rows ready hain."],
+    ["check_file", "Check file (preview)", "ਫ਼ਾਈਲ ਜਾਂਚੋ (ਝਲਕ)", "File check karo (preview)"],
+    ["recent_imports", "Recent imports", "ਹਾਲੀਆ ਇੰਪੋਰਟ", "Pichhle imports"],
+    ["i_undo", "Undo import", "ਇੰਪੋਰਟ ਵਾਪਸ ਕਰੋ", "Import undo karo"],
+    ["i_undone", "Undone", "ਵਾਪਸ ਕੀਤਾ", "Undo ho gaya"],
+    ["confirm_undo", "Undo this import? Updated students are restored and newly added students are deactivated.", "ਇਹ ਇੰਪੋਰਟ ਵਾਪਸ ਕਰਨੀ ਹੈ? ਅੱਪਡੇਟ ਕੀਤੇ ਵਿਦਿਆਰਥੀ ਪਹਿਲਾਂ ਵਰਗੇ ਹੋ ਜਾਣਗੇ ਅਤੇ ਨਵੇਂ ਜੋੜੇ ਵਿਦਿਆਰਥੀ ਬੰਦ ਕਰ ਦਿੱਤੇ ਜਾਣਗੇ।", "Ye import undo karein? Update hue students purane data par aayenge aur naye added students deactivate honge."],
+    ["grp_new", "New students", "ਨਵੇਂ ਵਿਦਿਆਰਥੀ", "Naye students"],
+    ["grp_existing", "Existing students", "ਮੌਜੂਦਾ ਵਿਦਿਆਰਥੀ", "Maujooda students"],
+    ["grp_review", "Needs your review", "ਤੁਹਾਡੀ ਸਮੀਖਿਆ ਲੋੜੀਂਦੀ ਹੈ", "Aapki review chahiye"],
+    ["grp_error", "Errors", "ਗਲਤੀਆਂ", "Errors"],
+    ["csv_rules", "Matching: exact e-Punjab ID is trusted first. Similar students (score {h}%+ recommended update, {r}–{h}% manual review) are NEVER merged automatically.", "ਮਿਲਾਨ: ਪਹਿਲਾਂ ਬਿਲਕੁਲ ਸਹੀ ਈ-ਪੰਜਾਬ ਆਈਡੀ ਮੰਨੀ ਜਾਂਦੀ ਹੈ। ਮਿਲਦੇ-ਜੁਲਦੇ ਵਿਦਿਆਰਥੀ (ਸਕੋਰ {h}%+ ਅੱਪਡੇਟ ਦੀ ਸਿਫ਼ਾਰਸ਼, {r}–{h}% ਹੱਥੀਂ ਜਾਂਚ) ਕਦੇ ਆਪਣੇ ਆਪ ਨਹੀਂ ਮਿਲਾਏ ਜਾਂਦੇ।", "Matching: pehle exact e-Punjab ID. Milte-julte students (score {h}%+ update recommend, {r}–{h}% manual review) kabhi automatically merge nahi hote."],
+    ["confidence", "Match", "ਮਿਲਾਨ", "Match"],
+    ["existing_is", "Existing record", "ਮੌਜੂਦਾ ਰਿਕਾਰਡ", "Maujooda record"],
+    ["act_update", "Same student – update", "ਇੱਕੋ ਵਿਦਿਆਰਥੀ – ਅੱਪਡੇਟ ਕਰੋ", "Wahi student – update"],
+    ["act_create", "Different student – add new", "ਵੱਖਰਾ ਵਿਦਿਆਰਥੀ – ਨਵਾਂ ਜੋੜੋ", "Alag student – naya add"],
+    ["act_skip", "Skip", "ਛੱਡੋ", "Skip"],
+    ["confirm_import", "Confirm import", "ਇੰਪੋਰਟ ਪੱਕੀ ਕਰੋ", "Import confirm karo"],
+    ["i_back", "Back", "ਵਾਪਸ", "Wapas"],
+    ["import_done", "Import finished", "ਇੰਪੋਰਟ ਪੂਰੀ ਹੋਈ", "Import ho gaya"],
+    ["i_total", "Total", "ਕੁੱਲ", "Total"],
+    ["i_added", "Added", "ਜੋੜੇ ਗਏ", "Added"],
+    ["i_updated", "Updated", "ਅੱਪਡੇਟ ਹੋਏ", "Updated"],
+    ["i_skipped", "Skipped", "ਛੱਡੇ ਗਏ", "Skipped"],
+    ["i_failed", "Failed", "ਅਸਫ਼ਲ", "Failed"],
+    ["dups_prevented", "Duplicates prevented", "ਡੁਪਲੀਕੇਟ ਰੋਕੇ ਗਏ", "Duplicates roke gaye"],
+    ["error_report", "Download error report", "ਗਲਤੀ ਰਿਪੋਰਟ ਡਾਊਨਲੋਡ ਕਰੋ", "Error report download"],
+    ["first_nopw", "No password needed for first login. We verify your e-Punjab ID and date of birth, then you set a new password.", "ਪਹਿਲੀ ਵਾਰ ਲਾਗਇਨ ਲਈ ਪਾਸਵਰਡ ਦੀ ਲੋੜ ਨਹੀਂ। ਅਸੀਂ ਤੁਹਾਡੀ ਈ-ਪੰਜਾਬ ਆਈਡੀ ਅਤੇ ਜਨਮ ਮਿਤੀ ਜਾਂਚਾਂਗੇ, ਫਿਰ ਤੁਸੀਂ ਨਵਾਂ ਪਾਸਵਰਡ ਬਣਾਓਗੇ।", "Pehli baar login mein password nahi chahiye. e-Punjab ID aur date of birth se verify hoga, phir aap naya password banaoge."],
+    ["start_date", "Start date (optional)", "ਸ਼ੁਰੂ ਹੋਣ ਦੀ ਮਿਤੀ (ਜ਼ਰੂਰੀ ਨਹੀਂ)", "Start date (optional)"],
+    ["save_draft", "Save as draft", "ਡਰਾਫ਼ਟ ਵਜੋਂ ਸੇਵ ਕਰੋ", "Draft save karo"],
+    ["st_draft", "Draft", "ਡਰਾਫ਼ਟ", "Draft"],
+    ["st_published", "Active", "ਚਾਲੂ", "Active"],
+    ["st_completed", "Completed", "ਮੁਕੰਮਲ", "Completed"],
+    ["st_closed", "Closed", "ਬੰਦ", "Closed"],
+    ["st_archived", "Archived", "ਆਰਕਾਈਵ", "Archived"],
+    ["complete_act", "Mark completed", "ਮੁਕੰਮਲ ਵਜੋਂ ਚਿੰਨ੍ਹਿਤ ਕਰੋ", "Completed mark karo"],
+    ["separate_note", "A separate activity is created for each selected class. Closing one class never closes the others.", "ਹਰ ਚੁਣੀ ਜਮਾਤ ਲਈ ਵੱਖਰੀ ਗਤੀਵਿਧੀ ਬਣਦੀ ਹੈ। ਇੱਕ ਜਮਾਤ ਬੰਦ ਕਰਨ ਨਾਲ ਬਾਕੀ ਬੰਦ ਨਹੀਂ ਹੁੰਦੀਆਂ।", "Har selected class ke liye alag activity banti hai. Ek class band karne se doosri band nahi hoti."],
+    ["other_classes", "Other classes", "ਹੋਰ ਜਮਾਤਾਂ", "Doosri classes"],
+    ["starts", "Starts", "ਸ਼ੁਰੂ", "Shuru"],
+    ["delete", "Delete", "ਮਿਟਾਓ", "Delete"],
+    ["deleted", "Deleted permanently.", "ਹਮੇਸ਼ਾ ਲਈ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ।", "Permanently delete ho gaya."],
+    ["delete_title", "Delete permanently?", "ਹਮੇਸ਼ਾ ਲਈ ਮਿਟਾਉਣਾ ਹੈ?", "Permanently delete karna hai?"],
+    ["del_forever", "This cannot be undone.", "ਇਹ ਵਾਪਸ ਨਹੀਂ ਹੋ ਸਕਦਾ।", "Ye undo nahi ho sakta."],
+    ["delete_forever", "Delete forever", "ਹਮੇਸ਼ਾ ਲਈ ਮਿਟਾਓ", "Hamesha ke liye delete"],
+    ["admin_pw", "Your admin password", "ਤੁਹਾਡਾ ਐਡਮਿਨ ਪਾਸਵਰਡ", "Aapka admin password"],
+    ["del_warn_school", "Deletes this school with ALL its classes, teachers' access, students, activities, submissions, leaves, doubts, notices and files.", "ਇਹ ਸਕੂਲ ਅਤੇ ਇਸ ਦੀਆਂ ਸਾਰੀਆਂ ਜਮਾਤਾਂ, ਵਿਦਿਆਰਥੀ, ਗਤੀਵਿਧੀਆਂ, ਸਬਮਿਸ਼ਨ, ਛੁੱਟੀਆਂ, ਸਵਾਲ, ਨੋਟਿਸ ਅਤੇ ਫ਼ਾਈਲਾਂ ਮਿਟਾ ਦੇਵੇਗਾ।", "Ye school aur uski SAARI classes, students, activities, submissions, leaves, doubts, notices aur files delete kar dega."],
+    ["del_warn_class", "Deletes this class with its students, activities, submissions, leaves, doubts, notices and files.", "ਇਹ ਜਮਾਤ ਅਤੇ ਇਸ ਦੇ ਵਿਦਿਆਰਥੀ, ਗਤੀਵਿਧੀਆਂ, ਸਬਮਿਸ਼ਨ, ਛੁੱਟੀਆਂ, ਸਵਾਲ, ਨੋਟਿਸ ਅਤੇ ਫ਼ਾਈਲਾਂ ਮਿਟਾ ਦੇਵੇਗਾ।", "Ye class aur uske students, activities, submissions, leaves, doubts, notices aur files delete kar dega."],
+    ["del_warn_teacher", "Deletes this teacher account and the teacher's own support tickets. Students and activities stay.", "ਇਹ ਅਧਿਆਪਕ ਦਾ ਖਾਤਾ ਅਤੇ ਉਸ ਦੀਆਂ ਸਹਾਇਤਾ ਬੇਨਤੀਆਂ ਮਿਟਾ ਦੇਵੇਗਾ। ਵਿਦਿਆਰਥੀ ਅਤੇ ਗਤੀਵਿਧੀਆਂ ਰਹਿਣਗੀਆਂ।", "Ye teacher account aur uske support tickets delete karega. Students aur activities rahenge."],
+    ["del_warn_student", "Deletes this student with leaves, submissions, doubts, photo and files.", "ਇਹ ਵਿਦਿਆਰਥੀ ਅਤੇ ਉਸ ਦੀਆਂ ਛੁੱਟੀਆਂ, ਸਬਮਿਸ਼ਨ, ਸਵਾਲ, ਫੋਟੋ ਅਤੇ ਫ਼ਾਈਲਾਂ ਮਿਟਾ ਦੇਵੇਗਾ।", "Ye student aur uski leaves, submissions, doubts, photo aur files delete karega."],
+    ["del_warn_activity", "Deletes this activity with all submissions, doubts and files.", "ਇਹ ਗਤੀਵਿਧੀ ਅਤੇ ਇਸ ਦੀਆਂ ਸਾਰੀਆਂ ਸਬਮਿਸ਼ਨ, ਸਵਾਲ ਅਤੇ ਫ਼ਾਈਲਾਂ ਮਿਟਾ ਦੇਵੇਗਾ।", "Ye activity aur uski saari submissions, doubts aur files delete karega."],
+    ["del_warn_submission", "Deletes this submission and its screenshot.", "ਇਹ ਸਬਮਿਸ਼ਨ ਅਤੇ ਇਸ ਦਾ ਸਕ੍ਰੀਨਸ਼ਾਟ ਮਿਟਾ ਦੇਵੇਗਾ।", "Ye submission aur uska screenshot delete karega."],
+    ["del_warn_leave", "Deletes this leave application and its attachment.", "ਇਹ ਛੁੱਟੀ ਦੀ ਅਰਜ਼ੀ ਅਤੇ ਇਸ ਦਾ ਅਟੈਚਮੈਂਟ ਮਿਟਾ ਦੇਵੇਗਾ।", "Ye leave application aur uska attachment delete karega."],
+    ["del_warn_doubt", "Deletes this doubt with all replies and screenshots.", "ਇਹ ਸਵਾਲ ਅਤੇ ਇਸ ਦੇ ਸਾਰੇ ਜਵਾਬ ਤੇ ਸਕ੍ਰੀਨਸ਼ਾਟ ਮਿਟਾ ਦੇਵੇਗਾ।", "Ye doubt aur uske saare replies aur screenshots delete karega."],
+    ["del_warn_ticket", "Deletes this support ticket with all replies and screenshots.", "ਇਹ ਸਹਾਇਤਾ ਬੇਨਤੀ ਅਤੇ ਇਸ ਦੇ ਸਾਰੇ ਜਵਾਬ ਤੇ ਸਕ੍ਰੀਨਸ਼ਾਟ ਮਿਟਾ ਦੇਵੇਗਾ।", "Ye support ticket aur uske saare replies aur screenshots delete karega."],
+    ["del_warn_notice", "Deletes this notice.", "ਇਹ ਨੋਟਿਸ ਮਿਟਾ ਦੇਵੇਗਾ।", "Ye notice delete karega."],
+    ["notices", "Notices", "ਨੋਟਿਸ", "Notices"],
+    ["new_notice", "New notice", "ਨਵਾਂ ਨੋਟਿਸ", "Naya notice"],
+    ["notice_title", "Notice title", "ਨੋਟਿਸ ਦਾ ਸਿਰਲੇਖ", "Notice ka title"],
+    ["notice_body", "Message", "ਸੁਨੇਹਾ", "Message"],
+    ["notice_for", "Send to classes", "ਕਿਹੜੀਆਂ ਜਮਾਤਾਂ ਨੂੰ ਭੇਜਣਾ ਹੈ", "Kin classes ko bhejna hai"],
+    ["notice_sent", "Notice sent.", "ਨੋਟਿਸ ਭੇਜ ਦਿੱਤਾ ਗਿਆ।", "Notice bhej diya."],
+    ["no_notices", "No notices yet.", "ਹਾਲੇ ਕੋਈ ਨੋਟਿਸ ਨਹੀਂ।", "Abhi koi notice nahi."],
+    ["pick_one_class", "Pick at least one class.", "ਘੱਟੋ-ਘੱਟ ਇੱਕ ਜਮਾਤ ਚੁਣੋ।", "Kam se kam ek class chuno."],
+    ["monitor", "Live activity", "ਲਾਈਵ ਸਰਗਰਮੀ", "Live activity"],
+    ["online_now", "Online now (5 min)", "ਹੁਣ ਆਨਲਾਈਨ (5 ਮਿੰਟ)", "Abhi online (5 min)"],
+    ["active_24h", "Active in 24 hours", "24 ਘੰਟਿਆਂ ਵਿੱਚ ਸਰਗਰਮ", "24 ghante me active"],
+    ["logins_day", "Logins (24h)", "ਲਾਗਇਨ (24 ਘੰਟੇ)", "Logins (24 ghante)"],
+    ["logins_week", "Logins (7 days)", "ਲਾਗਇਨ (7 ਦਿਨ)", "Logins (7 din)"],
+    ["students_n2", "Students", "ਵਿਦਿਆਰਥੀ", "Students"],
+    ["teachers_n2", "Teachers", "ਅਧਿਆਪਕ", "Teachers"],
+    ["of_total", "of", "ਵਿੱਚੋਂ", "me se"],
+    ["who_online", "Who is online", "ਕੌਣ ਆਨਲਾਈਨ ਹੈ", "Kaun online hai"],
+    ["recent_logins", "Recent logins", "ਹਾਲੀਆ ਲਾਗਇਨ", "Haal ke logins"],
+    ["nobody", "Nobody online right now.", "ਇਸ ਵੇਲੇ ਕੋਈ ਆਨਲਾਈਨ ਨਹੀਂ।", "Abhi koi online nahi."],
+    ["refresh", "Refresh", "ਤਾਜ਼ਾ ਕਰੋ", "Refresh"],
+    ["auto_refresh", "Updates every 30 seconds", "ਹਰ 30 ਸਕਿੰਟ ਬਾਅਦ ਅੱਪਡੇਟ ਹੁੰਦਾ ਹੈ", "Har 30 second me update hota hai"],
+    ["backup_reset", "Backup & restart", "ਬੈਕਅੱਪ ਅਤੇ ਰੀਸਟਾਰਟ", "Backup aur restart"],
+    ["backup_h", "Download a backup", "ਬੈਕਅੱਪ ਡਾਊਨਲੋਡ ਕਰੋ", "Backup download karo"],
+    ["backup_p", "One ZIP with a CSV file for every table (no passwords). Do this before any big delete or restart.", "ਇੱਕ ZIP ਜਿਸ ਵਿੱਚ ਹਰ ਟੇਬਲ ਦੀ CSV ਫ਼ਾਈਲ ਹੈ (ਪਾਸਵਰਡ ਨਹੀਂ)। ਕਿਸੇ ਵੱਡੇ ਡਿਲੀਟ ਜਾਂ ਰੀਸਟਾਰਟ ਤੋਂ ਪਹਿਲਾਂ ਇਹ ਕਰੋ।", "Ek ZIP jisme har table ki CSV file hogi (passwords nahi). Bade delete ya restart se pehle ye karo."],
+    ["backup_btn", "Download backup ZIP", "ਬੈਕਅੱਪ ZIP ਡਾਊਨਲੋਡ ਕਰੋ", "Backup ZIP download karo"],
+    ["backup_done", "Backup downloaded.", "ਬੈਕਅੱਪ ਡਾਊਨਲੋਡ ਹੋ ਗਿਆ।", "Backup download ho gaya."],
+    ["reset_h", "Full restart of the website", "ਵੈੱਬਸਾਈਟ ਦਾ ਪੂਰਾ ਰੀਸਟਾਰਟ", "Website ka full restart"],
+    ["reset_p", "Deletes EVERYTHING: all schools, classes, teachers, students, activities, leaves, doubts, tickets, notices, photos and files, and also this admin account. Afterwards the first-time setup (with the setup key) starts again.", "ਸਭ ਕੁਝ ਮਿਟਾ ਦਿੰਦਾ ਹੈ: ਸਾਰੇ ਸਕੂਲ, ਜਮਾਤਾਂ, ਅਧਿਆਪਕ, ਵਿਦਿਆਰਥੀ, ਗਤੀਵਿਧੀਆਂ, ਛੁੱਟੀਆਂ, ਸਵਾਲ, ਬੇਨਤੀਆਂ, ਨੋਟਿਸ, ਫੋਟੋਆਂ, ਫ਼ਾਈਲਾਂ ਅਤੇ ਇਹ ਐਡਮਿਨ ਖਾਤਾ ਵੀ। ਇਸ ਤੋਂ ਬਾਅਦ ਪਹਿਲੀ ਵਾਰ ਦਾ ਸੈੱਟਅੱਪ (ਸੈੱਟਅੱਪ ਕੁੰਜੀ ਨਾਲ) ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਹੋਵੇਗਾ।", "SAB KUCH delete kar deta hai: saare schools, classes, teachers, students, activities, leaves, doubts, tickets, notices, photos, files aur ye admin account bhi. Uske baad first-time setup (setup key ke saath) dobara shuru hoga."],
+    ["setup_key", "Setup key", "ਸੈੱਟਅੱਪ ਕੁੰਜੀ", "Setup key"],
+    ["type_reset", "Type RESET to confirm", "ਪੁਸ਼ਟੀ ਲਈ RESET ਲਿਖੋ", "Confirm karne ke liye RESET likho"],
+    ["reset_btn", "Delete everything and restart", "ਸਭ ਮਿਟਾਓ ਅਤੇ ਰੀਸਟਾਰਟ ਕਰੋ", "Sab delete karo aur restart karo"],
+    ["reset_ok", "Website reset. Setup will start again.", "ਵੈੱਬਸਾਈਟ ਰੀਸੈੱਟ ਹੋ ਗਈ। ਸੈੱਟਅੱਪ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਹੋਵੇਗਾ।", "Website reset ho gayi. Setup dobara shuru hoga."],
+    ["export_csv", "Export CSV", "CSV ਐਕਸਪੋਰਟ", "CSV export"],
+    ["roll_hint", "Whole number from 1 to 999", "ਰੋਲ ਨੰਬਰ 1 ਤੋਂ 999 ਤੱਕ ਹੋਵੇ", "1 se 999 ke beech ka number"],
+    ["backup_warn", "The CSV ZIP has data only. Photos, leave attachments, reference files and screenshots are NOT inside it. Download the files backup too. A full restart deletes both data and files.", "CSV ZIP ਵਿੱਚ ਸਿਰਫ਼ ਡਾਟਾ ਹੈ। ਫੋਟੋਆਂ, ਛੁੱਟੀ ਦੇ ਅਟੈਚਮੈਂਟ, ਰੈਫ਼ਰੈਂਸ ਫ਼ਾਈਲਾਂ ਅਤੇ ਸਕ੍ਰੀਨਸ਼ਾਟ ਇਸ ਵਿੱਚ ਨਹੀਂ ਹਨ। ਫ਼ਾਈਲਾਂ ਦਾ ਬੈਕਅੱਪ ਵੀ ਡਾਊਨਲੋਡ ਕਰੋ। ਪੂਰਾ ਰੀਸਟਾਰਟ ਡਾਟਾ ਅਤੇ ਫ਼ਾਈਲਾਂ ਦੋਵੇਂ ਮਿਟਾ ਦਿੰਦਾ ਹੈ।", "CSV ZIP me sirf data hota hai. Photos, leave attachments, reference files aur screenshots usme NAHI hote. Files backup bhi download karo. Full restart data aur files dono delete kar deta hai."],
+    ["backup_files_btn", "Download files backup (photos & attachments)", "ਫ਼ਾਈਲਾਂ ਦਾ ਬੈਕਅੱਪ ਡਾਊਨਲੋਡ ਕਰੋ (ਫੋਟੋਆਂ ਅਤੇ ਅਟੈਚਮੈਂਟ)", "Files backup download karo (photos aur attachments)"],
+    ["files_done", "Files backup downloaded.", "ਫ਼ਾਈਲਾਂ ਦਾ ਬੈਕਅੱਪ ਡਾਊਨਲੋਡ ਹੋ ਗਿਆ।", "Files backup download ho gaya."],
+    ["no_restore", "There is no one-click restore in this portal yet. Keep these backups safe; restoring means re-importing the CSV data and re-uploading files by hand.", "ਇਸ ਪੋਰਟਲ ਵਿੱਚ ਹਾਲੇ ਇੱਕ-ਕਲਿੱਕ ਰੀਸਟੋਰ ਨਹੀਂ ਹੈ। ਇਹ ਬੈਕਅੱਪ ਸੰਭਾਲ ਕੇ ਰੱਖੋ; ਰੀਸਟੋਰ ਲਈ CSV ਡਾਟਾ ਮੁੜ ਇੰਪੋਰਟ ਕਰਨਾ ਅਤੇ ਫ਼ਾਈਲਾਂ ਹੱਥੀਂ ਅੱਪਲੋਡ ਕਰਨੀਆਂ ਪੈਣਗੀਆਂ।", "Is portal me abhi one-click restore nahi hai. Ye backups sambhal kar rakho; restore ke liye CSV data dobara import aur files haath se upload karni padengi."],
 ];
 const DICT = { en: {}, pa: {}, hi: {} };
 for (const [k, en, pa, hi] of ROWS) {
@@ -374,13 +379,12 @@ async function shrink(file, max = 400, q = 0.8) {
     c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
     return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error("x"))), "image/jpeg", q));
 }
-const fmtDT = (s) => s ? new Date(s).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) : "";
-const fmtD = (s) => s ? new Date(s + (s.length === 10 ? "T00:00:00" : "")).toLocaleDateString("en-IN", { dateStyle: "medium" }) : "";
+const fmtDT = (s) => s ? new Date(s).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) + " IST" : "";
+const fmtD = (s) => s ? (s.length === 10 ? new Date(s + "T00:00:00").toLocaleDateString("en-IN", { dateStyle: "medium" }) : new Date(s).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium" })) : "";
 const toLocalInput = (iso) => {
     if (!iso)
         return "";
-    const d = new Date(iso), p = (n) => String(n).padStart(2, "0");
-    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+    return new Date(iso).toLocaleString("sv-SE", { timeZone: "Asia/Kolkata" }).slice(0, 16).replace(" ", "T");
 };
 const safeName = (s) => s.replace(/[^\p{L}\p{N}._-]+/gu, "_").slice(0, 80);
 const extOf = (p) => (p.split(".").pop() || "jpg").toLowerCase();
@@ -567,7 +571,7 @@ function GenderSelect({ value, onChange, required = true }) {
 }
 const TK_TONE = { open: "blue", in_progress: "amber", resolved: "green", closed: "slate" };
 const TK_CATS = ["question", "technical", "complaint", "request", "other"];
-const fmtTs = (v) => new Date(v).toLocaleString();
+const fmtTs = (v) => fmtDT(v);
 /* ---- Help & Support: a ticket thread, shared by student, teacher and admin ---- */
 function TicketThread({ id, role, isAdmin, onBack, onChanged }) {
     const { t } = useT();
@@ -720,6 +724,10 @@ const DB_TONE = { open: "amber", answered: "blue", resolved: "green" };
 function DoubtThread({ id, role, staff, onBack, onChanged }) {
     const { t } = useT();
     const { data, loading, err, reload } = useLoad(() => api("doubt_get", { id }, role), [id]);
+    useEffect(() => {
+        if (data)
+            onChanged(); /* keep the list status in step with the opened thread */ // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [data?.doubt?.status]);
     const [body, setBody] = useState(""), [files, setFiles] = useState([]), [busy, setBusy] = useState(false), [fe, setFe] = useState("");
     const send = async (e) => {
         e.preventDefault();
@@ -790,7 +798,7 @@ function DoubtsSection({ a }) {
         }
     };
     const list = data?.doubts ?? [];
-    return (_jsxs("div", { className: "space-y-3 border-t border-slate-200 pt-4", children: [_jsxs("div", { className: "flex items-center justify-between gap-2", children: [_jsxs("h4", { className: "flex items-center gap-2 font-semibold text-[#0f2a5c]", children: [_jsx(MessageSquare, { className: "h-4 w-4" }), t("my_doubts")] }), _jsxs(Btn, { variant: "ghost", className: "!px-3 !py-2", onClick: () => setAsk(true), children: [_jsx(Plus, { className: "h-4 w-4" }), t("ask_doubt")] })] }), !list.length ? _jsx("p", { className: "text-xs text-slate-500", children: t("no_doubts") }) : list.map((d) => (_jsxs("button", { onClick: () => setOpen(d.id), className: "block w-full rounded-xl bg-slate-50 p-3 text-left ring-1 ring-slate-200", children: [_jsxs("div", { className: "mb-1 flex items-center gap-2", children: [_jsx(Chip, { tone: DB_TONE[d.status], children: t("d_" + d.status) }), _jsx("span", { className: "text-xs text-slate-500", children: fmtTs(d.updated_at) })] }), _jsx("p", { className: "line-clamp-2 text-sm text-slate-700", children: d.description })] }, d.id))), ask && (_jsx(Modal, { title: t("ask_doubt"), onClose: () => setAsk(false), children: _jsxs("form", { onSubmit: go, className: "space-y-4", children: [_jsx("p", { className: "text-xs text-slate-500", children: a.title }), _jsxs(Field, { label: t("your_question"), children: [_jsx("textarea", { className: inp, rows: 5, minLength: 5, maxLength: 4000, required: true, value: text, onChange: (e) => setText(e.target.value) }), _jsx(LinkHint, {})] }), _jsx(Shots, { files: files, setFiles: setFiles }), _jsx(Err, { msg: err }), _jsx(Btn, { type: "submit", busy: busy, className: "w-full", children: t("send") })] }) })), open && _jsx(Modal, { title: t("my_doubts"), onClose: () => setOpen(null), children: _jsx(DoubtThread, { id: open, role: "student", staff: false, onBack: () => setOpen(null), onChanged: reload }) })] }));
+    return (_jsxs("div", { className: "space-y-3 border-t border-slate-200 pt-4", children: [_jsxs("div", { className: "flex items-center justify-between gap-2", children: [_jsxs("h4", { className: "flex items-center gap-2 font-semibold text-[#0f2a5c]", children: [_jsx(MessageSquare, { className: "h-4 w-4" }), t("my_doubts")] }), _jsxs(Btn, { variant: "ghost", className: "!px-3 !py-2", onClick: () => setAsk(true), children: [_jsx(Plus, { className: "h-4 w-4" }), t("ask_doubt")] })] }), !list.length ? _jsx("p", { className: "text-xs text-slate-500", children: t("no_doubts") }) : list.map((d) => (_jsxs("button", { onClick: () => setOpen(d.id), className: "block w-full rounded-xl bg-slate-50 p-3 text-left ring-1 ring-slate-200", children: [_jsxs("div", { className: "mb-1 flex items-center gap-2", children: [_jsx(Chip, { tone: DB_TONE[d.status], children: t("d_" + d.status) }), _jsx("span", { className: "text-xs text-slate-500", children: fmtTs(d.updated_at) })] }), _jsx("p", { className: "line-clamp-2 text-sm text-slate-700", children: d.description })] }, d.id))), ask && (_jsx(Modal, { title: t("ask_doubt"), onClose: () => setAsk(false), children: _jsxs("form", { onSubmit: go, className: "space-y-4", children: [_jsx("p", { className: "text-xs text-slate-500", children: a.title }), _jsxs(Field, { label: t("your_question"), children: [_jsx("textarea", { className: inp, rows: 5, minLength: 5, maxLength: 4000, required: true, value: text, onChange: (e) => setText(e.target.value) }), _jsx(LinkHint, {})] }), _jsx(Shots, { files: files, setFiles: setFiles }), _jsx(Err, { msg: err }), _jsx(Btn, { type: "submit", busy: busy, className: "w-full", children: t("send") })] }) })), open && _jsx(Modal, { title: t("my_doubts"), onClose: () => { setOpen(null); reload(); }, children: _jsx(DoubtThread, { id: open, role: "student", staff: false, onBack: () => { setOpen(null); reload(); }, onChanged: reload }) })] }));
 }
 function DoubtsPage() {
     const { t } = useT();
@@ -958,7 +966,7 @@ function BulkModal({ defaultClass, onClose, onDone }) {
         ["review", t("grp_review"), prev.rows.filter((r) => r.status === "review")],
         ["error", t("grp_error"), prev.rows.filter((r) => r.status === "error")],
     ] : [];
-    return (_jsx(Modal, { title: t("bulk"), onClose: onClose, wide: true, children: _jsxs("div", { className: "space-y-4 text-sm", children: [!prev && !res && (_jsxs(_Fragment, { children: [_jsx(Field, { label: t("class"), children: _jsxs("select", { className: inp, value: classId, onChange: (e) => setClassId(e.target.value), children: [_jsx("option", { value: "", children: t("select_class") }), classes.map((c) => _jsx("option", { value: c.id, children: classLabel(c, withSchool) }, c.id))] }) }), _jsxs("p", { className: "text-slate-600", children: [t("csv_help"), " ", _jsx("code", { children: CSV_KEYS.join(", ") })] }), _jsxs(Btn, { variant: "ghost", onClick: template, children: [_jsx(Download, { className: "h-4 w-4" }), t("i_template")] }), _jsx("input", { type: "file", accept: ".csv,text/csv", onChange: (e) => load(e.target.files?.[0] ?? null) }), rows.length > 0 && _jsxs("p", { children: [rows.length, " ", t("rows_ready")] }), _jsx(Err, { msg: err }), _jsxs(Btn, { busy: busy, disabled: !rows.length, onClick: preview, className: "w-full", children: [_jsx(Search, { className: "h-4 w-4" }), t("check_file")] }), (hist.data?.batches ?? []).length > 0 && (_jsxs("div", { className: "border-t border-slate-200 pt-3", children: [_jsx("p", { className: "mb-2 font-semibold text-[#0f2a5c]", children: t("recent_imports") }), hist.data.batches.slice(0, 5).map((b) => (_jsxs("div", { className: "flex items-center justify-between gap-2 py-1 text-xs text-slate-600", children: [_jsxs("span", { children: [fmtTs(b.created_at), " \u00B7 ", b.class_label, " \u00B7 +", b.added, " / ~", b.updated, " / \u2717", b.failed] }), b.rolled_back_at ? _jsx(Chip, { tone: "slate", children: t("i_undone") }) : _jsx(Btn, { variant: "ghost", className: "!px-2 !py-1 text-xs", onClick: () => undo(b.id), children: t("i_undo") })] }, b.id)))] }))] })), prev && !res && (_jsxs(_Fragment, { children: [_jsxs("div", { className: "flex flex-wrap gap-2", children: [_jsxs(Chip, { tone: "green", children: [t("grp_new"), ": ", prev.counts.new] }), _jsxs(Chip, { tone: "blue", children: [t("grp_existing"), ": ", prev.counts.update + prev.counts.unchanged] }), _jsxs(Chip, { tone: "amber", children: [t("grp_review"), ": ", prev.counts.review] }), _jsxs(Chip, { tone: "red", children: [t("grp_error"), ": ", prev.counts.error] })] }), _jsx("p", { className: "rounded-xl bg-blue-50 p-3 text-xs text-blue-900", children: t("csv_rules").replace("{h}", prev.high).replace("{r}", prev.review) }), groups.map(([key, title, list]) => list.length > 0 && (_jsxs("div", { className: "space-y-2", children: [_jsxs("h4", { className: "font-semibold text-[#0f2a5c]", children: [title, " (", list.length, ")"] }), list.map((r) => (_jsxs("div", { className: `rounded-xl p-3 ring-1 ${key === "review" ? "bg-amber-50 ring-amber-200" : key === "error" ? "bg-red-50 ring-red-200" : "bg-white ring-slate-200"}`, children: [_jsxs("p", { className: "font-medium", children: ["#", r.row, " \u00B7 ", r.data?.student_name || "—", r.confidence > 0 && _jsxs("span", { className: "ml-2 text-xs text-slate-500", children: [t("confidence"), ": ", r.confidence, "%"] })] }), r.match && _jsxs("p", { className: "text-xs text-slate-600", children: [t("existing_is"), ": ", r.match.student_name, " \u00B7 ", t("roll"), " ", r.match.roll_number, " \u00B7 ", r.match.e_punjab_id] }), r.reason && _jsx("p", { className: "text-xs text-slate-600", children: r.reason }), r.changes?.length > 0 && _jsx("ul", { className: "mt-1 space-y-0.5 text-xs", children: r.changes.map((c) => _jsxs("li", { children: [_jsx("b", { children: lab(c.field) }), ": ", _jsx("span", { className: "text-slate-500 line-through", children: String(c.from ?? "—") }), " \u2192 ", _jsx("span", { className: "text-emerald-700", children: String(c.to) })] }, c.field)) }), key === "review" && (_jsx("div", { className: "mt-2 flex flex-wrap gap-2", children: [["update", t("act_update")], ["create", t("act_create")], ["skip", t("act_skip")]].map(([v, l]) => (_jsxs("label", { className: `cursor-pointer rounded-lg px-3 py-1.5 text-xs font-medium ring-1 ${dec[r.row] === v ? "bg-[#0f2a5c] text-white ring-[#0f2a5c]" : "bg-white text-slate-700 ring-slate-300"}`, children: [_jsx("input", { type: "radio", className: "hidden", name: `d${r.row}`, checked: dec[r.row] === v, onChange: () => setDec({ ...dec, [r.row]: v }) }), l] }, v))) }))] }, r.row)))] }, key))), _jsx(Err, { msg: err }), _jsxs("div", { className: "flex gap-3", children: [_jsx(Btn, { busy: busy, onClick: run, className: "flex-1", children: t("confirm_import") }), _jsx(Btn, { variant: "ghost", onClick: () => setPrev(null), children: t("i_back") })] }), _jsx("p", { className: "text-xs text-slate-500", children: t("default_pw_note") })] })), res && (_jsxs("div", { className: "space-y-3", children: [_jsx("h4", { className: "font-semibold text-emerald-700", children: t("import_done") }), _jsx("div", { className: "grid grid-cols-2 gap-2 sm:grid-cols-5", children: [["total", t("i_total")], ["added", t("i_added")], ["updated", t("i_updated")], ["skipped", t("i_skipped")], ["failed", t("i_failed")]].map(([k, l]) => (_jsxs("div", { className: "rounded-xl bg-slate-50 p-3 text-center ring-1 ring-slate-200", children: [_jsx("p", { className: "text-xl font-bold text-[#0f2a5c]", children: res.summary[k] }), _jsx("p", { className: "text-xs text-slate-500", children: l })] }, k))) }), _jsxs("p", { className: "text-xs text-slate-500", children: [t("dups_prevented"), ": ", res.summary.duplicates_prevented] }), res.results.filter((r) => r.action === "failed").map((r) => _jsxs("p", { className: "text-red-700", children: ["#", r.row, " ", r.name, ": ", r.error] }, r.row)), _jsxs("div", { className: "flex flex-wrap gap-3", children: [res.summary.failed > 0 && _jsxs(Btn, { variant: "ghost", onClick: errorReport, children: [_jsx(Download, { className: "h-4 w-4" }), t("error_report")] }), _jsx(Btn, { variant: "ghost", onClick: () => undo(res.batch_id), children: t("i_undo") }), _jsx(Btn, { onClick: onClose, children: t("close_btn") })] })] }))] }) }));
+    return (_jsx(Modal, { title: t("bulk"), onClose: onClose, wide: true, children: _jsxs("div", { className: "space-y-4 text-sm", children: [!prev && !res && (_jsxs(_Fragment, { children: [_jsx(Field, { label: t("class"), children: _jsxs("select", { className: inp, value: classId, onChange: (e) => setClassId(e.target.value), children: [_jsx("option", { value: "", children: t("select_class") }), classes.map((c) => _jsx("option", { value: c.id, children: classLabel(c, withSchool) }, c.id))] }) }), _jsxs("p", { className: "text-slate-600", children: [t("csv_help"), " ", _jsx("code", { children: CSV_KEYS.join(", ") })] }), _jsxs(Btn, { variant: "ghost", onClick: template, children: [_jsx(Download, { className: "h-4 w-4" }), t("i_template")] }), _jsx("input", { type: "file", accept: ".csv,text/csv", onChange: (e) => load(e.target.files?.[0] ?? null) }), rows.length > 0 && _jsxs("p", { children: [rows.length, " ", t("rows_ready")] }), _jsx(Err, { msg: err }), _jsxs(Btn, { busy: busy, disabled: !rows.length, onClick: preview, className: "w-full", children: [_jsx(Search, { className: "h-4 w-4" }), t("check_file")] }), (hist.data?.batches ?? []).length > 0 && (_jsxs("div", { className: "border-t border-slate-200 pt-3", children: [_jsx("p", { className: "mb-2 font-semibold text-[#0f2a5c]", children: t("recent_imports") }), hist.data.batches.slice(0, 5).map((b) => (_jsxs("div", { className: "flex items-center justify-between gap-2 py-1 text-xs text-slate-600", children: [_jsxs("span", { children: [fmtTs(b.created_at), " \u00B7 ", b.class_label, " \u00B7 +", b.added, " / ~", b.updated, " / \u2717", b.failed] }), b.rolled_back_at ? _jsx(Chip, { tone: "slate", children: t("i_undone") }) : _jsx(Btn, { variant: "ghost", className: "!px-2 !py-1 text-xs", onClick: () => undo(b.id), children: t("i_undo") })] }, b.id)))] }))] })), prev && !res && (_jsxs(_Fragment, { children: [_jsxs("div", { className: "flex flex-wrap gap-2", children: [_jsxs(Chip, { tone: "green", children: [t("grp_new"), ": ", prev.counts.new] }), _jsxs(Chip, { tone: "blue", children: [t("grp_existing"), ": ", prev.counts.update + prev.counts.unchanged] }), _jsxs(Chip, { tone: "amber", children: [t("grp_review"), ": ", prev.counts.review] }), _jsxs(Chip, { tone: "red", children: [t("grp_error"), ": ", prev.counts.error] })] }), _jsx("p", { className: "rounded-xl bg-blue-50 p-3 text-xs text-blue-900", children: t("csv_rules").split("{h}").join(String(prev.high)).split("{r}").join(String(prev.review)) }), groups.map(([key, title, list]) => list.length > 0 && (_jsxs("div", { className: "space-y-2", children: [_jsxs("h4", { className: "font-semibold text-[#0f2a5c]", children: [title, " (", list.length, ")"] }), list.map((r) => (_jsxs("div", { className: `rounded-xl p-3 ring-1 ${key === "review" ? "bg-amber-50 ring-amber-200" : key === "error" ? "bg-red-50 ring-red-200" : "bg-white ring-slate-200"}`, children: [_jsxs("p", { className: "font-medium", children: ["#", r.row, " \u00B7 ", r.data?.student_name || "—", r.confidence > 0 && _jsxs("span", { className: "ml-2 text-xs text-slate-500", children: [t("confidence"), ": ", r.confidence, "%"] })] }), r.match && _jsxs("p", { className: "text-xs text-slate-600", children: [t("existing_is"), ": ", r.match.student_name, " \u00B7 ", t("roll"), " ", r.match.roll_number, " \u00B7 ", r.match.e_punjab_id] }), r.reason && _jsx("p", { className: "text-xs text-slate-600", children: r.reason }), r.changes?.length > 0 && _jsx("ul", { className: "mt-1 space-y-0.5 text-xs", children: r.changes.map((c) => _jsxs("li", { children: [_jsx("b", { children: lab(c.field) }), ": ", _jsx("span", { className: "text-slate-500 line-through", children: String(c.from ?? "—") }), " \u2192 ", _jsx("span", { className: "text-emerald-700", children: String(c.to) })] }, c.field)) }), key === "review" && (_jsx("div", { className: "mt-2 flex flex-wrap gap-2", children: [["update", t("act_update")], ["create", t("act_create")], ["skip", t("act_skip")]].map(([v, l]) => (_jsxs("label", { className: `cursor-pointer rounded-lg px-3 py-1.5 text-xs font-medium ring-1 ${dec[r.row] === v ? "bg-[#0f2a5c] text-white ring-[#0f2a5c]" : "bg-white text-slate-700 ring-slate-300"}`, children: [_jsx("input", { type: "radio", className: "hidden", name: `d${r.row}`, checked: dec[r.row] === v, onChange: () => setDec({ ...dec, [r.row]: v }) }), l] }, v))) }))] }, r.row)))] }, key))), _jsx(Err, { msg: err }), _jsxs("div", { className: "flex gap-3", children: [_jsx(Btn, { busy: busy, onClick: run, className: "flex-1", children: t("confirm_import") }), _jsx(Btn, { variant: "ghost", onClick: () => setPrev(null), children: t("i_back") })] }), _jsx("p", { className: "text-xs text-slate-500", children: t("default_pw_note") })] })), res && (_jsxs("div", { className: "space-y-3", children: [_jsx("h4", { className: "font-semibold text-emerald-700", children: t("import_done") }), _jsx("div", { className: "grid grid-cols-2 gap-2 sm:grid-cols-5", children: [["total", t("i_total")], ["added", t("i_added")], ["updated", t("i_updated")], ["skipped", t("i_skipped")], ["failed", t("i_failed")]].map(([k, l]) => (_jsxs("div", { className: "rounded-xl bg-slate-50 p-3 text-center ring-1 ring-slate-200", children: [_jsx("p", { className: "text-xl font-bold text-[#0f2a5c]", children: res.summary[k] }), _jsx("p", { className: "text-xs text-slate-500", children: l })] }, k))) }), _jsxs("p", { className: "text-xs text-slate-500", children: [t("dups_prevented"), ": ", res.summary.duplicates_prevented] }), res.results.filter((r) => r.action === "failed").map((r) => _jsxs("p", { className: "text-red-700", children: ["#", r.row, " ", r.name, ": ", r.error] }, r.row)), _jsxs("div", { className: "flex flex-wrap gap-3", children: [res.summary.failed > 0 && _jsxs(Btn, { variant: "ghost", onClick: errorReport, children: [_jsx(Download, { className: "h-4 w-4" }), t("error_report")] }), _jsx(Btn, { variant: "ghost", onClick: () => undo(res.batch_id), children: t("i_undo") }), _jsx(Btn, { onClick: onClose, children: t("close_btn") })] })] }))] }) }));
 }
 /* ============================ Shared: password ============================ */
 function ChangePassword({ role, forced, onDone }) {
@@ -1348,7 +1356,7 @@ function ActivityForm({ a, onClose, onSaved }) {
             let reference_file_path;
             if (file)
                 reference_file_path = await uploadFile("reference", file, file.name, "staff", setPct);
-            await api("save_activity", { id: a.id, ...f, class_ids: picked, status: asDraft ? "draft" : undefined, deadline: f.deadline ? new Date(f.deadline).toISOString() : null, start_at: f.start_at ? new Date(f.start_at).toISOString() : null, reference_file_path, reference_file_name: file?.name, remove_reference: removeRef });
+            await api("save_activity", { id: a.id, ...f, class_ids: picked, status: asDraft ? "draft" : undefined, deadline: f.deadline ? new Date(f.deadline + ":00+05:30").toISOString() : null, start_at: f.start_at ? new Date(f.start_at + ":00+05:30").toISOString() : null, reference_file_path, reference_file_name: file?.name, remove_reference: removeRef });
             notify(t("saved"));
             onSaved();
         }
@@ -1359,7 +1367,7 @@ function ActivityForm({ a, onClose, onSaved }) {
             setBusy(false);
         }
     };
-    return (_jsx(Modal, { title: a.id ? t("edit") : t("new_act"), onClose: onClose, children: _jsxs("form", { onSubmit: (e) => go(e), className: "space-y-4", children: [_jsx(Field, { label: t("title"), children: _jsx("input", { className: inp, value: f.title, maxLength: 150, onChange: (e) => setF({ ...f, title: e.target.value }), required: true, minLength: 3 }) }), _jsxs(Field, { label: t("description"), children: [_jsx("textarea", { className: inp, rows: 3, value: f.description, onChange: (e) => setF({ ...f, description: e.target.value }), required: true }), _jsx(LinkHint, {})] }), _jsx(Field, { label: `${t("instructions")} (${t("optional")})`, children: _jsx("textarea", { className: inp, rows: 3, value: f.instructions, onChange: (e) => setF({ ...f, instructions: e.target.value }) }) }), !a.id && _jsx(Field, { label: t("send_to"), hint: t("separate_note"), children: _jsxs("div", { className: "max-h-48 space-y-2 overflow-y-auto rounded-xl bg-slate-50 p-3", children: [classes.map((c) => (_jsxs("label", { className: "flex items-center gap-2 text-sm", children: [_jsx("input", { type: "checkbox", className: "h-4 w-4", checked: picked.includes(c.id), onChange: () => toggle(c.id) }), classLabel(c, withSchool)] }, c.id))), !classes.length && _jsx("p", { className: "text-xs text-slate-500", children: t("no_classes_yet") })] }) }), a.id && _jsx("p", { className: "rounded-xl bg-slate-50 p-3 text-sm text-slate-600", children: (a.classes ?? []).map((c) => classLabel(c, withSchool)).join(", ") }), _jsx(Field, { label: t("start_date"), children: _jsx("input", { type: "datetime-local", className: inp, value: f.start_at, onChange: (e) => setF({ ...f, start_at: e.target.value }) }) }), _jsx(Field, { label: `${t("deadline")} (${t("optional")})`, children: _jsx("input", { type: "datetime-local", className: inp, value: f.deadline, onChange: (e) => setF({ ...f, deadline: e.target.value }) }) }), _jsxs("label", { className: "flex items-center gap-2 text-sm", children: [_jsx("input", { type: "checkbox", checked: f.allow_resubmit, onChange: (e) => setF({ ...f, allow_resubmit: e.target.checked }), className: "h-4 w-4" }), t("allow_resub")] }), _jsx(FilePick, { label: `${t("reference")} (${t("optional")})`, hint: "JPG, PNG, WEBP, PDF, DOCX \u00B7 max 10 MB", accept: REF_TYPES.join(","), onPick: pick, file: file, error: ferr }), a.reference_url && !file && _jsxs("label", { className: "flex items-center gap-2 text-sm text-slate-600", children: [_jsx("input", { type: "checkbox", checked: removeRef, onChange: (e) => setRemoveRef(e.target.checked) }), "Remove current file (", a.reference_file_name, ")"] }), busy && file && _jsx(Progress, { pct: pct }), _jsx(Err, { msg: err }), _jsxs("div", { className: "flex flex-wrap gap-3", children: [_jsx(Btn, { type: "submit", busy: busy, className: "flex-1", children: a.id ? t("save") : t("publish") }), !a.id && _jsx(Btn, { type: "button", variant: "ghost", disabled: busy, onClick: (e) => go(e, true), children: t("save_draft") }), _jsx(Btn, { type: "button", variant: "ghost", onClick: onClose, children: t("cancel") })] })] }) }));
+    return (_jsx(Modal, { title: a.id ? t("edit") : t("new_act"), onClose: onClose, children: _jsxs("form", { onSubmit: (e) => go(e), className: "space-y-4", children: [_jsx(Field, { label: t("title"), children: _jsx("input", { className: inp, value: f.title, maxLength: 150, onChange: (e) => setF({ ...f, title: e.target.value }), required: true, minLength: 3 }) }), _jsxs(Field, { label: t("description"), children: [_jsx("textarea", { className: inp, rows: 3, value: f.description, onChange: (e) => setF({ ...f, description: e.target.value }), required: true }), _jsx(LinkHint, {})] }), _jsx(Field, { label: `${t("instructions")} (${t("optional")})`, children: _jsx("textarea", { className: inp, rows: 3, value: f.instructions, onChange: (e) => setF({ ...f, instructions: e.target.value }) }) }), !a.id && _jsx(Field, { label: t("send_to"), hint: t("separate_note"), children: _jsxs("div", { className: "max-h-48 space-y-2 overflow-y-auto rounded-xl bg-slate-50 p-3", children: [classes.map((c) => (_jsxs("label", { className: "flex items-center gap-2 text-sm", children: [_jsx("input", { type: "checkbox", className: "h-4 w-4", checked: picked.includes(c.id), onChange: () => toggle(c.id) }), classLabel(c, withSchool)] }, c.id))), !classes.length && _jsx("p", { className: "text-xs text-slate-500", children: t("no_classes_yet") })] }) }), a.id && _jsx("p", { className: "rounded-xl bg-slate-50 p-3 text-sm text-slate-600", children: (a.classes ?? []).map((c) => classLabel(c, withSchool)).join(", ") }), _jsx(Field, { label: `${t("start_date")} (IST)`, children: _jsx("input", { type: "datetime-local", className: inp, value: f.start_at, onChange: (e) => setF({ ...f, start_at: e.target.value }) }) }), _jsx(Field, { label: `${t("deadline")} (${t("optional")}) (IST)`, children: _jsx("input", { type: "datetime-local", className: inp, value: f.deadline, onChange: (e) => setF({ ...f, deadline: e.target.value }) }) }), _jsxs("label", { className: "flex items-center gap-2 text-sm", children: [_jsx("input", { type: "checkbox", checked: f.allow_resubmit, onChange: (e) => setF({ ...f, allow_resubmit: e.target.checked }), className: "h-4 w-4" }), t("allow_resub")] }), _jsx(FilePick, { label: `${t("reference")} (${t("optional")})`, hint: "JPG, PNG, WEBP, PDF, DOCX \u00B7 max 10 MB", accept: REF_TYPES.join(","), onPick: pick, file: file, error: ferr }), a.reference_url && !file && _jsxs("label", { className: "flex items-center gap-2 text-sm text-slate-600", children: [_jsx("input", { type: "checkbox", checked: removeRef, onChange: (e) => setRemoveRef(e.target.checked) }), "Remove current file (", a.reference_file_name, ")"] }), busy && file && _jsx(Progress, { pct: pct }), _jsx(Err, { msg: err }), _jsxs("div", { className: "flex flex-wrap gap-3", children: [_jsx(Btn, { type: "submit", busy: busy, className: "flex-1", children: a.id ? t("save") : t("publish") }), !a.id && _jsx(Btn, { type: "button", variant: "ghost", disabled: busy, onClick: (e) => go(e, true), children: t("save_draft") }), _jsx(Btn, { type: "button", variant: "ghost", onClick: onClose, children: t("cancel") })] })] }) }));
 }
 function Filters({ onApply, children }) {
     const { t } = useT();
@@ -1508,7 +1516,7 @@ function StudentForm({ s, isAdmin, onClose, onSaved }) {
         }
     };
     const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
-    return (_jsx(Modal, { title: s.id ? t("edit") : t("add_student"), onClose: onClose, children: _jsxs("form", { onSubmit: go, className: "space-y-4", children: [isAdmin && (_jsx(Field, { label: t("school"), children: _jsxs("select", { className: inp, value: schoolId, required: true, onChange: (e) => { setSchoolId(e.target.value); setClassName(""); setClassId(""); }, children: [_jsx("option", { value: "", children: t("select_school") }), schools.map((x) => _jsx("option", { value: x.id, children: x.name }, x.id))] }) })), _jsxs("div", { className: "grid grid-cols-2 gap-3", children: [_jsx(Field, { label: t("class"), children: _jsxs("select", { className: inp, value: className, required: true, onChange: (e) => { const v = e.target.value; setClassName(v); const m = inSchool.filter((c) => c.class_name === v); setClassId(m.length === 1 ? m[0].id : ""); }, children: [_jsx("option", { value: "", children: t("select_class") }), classNames.map((c) => _jsx("option", { value: c, children: c }, c))] }) }), _jsx(Field, { label: t("section"), children: _jsxs("select", { className: inp, value: classId, required: true, onChange: (e) => setClassId(e.target.value), disabled: !className, children: [_jsx("option", { value: "", children: t("section") }), secs.map((c) => _jsx("option", { value: c.id, children: c.section }, c.id))] }) })] }), _jsx(Field, { label: t("name"), children: _jsx("input", { className: inp, value: f.student_name, onChange: set("student_name"), required: true }) }), _jsx(Field, { label: t("father"), children: _jsx("input", { className: inp, value: f.father_name, onChange: set("father_name"), required: true }) }), _jsx(GenderSelect, { value: f.gender, onChange: (v) => setF({ ...f, gender: v }) }), _jsxs("div", { className: "grid grid-cols-2 gap-3", children: [_jsx(Field, { label: t("roll"), children: _jsx("input", { className: inp, inputMode: "numeric", value: f.roll_number, onChange: set("roll_number"), required: true }) }), _jsx(Field, { label: t("dob"), children: _jsx("input", { type: "date", className: inp, value: f.dob, onChange: set("dob"), required: true }) })] }), _jsx(Field, { label: t("mobile"), children: _jsx("input", { className: inp, inputMode: "numeric", value: f.mobile_number, onChange: set("mobile_number"), required: true }) }), _jsx(Field, { label: t("epid"), children: _jsx("input", { className: inp, value: f.e_punjab_id, onChange: set("e_punjab_id"), required: true }) }), s.id && isAdmin && _jsxs("label", { className: "flex items-center gap-2 text-sm", children: [_jsx("input", { type: "checkbox", checked: f.is_active, onChange: (e) => setF({ ...f, is_active: e.target.checked }) }), t("active")] }), !s.id && _jsx("p", { className: "text-xs text-slate-500", children: t("default_pw_note") }), _jsx(Err, { msg: err }), _jsxs("div", { className: "flex gap-3", children: [_jsx(Btn, { type: "submit", busy: busy, className: "flex-1", children: t("save") }), _jsx(Btn, { type: "button", variant: "ghost", onClick: onClose, children: t("cancel") })] })] }) }));
+    return (_jsx(Modal, { title: s.id ? t("edit") : t("add_student"), onClose: onClose, children: _jsxs("form", { onSubmit: go, className: "space-y-4", children: [isAdmin && (_jsx(Field, { label: t("school"), children: _jsxs("select", { className: inp, value: schoolId, required: true, onChange: (e) => { setSchoolId(e.target.value); setClassName(""); setClassId(""); }, children: [_jsx("option", { value: "", children: t("select_school") }), schools.map((x) => _jsx("option", { value: x.id, children: x.name }, x.id))] }) })), _jsxs("div", { className: "grid grid-cols-2 gap-3", children: [_jsx(Field, { label: t("class"), children: _jsxs("select", { className: inp, value: className, required: true, onChange: (e) => { const v = e.target.value; setClassName(v); const m = inSchool.filter((c) => c.class_name === v); setClassId(m.length === 1 ? m[0].id : ""); }, children: [_jsx("option", { value: "", children: t("select_class") }), classNames.map((c) => _jsx("option", { value: c, children: c }, c))] }) }), _jsx(Field, { label: t("section"), children: _jsxs("select", { className: inp, value: classId, required: true, onChange: (e) => setClassId(e.target.value), disabled: !className, children: [_jsx("option", { value: "", children: t("section") }), secs.map((c) => _jsx("option", { value: c.id, children: c.section }, c.id))] }) })] }), _jsx(Field, { label: t("name"), children: _jsx("input", { className: inp, value: f.student_name, onChange: set("student_name"), required: true }) }), _jsx(Field, { label: t("father"), children: _jsx("input", { className: inp, value: f.father_name, onChange: set("father_name"), required: true }) }), _jsx(GenderSelect, { value: f.gender, onChange: (v) => setF({ ...f, gender: v }) }), _jsxs("div", { className: "grid grid-cols-2 gap-3", children: [_jsx(Field, { label: t("roll"), hint: t("roll_hint"), children: _jsx("input", { className: inp, inputMode: "numeric", type: "number", min: 1, max: 999, step: 1, value: f.roll_number, onChange: set("roll_number"), required: true }) }), _jsx(Field, { label: t("dob"), children: _jsx("input", { type: "date", className: inp, value: f.dob, onChange: set("dob"), required: true }) })] }), _jsx(Field, { label: t("mobile"), children: _jsx("input", { className: inp, inputMode: "numeric", value: f.mobile_number, onChange: set("mobile_number"), required: true }) }), _jsx(Field, { label: t("epid"), children: _jsx("input", { className: inp, value: f.e_punjab_id, onChange: set("e_punjab_id"), required: true }) }), s.id && isAdmin && _jsxs("label", { className: "flex items-center gap-2 text-sm", children: [_jsx("input", { type: "checkbox", checked: f.is_active, onChange: (e) => setF({ ...f, is_active: e.target.checked }) }), t("active")] }), !s.id && _jsx("p", { className: "text-xs text-slate-500", children: t("default_pw_note") }), _jsx(Err, { msg: err }), _jsxs("div", { className: "flex gap-3", children: [_jsx(Btn, { type: "submit", busy: busy, className: "flex-1", children: t("save") }), _jsx(Btn, { type: "button", variant: "ghost", onClick: onClose, children: t("cancel") })] })] }) }));
 }
 function StaffPage() {
     const { t } = useT();
@@ -1758,6 +1766,47 @@ function BackupPage() {
             setBusy(false);
         }
     };
+    const [fb, setFb] = useState("");
+    const backupFiles = async () => {
+        setBusy(true);
+        try {
+            const enc = new TextEncoder();
+            void enc;
+            let total = 0;
+            for (const bucket of ["student-photos", "leave-attachments", "activity-reference-files", "activity-submissions", "support-files"]) {
+                const { paths } = await api("export_files_list", { bucket });
+                if (!paths.length)
+                    continue;
+                const files = [];
+                for (let i = 0; i < paths.length; i += 50) {
+                    setFb(`${bucket}: ${i}/${paths.length}`);
+                    const { files: urls } = await api("export_files_urls", { bucket, paths: paths.slice(i, i + 50) });
+                    for (const u of urls) {
+                        const r = await fetch(u.url);
+                        if (!r.ok)
+                            throw new Error(`Could not download ${u.path}`);
+                        files.push({ name: u.path, data: new Uint8Array(await r.arrayBuffer()) });
+                    }
+                }
+                total += files.length;
+                const url = URL.createObjectURL(makeZip(files)), a = document.createElement("a");
+                a.href = url;
+                a.download = `files_${bucket}_${new Date().toISOString().slice(0, 10)}.zip`;
+                a.click();
+                await new Promise((r) => setTimeout(r, 800));
+                URL.revokeObjectURL(url);
+            }
+            setFb("");
+            notify(`${t("files_done")} (${total})`);
+        }
+        catch (x) {
+            setFb("");
+            notify(x.message, "err");
+        }
+        finally {
+            setBusy(false);
+        }
+    };
     const reset = async (e) => {
         e.preventDefault();
         setErr("");
@@ -1778,7 +1827,7 @@ function BackupPage() {
             setRb(false);
         }
     };
-    return (_jsxs(_Fragment, { children: [_jsxs(Card, { children: [_jsxs("h3", { className: "flex items-center gap-2 font-semibold text-[#0f2a5c]", children: [_jsx(Database, { className: "h-5 w-5" }), t("backup_h")] }), _jsx("p", { className: "mt-1 text-sm text-slate-600", children: t("backup_p") }), _jsxs(Btn, { className: "mt-3", busy: busy, onClick: backup, children: [_jsx(Download, { className: "h-4 w-4" }), t("backup_btn")] })] }), _jsxs(Card, { className: "!ring-red-300", children: [_jsxs("h3", { className: "flex items-center gap-2 font-semibold text-red-700", children: [_jsx(Trash2, { className: "h-5 w-5" }), t("reset_h")] }), _jsx("p", { className: "mt-1 text-sm text-red-800", children: t("reset_p") }), _jsxs("form", { onSubmit: reset, className: "mt-3 space-y-3", children: [_jsx(Field, { label: t("admin_pw"), children: _jsx("input", { type: "password", autoComplete: "current-password", className: inp, value: f.password, onChange: (e) => setF({ ...f, password: e.target.value }), required: true }) }), _jsx(Field, { label: t("setup_key"), children: _jsx("input", { type: "password", autoComplete: "off", className: inp, value: f.setup_key, onChange: (e) => setF({ ...f, setup_key: e.target.value }), required: true }) }), _jsx(Field, { label: t("type_reset"), children: _jsx("input", { className: inp, autoCapitalize: "characters", autoComplete: "off", value: f.confirm, onChange: (e) => setF({ ...f, confirm: e.target.value }), placeholder: "RESET", required: true }) }), _jsx(Err, { msg: err }), _jsxs(Btn, { type: "submit", variant: "danger", busy: rb, disabled: f.confirm !== "RESET", children: [_jsx(Trash2, { className: "h-4 w-4" }), t("reset_btn")] })] })] })] }));
+    return (_jsxs(_Fragment, { children: [_jsxs(Card, { children: [_jsxs("h3", { className: "flex items-center gap-2 font-semibold text-[#0f2a5c]", children: [_jsx(Database, { className: "h-5 w-5" }), t("backup_h")] }), _jsx("p", { className: "mt-1 text-sm text-slate-600", children: t("backup_p") }), _jsx("p", { className: "mt-2 rounded-xl bg-amber-50 p-3 text-sm text-amber-900", children: t("backup_warn") }), _jsxs("div", { className: "mt-3 flex flex-wrap gap-2", children: [_jsxs(Btn, { busy: busy, onClick: backup, children: [_jsx(Download, { className: "h-4 w-4" }), t("backup_btn")] }), _jsxs(Btn, { variant: "ghost", busy: busy, onClick: backupFiles, children: [_jsx(Download, { className: "h-4 w-4" }), t("backup_files_btn")] })] }), fb && _jsx("p", { className: "mt-2 text-xs text-slate-500", children: fb }), _jsx("p", { className: "mt-2 text-xs text-slate-500", children: t("no_restore") })] }), _jsxs(Card, { className: "!ring-red-300", children: [_jsxs("h3", { className: "flex items-center gap-2 font-semibold text-red-700", children: [_jsx(Trash2, { className: "h-5 w-5" }), t("reset_h")] }), _jsx("p", { className: "mt-1 text-sm text-red-800", children: t("reset_p") }), _jsxs("form", { onSubmit: reset, className: "mt-3 space-y-3", children: [_jsx(Field, { label: t("admin_pw"), children: _jsx("input", { type: "password", autoComplete: "current-password", className: inp, value: f.password, onChange: (e) => setF({ ...f, password: e.target.value }), required: true }) }), _jsx(Field, { label: t("setup_key"), children: _jsx("input", { type: "password", autoComplete: "off", className: inp, value: f.setup_key, onChange: (e) => setF({ ...f, setup_key: e.target.value }), required: true }) }), _jsx(Field, { label: t("type_reset"), children: _jsx("input", { className: inp, autoCapitalize: "characters", autoComplete: "off", value: f.confirm, onChange: (e) => setF({ ...f, confirm: e.target.value }), placeholder: "RESET", required: true }) }), _jsx(Err, { msg: err }), _jsxs(Btn, { type: "submit", variant: "danger", busy: rb, disabled: f.confirm !== "RESET", children: [_jsx(Trash2, { className: "h-4 w-4" }), t("reset_btn")] })] })] })] }));
 }
 function NoticesStudent() {
     const { t } = useT();

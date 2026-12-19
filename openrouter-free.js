@@ -27,6 +27,7 @@
   var ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
   var LIST_URL = 'https://openrouter.ai/api/v1/models';
   var CACHE_KEY = 'gm_or_free_v1', CACHE_MS = 12 * 3600 * 1000;
+  var ATTEMPT_MS = 20000, TOTAL_MS = 50000;
   var g = typeof window !== 'undefined' ? window : globalThis;
 
   // Built-in fallback list: ids that two or more independent lists showed in mid-Dec 2026.
@@ -116,8 +117,20 @@
   async function callOne(prompt, key, model) {
     var headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key, 'X-Title': 'GeoMind' };
     try { if (typeof location !== 'undefined' && location.origin && location.origin !== 'null') headers['HTTP-Referer'] = location.origin; } catch (e) {}
-    var resp = await fetch(ENDPOINT, { method: 'POST', headers: headers, body: JSON.stringify({ model: model, messages: [{ role: 'user', content: prompt }], max_tokens: 4096, temperature: 0.3 }) });
-    var raw = ''; try { raw = await resp.text(); } catch (e) {}
+    // Free models can queue for a long time. Give each attempt 20 s, then move on (a timeout is retryable).
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null, timedOut = false;
+    var timer = setTimeout(function () { timedOut = true; if (ctrl) ctrl.abort(); }, ATTEMPT_MS);
+    var resp, raw = '';
+    try {
+      resp = await fetch(ENDPOINT, { method: 'POST', headers: headers, signal: ctrl ? ctrl.signal : undefined, body: JSON.stringify({ model: model, messages: [{ role: 'user', content: prompt }], max_tokens: 4096, temperature: 0.3 }) });
+      raw = await resp.text();
+    } catch (err) {
+      clearTimeout(timer);
+      if (timedOut) { var et = new Error('timeout'); et.status = 'timeout'; throw et; }
+      if (resp) { /* body read failed: treat as bad gateway */ var eb = new Error('connection dropped'); eb.status = 502; throw eb; }
+      throw err; // real network/CORS failure
+    }
+    clearTimeout(timer);
     var data = null; try { data = JSON.parse(raw); } catch (e) {}
     var errText = (data && data.error && (data.error.message || JSON.stringify(data.error))) || raw.slice(0, 200);
     if (!resp.ok) { var er = new Error(errText); er.status = resp.status; er.body = raw; throw er; }
@@ -132,8 +145,9 @@
     if (status === 401 || status === 403 && /key|auth/.test(b)) return 'OpenRouter rejected the API key (' + status + '). Check the key (starts with sk-or-) in Settings.';
     if (status === 402) return 'OpenRouter needs credit for this request (402). Free models still need a valid key; add a little credit or choose another provider.';
     if (status === 429 && /per-day|per day|daily/.test(b)) return 'OpenRouter free daily limit reached (50 requests/day, or 1000 after buying $10 credit). It resets at midnight UTC. Try again tomorrow or choose another provider.';
-    if (status === 429) return 'OpenRouter free models are busy or rate limited (429). Wait a minute and try again.';
+    if (status === 429) return 'OpenRouter free models are busy right now (too many requests). Tried up to 3 free models. Wait a minute and try again, pick another provider, or use a paid model.';
     if (status === 404) return 'OpenRouter has no free endpoint for "' + model + '" right now (404). Choose another free model.';
+    if (status === 'timeout') return 'The free OpenRouter models did not answer in time. Free models are often overloaded. Try again in a minute or pick another provider.';
     if (status === 'empty') return 'The free model returned no text. Try again or choose another model.';
     return 'OpenRouter error ' + status + ': ' + String(body || '').slice(0, 120);
   }
@@ -141,13 +155,14 @@
     var key = String(apiKey || '').trim();
     if (!key) throw new Error('No API key available for OpenRouter. Add your OpenRouter key (starts with sk-or-) in Settings.');
     var chain = [model]; FALLBACK_ORDER.forEach(function (f) { if (chain.indexOf(f) === -1 && chain.length < 3 && (f === 'openrouter/free' || known(f))) chain.push(f); });
-    var last = null;
+    var last = null, t0 = Date.now();
     for (var i = 0; i < chain.length; i++) {
+      if (i && Date.now() - t0 > TOTAL_MS - ATTEMPT_MS) break; // do not make the user wait minutes
       try { if (i) console.log('[openrouter-free] falling back to ' + chain[i]); return await callOne(prompt, key, chain[i]); }
       catch (e) {
         if (e instanceof TypeError) throw e; // network/CORS: handled by caller wrapper
         last = e; var s = e.status, b = String(e.body || '').toLowerCase();
-        var retry = s === 'empty' || s === 404 || s === 408 || (typeof s === 'number' && s >= 500) || (s === 429 && !/per-day|per day|daily/.test(b));
+        var retry = s === 'empty' || s === 'timeout' || s === 404 || s === 408 || (typeof s === 'number' && s >= 500) || (s === 429 && !/per-day|per day|daily/.test(b));
         if (!retry) break;
         if (s === 429) await sleep(1200);
       }

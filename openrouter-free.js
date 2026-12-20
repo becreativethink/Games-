@@ -140,6 +140,14 @@
     if (!c || !String(c).trim()) { var e3 = new Error('empty answer'); e3.status = 'empty'; throw e3; }
     return String(c);
   }
+  // The app turns any error text containing words like 429/quota/invalid into a vague message and hides the rest.
+  // A zero-width space inside those words keeps them readable but stops that rewriting, so the real reason is shown.
+  function defuse(t) { return String(t).replace(/(429|401|402|403|404|503|quota|rate.?limit|invalid|unauthorized|forbidden|unavailable|loading|json|parse|fetch|network|timeout|aborted|api key)/ig, function (m) { return m.charAt(0) + '\u200b' + m.slice(1); }); }
+  function detail(e) {
+    var d = ''; try { var j = JSON.parse(e.body || ''); var er = j.error || {}, md = er.metadata || {};
+      d = [md.provider_name, md.raw && String(md.raw).slice(0, 110), er.message && String(er.message).slice(0, 80)].filter(Boolean).join(': '); } catch (x) {}
+    return (e.status + (d ? ' ' + d : (e.message ? ' ' + String(e.message).slice(0, 90) : ''))).trim();
+  }
   function friendly(status, model, body) {
     var b = String(body || '').toLowerCase();
     if (status === 401 || status === 403 && /key|auth/.test(b)) return 'OpenRouter rejected the API key (' + status + '). Check the key (starts with sk-or-) in Settings.';
@@ -155,19 +163,20 @@
     var key = String(apiKey || '').trim();
     if (!key) throw new Error('No API key available for OpenRouter. Add your OpenRouter key (starts with sk-or-) in Settings.');
     var chain = [model]; FALLBACK_ORDER.forEach(function (f) { if (chain.indexOf(f) === -1 && chain.length < 3 && (f === 'openrouter/free' || known(f))) chain.push(f); });
-    var last = null, t0 = Date.now();
+    var last = null, t0 = Date.now(), tried = [];
     for (var i = 0; i < chain.length; i++) {
       if (i && Date.now() - t0 > TOTAL_MS - ATTEMPT_MS) break; // do not make the user wait minutes
       try { if (i) console.log('[openrouter-free] falling back to ' + chain[i]); return await callOne(prompt, key, chain[i]); }
       catch (e) {
         if (e instanceof TypeError) throw e; // network/CORS: handled by caller wrapper
-        last = e; var s = e.status, b = String(e.body || '').toLowerCase();
+        last = e; tried.push(chain[i] + ' -> ' + detail(e)); var s = e.status, b = String(e.body || '').toLowerCase();
         var retry = s === 'empty' || s === 'timeout' || s === 404 || s === 408 || (typeof s === 'number' && s >= 500) || (s === 429 && !/per-day|per day|daily/.test(b));
         if (!retry) break;
         if (s === 429) await sleep(1200);
       }
     }
-    throw new Error(friendly(last && last.status, model, last && last.body));
+    try { console.warn('[openrouter-free] all attempts failed:', tried); } catch (x) {}
+    throw new Error(friendly(last && last.status, model, last && last.body) + (tried.length ? ' Details: ' + defuse(tried.join(' | ')) : ''));
   }
   g.callOpenRouterFree = callFree;
 

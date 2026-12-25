@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Over Recorder</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101418;color:#eee;font-family:system-ui,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column}
+header{padding:10px 16px;background:#1b2128}
+#row{display:flex;justify-content:space-between;gap:8px;font-size:18px}
+#bar{height:8px;background:#333;margin-top:8px;border-radius:4px;overflow:hidden}
+#fill{height:100%;width:0;background:#37c871}
+#video{display:none;width:100%;max-height:28vh;background:#000}
+main{flex:1;overflow-y:auto;padding:16px;position:relative}
+.p{padding:12px;margin-bottom:10px;border-radius:10px;opacity:.4;font-size:18px;line-height:1.6}
+.p small{display:block;color:#8ab4f8}
+.p.on{opacity:1;background:#222b36;font-size:var(--fs,26px)}
+.s.now{color:#ffe066}
+footer{padding:10px;background:#1b2128;display:flex;flex-wrap:wrap;gap:8px}
+button,label{flex:1;min-width:90px;padding:14px 6px;font-size:16px;border:0;border-radius:10px;background:#333d48;color:#fff;text-align:center}
+button:disabled{opacity:.35}
+#go{background:#c0392b;flex-basis:100%;font-size:20px}
+#count{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-size:120px;background:#000a;pointer-events:none}
+input[type=file]{display:none}
+</style></head><body>
+<header><div id="row"><span id="clock"></span><span id="left">Taiyaar</span></div><div id="bar"><div id="fill"></div></div></header>
+<video id="video" muted playsinline></video>
+<main id="list"></main>
+<div id="count"></div>
+<footer>
+<button id="go">● Record shuru karein</button>
+<button id="undo" disabled>↶ Undo</button>
+<button id="save" disabled>⬇ Audio save</button>
+<button id="small">A−</button><button id="big">A+</button>
+<label>🎬 Video (optional)<input type="file" id="vf" accept="video/*"></label>
+</footer>
+<script id="script" type="text/plain">
+[0:00 - 0:08]
+Namaste! Swagat hai. Yeh hai hamara Business Blaster project: School Activity and Leave Portal.
+
+[0:08 - 0:15]
+Sabse pehle, Business Blaster team ko dil se thank you, is project ko banane aur dikhane ki opportunity dene ke liye.
+
+[0:15 - 0:27]
+Pehli problem hai proof wale screenshots ki bheed. Har activity ke baad class ke students apne screenshot group mein bhejte the. Ek baar check hone ke baad unka koi kaam nahi, phir bhi group unse bhara rehta tha.
+
+[0:27 - 0:39]
+Doosri problem. Isi group mein teachers ka study material aur important notifications aate the. Lekin screenshots ke neeche dab kar woh gum ho jaate the, aur dhoondhna mushkil ho jaata tha.
+
+[0:39 - 0:51]
+Teesri problem. Leave applications bhi usi group mein aane lagi. Padhai, proof aur leave, sab mix ho gaya, aur date ke hisaab se leave ka record bhi nahi banta tha.
+
+[0:51 - 1:03]
+Chauthi problem. Kisne kaam kiya aur kisne nahi, yeh teacher ko haath se ginna padta tha. Zaroorat thi ek aisi jagah ki, jahan har cheez apne section mein ho.
+
+[1:03 - 1:12]
+Isliye humne ek alag school portal banaya. Isme teen login hain: Student, Teacher aur Admin. Activity, proof, doubt, leave aur notice, sabki apni jagah hai.
+
+[1:12 - 1:29]
+Website GitHub Pages par host hai, yaani website ki files wahan rakhi hain. Saara data, jaise students, activities aur leave, Supabase ke database mein save hota hai. Photos, screenshots aur documents Supabase ki file storage mein jaate hain.
+
+[1:29 - 1:39]
+Is video mein hum portal ke das features dekhenge. Har feature mein Student aur Teacher dono ki side samjhayi jayegi. Aakhir mein Admin ke extra features.
+
+[1:39 - 1:43]
+Pehla feature: Login.
+
+[1:43 - 1:59]
+Student pehli baar login karta hai. School, class aur roll number bharne ke baad is box ko tick karte hain. Yeh student ki school wali pehchaan hai, isse record match hota hai. Pehli baar password ki zaroorat nahi hoti. Verify hone ke baad student apna naya password banata hai.
+
+[1:59 - 2:14]
+Agli baar se login aasaan hai. List se apna school aur apni class select karo. Apni class wala roll number daalo. Wahi password jo pehli baar banaya tha. Login hote hi student ka apna portal khul jaata hai.
+
+[2:14 - 2:29]
+Teacher ka login alag hai. Hinglish, English ya Punjabi mein se koi bhi. School se mila hua username likho. Apna password likho. Teacher ka workspace khul jaata hai, sirf apne school aur classes ka.
+
+[2:29 - 2:34]
+Doosra feature: Home screen.
+
+[2:34 - 2:45]
+Student ko login karte hi apna kaam dikhta hai. Upar naam, school, class aur roll number dikhta hai. Teacher ki di hui activity: title, detail, link aur date. Jo kaam jama ho chuka hai, us par Submitted likha aata hai.
+
+[2:45 - 3:01]
+Teacher ka home page Dashboard hai. Numbers example ke demo records hain. Total, male aur female students ek saath. Kitni leave applications aayi hain. Kitni activity di aur kitne proof jama hue. Class ka breakdown rang ke saath samajh aata hai.
+
+[3:01 - 3:05]
+Teesra feature: Activities. Yahin se kaam shuru hota hai.
+
+[3:05 - 3:20]
+Teacher Nayi activity button se yeh form kholta hai. Activity ka chhota naam, taaki list mein pehchaan ho sake. Kaam kya hai, saaf shabdon mein. Web link bhi clickable ho jaata hai. Kaise karna hai aur kya jama karna hai. Har chuni hui class ke liye alag activity banti hai.
+
+[3:20 - 3:36]
+Usi form ka neeche wala hissa. Dono optional hain, aur time India ka hota hai. Tick karne par student apna kaam badal sakta hai. Photo, PDF ya DOCX jod sakte hain, 10 MB tak. Publish se students ko dikhta hai. Draft baad ke liye save hota hai.
+
+[3:36 - 3:51]
+Har activity card par teacher ke controls hain. Archive ki hui activities wapas dekhne ke liye. Kitne proof aaye, card par hi dikh jaata hai. Is par click karke saare options khulte hain. Activity badlo, poori mark karo, band karo ya archive mein rakho.
+
+[3:51 - 4:03]
+Ab wahi activity student ki side se. Study material activity ke saath hi rehta hai, chat mein gum nahi hota. Teacher ne jo likha, woh yahan saaf dikhta hai. Link par click karke study page khulta hai. Teacher ki lagayi file yahin se khulti hai.
+
+[4:03 - 4:07]
+Chautha feature: Proof. Group mein screenshot bhejne ki zaroorat khatam.
+
+[4:07 - 4:22]
+Student activity ke andar hi proof deta hai. Teacher ne allow kiya ho to dobara bhi bhej sakta hai. JPG, PNG ya WEBP photo, 10 MB tak. Apne kaam ke baare mein do line likh sakte hain. Proof seedha teacher ke paas jama ho jaata hai. Date, time aur preview turant dikhta hai.
+
+[4:22 - 4:37]
+Teacher ko ab chat mein dhoondhna nahi padta. Sirf wahi proof dekho jo chahiye. Naam, roll number, activity aur time ke saath photo. List ko spreadsheet mein le jao. Saari photos ek saath download.
+
+[4:37 - 4:42]
+Paanchva feature: Doubts.
+
+[4:42 - 4:54]
+Activity mein Doubt poochho dabane par yeh form khulta hai. Sawaal usi activity se juda rehta hai. Teen photo tak, har ek 5 MB. Sawaal teacher tak pahunch jaata hai.
+
+[4:54 - 5:06]
+Teacher ke Doubts page par sab sawaal saath milte hain. Class, naam ya roll number se dhoondho. Kis activity ka sawaal, aur jawab hua ya nahi. Card kholkar teacher Reply likhta hai aur bhejta hai.
+
+[5:06 - 5:17]
+Student Mere doubts mein poori baat-cheet dekhta hai. Pata chal jaata hai ki jawab aa gaya hai. Reply apne sawaal ke neeche dikhta hai. Yeh test message hai. Aur poochhna ho to yahin likho.
+
+[5:17 - 5:22]
+Chhatha feature: Leave applications.
+
+[5:22 - 5:40]
+Leave ke liye ab group mein message nahi. Naam, father ka naam, school, class aur roll number. Leave kab se kab tak chahiye. Chhutti ki wajah likho. Photo ya PDF, 10 MB tak. Application record mein save ho jaati hai.
+
+[5:40 - 5:52]
+Form ke neeche student ko apni history milti hai. List mein dikhna approval ka saboot nahi hai. Har application subject, date aur reason ke saath. School se baat karte waqt yeh number batao. Application se judi file kholne ke liye.
+
+[5:52 - 6:07]
+Teacher ko calendar ke saath poora record milta hai. Date par bana number batata hai kitni applications hain. Naam, roll number ya class se dhoondho, phir Apply. Student, reason aur leave ki dates ek saath. Record ki spreadsheet copy.
+
+[6:07 - 6:12]
+Saatva feature: Notices. Zaroori soochna ab alag jagah.
+
+[6:12 - 6:27]
+Teacher Naya notice se message likhta hai. Jin classes ko bhejna hai, sirf unhe chuno. Notice ka chhota heading. Poori baat likho, link bhi de sakte hain. Notice students ke Notices section mein pahunchta hai.
+
+[6:27 - 6:35]
+Student Notices tab kholta hai. Kisne aur kab bheja, saaf dikhta hai. Screenshots ke beech dabne ka darr nahi.
+
+[6:35 - 6:40]
+Aathva feature: Students aur Classes.
+
+[6:40 - 6:55]
+Teacher ko apni class ke students ki poori list milti hai. Yeh demo records hain. Naam, class, section ya gender se dhoondho. Ek student jodo, poori class upload karo ya CSV lo. Teen dot par click karo. Password bhool jaaye to teacher reset kar sakta hai.
+
+[6:55 - 7:13]
+Student add karo dabane par yeh form khulta hai. Student kis class mein jayega. Student ka naam, father ka naam aur gender. Roll number 1 se 999 ke beech. Inhi se pehli baar login verify hota hai. Student portal mein jud jaata hai.
+
+[7:13 - 7:28]
+Tees students ek ek karke likhne ki zaroorat nahi. Kis class mein students aayenge. Sahi columns wali file ka naamoona. Excel jaisi list se banayi hui file. Preview dekhne ke baad hi data import hota hai.
+
+[7:28 - 7:40]
+Student menu se Photo chuno. Student ki photo, 10 MB tak. Nayi photo profile par lag jaati hai. Purani photo hatane ke liye.
+
+[7:40 - 7:52]
+Meri classes page par Class add karo se yeh form khulta hai. Jaise 11th. Jaise Q. Nayi class teacher ki list mein aa jaati hai.
+
+[7:52 - 8:00]
+Student apni kuch details khud update kar sakta hai. Profile page par apni photo chuno. Mobile number aur photo ke badlav save hote hain.
+
+[8:00 - 8:05]
+Nauvan feature: Help and Support. Portal mein koi dikkat ho to yahan batao.
+
+[8:05 - 8:17]
+Student apni saari requests dekh sakta hai. Nayi dikkat batane ke liye. Har request ko ek number milta hai. Open ya In progress dekhkar pata chalta hai kahan tak pahunchi.
+
+[8:17 - 8:32]
+Form bahut simple hai. Question ya technical issue chuno. Kya kiya aur kya dikha, yeh likho. Problem ki photo jod sakte hain. Request support tak pahunch jaati hai.
+
+[8:32 - 8:44]
+Teacher ke paas bhi Help and Support hai. Sawaal ya technical dikkat. Password ya kisi ki private jaankari na likhein. Jawab Admin deta hai.
+
+[8:44 - 8:48]
+Dasva feature: Password, language aur logout.
+
+[8:48 - 8:57]
+Profile ke neeche yeh dono button hain. Is button se password ka form khulta hai. Kaam ke baad logout karo, khaaskar doosre ke phone par.
+
+[8:57 - 9:12]
+Password form. Abhi wala password. Kam se kam 8 characters. Galti se bachne ke liye wahi password phir se. Naya password lag jaata hai.
+
+[9:12 - 9:24]
+Teacher ke sidebar mein Password badlo page hai. Pehle purana password. Minimum 8 characters. Sirf apne account ka password badalta hai.
+
+[9:24 - 9:32]
+Admin ke zyaadatar features Teacher jaise hi hain, jo hum dekh chuke. Ab sirf woh features jo Admin ke paas extra hain.
+
+[9:32 - 9:43]
+Portal mein ek se zyaada school ho sakte hain. Portal mein naya school jodo. Teen dot se options khulte hain. Class jodo, naam badlo, school band ya delete karo.
+
+[9:43 - 9:58]
+Teacher ka account Admin banata hai. Teacher ya Admin. Naye account ki details. Teacher sirf apni di hui classes dekhta hai. Account ban jaata hai.
+
+[9:58 - 10:07]
+Galat file upload ho jaaye to bhi raasta hai. Pehle kab kya upload hua, sab dikhta hai. Jahan option ho, galat import wapas ho sakta hai.
+
+[10:07 - 10:22]
+Students aur teachers ki requests Admin ke paas aati hain. Kisne, kis school se, kya poochha. Problem ko dekh kar samajhna aasaan. Admin yahin jawab likhta hai. In progress, Resolved ya Closed.
+
+[10:22 - 10:34]
+Admin portal ka istemaal dekh sakta hai. Abhi aur pichhle 24 ghante mein kitne active. Naam, role aur time. Kisne kab login kiya.
+
+[10:34 - 10:49]
+Admin ke paas backup download aur full restart hai. Restart ke liye teen suraksha hain. Yeh sab data, files aur admin account delete karta hai. Do alag cheezein chahiye. Teesri confirmation. Isse pehle data aur files dono ka backup zaroor lo.
+
+[10:49 - 11:02]
+To fayda kya hua? Group saaf, zaroori material aur notice apni jagah, proof ka record, online leave, teen bhashayein, aur sab kuch ek hi portal par.
+
+[11:02 - 11:12]
+Yeh project banaya hai Sonu Dhamija ne. Project ko samajhne ke liye koi sawaal ho, to email kijiye: becreativethink3 at gmail dot com.
+
+[11:12 - 11:19]
+Ek baar phir, Business Blaster team ka bahut bahut dhanyavaad!
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const sec=t=>{const[m,s]=t.split(':');return +m*60+ +s};
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const P=[];
+for(const line of $('script').textContent.split('\n')){
+  const m=line.match(/^\[(\d+:\d+)\s*-\s*(\d+:\d+)\]/);
+  if(m)P.push({a:sec(m[1]),b:sec(m[2]),text:''});
+  else if(P.length&&line.trim())P[P.length-1].text+=(P[P.length-1].text?' ':'')+line.trim();
+}
+const END=P[P.length-1].b;
+P.forEach((p,i)=>{
+  const d=document.createElement('div');d.className='p';
+  const h=document.createElement('small');h.textContent=fmt(p.a)+' – '+fmt(p.b)+'  ('+(p.b-p.a)+' sec)';d.append(h);
+  const parts=p.text.match(/.+?(?:[.?!](?=\s|$)|$)/g);
+  const total=parts.join('').length;let n=0;
+  p.sent=parts.map(x=>{const s=document.createElement('span');s.className='s';s.textContent=x;d.append(s);
+    const from=p.a+(p.b-p.a)*n/total;n+=x.length;return{el:s,from}});
+  d.onclick=()=>{if(state!=='rec'&&Math.round(p.a*rate)<pos)rewind(i)};
+  p.el=d;$('list').append(d);
+});
+
+let ctx,stream,node,buf,rate=48000,pos=0,state='idle',cur=-1,timer;
+const video=$('video');
+
+async function setup(){
+  stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:true,autoGainControl:true}});
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  rate=ctx.sampleRate;
+  buf=new Int16Array(END*rate);
+  node=ctx.createScriptProcessor(2048,1,1);
+  node.onaudioprocess=e=>{
+    if(state!=='rec')return;
+    const x=e.inputBuffer.getChannelData(0);
+    const n=Math.min(x.length,buf.length-pos);
+    for(let i=0;i<n;i++)buf[pos+i]=Math.max(-1,Math.min(1,x[i]))*32767;
+    pos+=n;$('undo').disabled=false;show();
+    if(pos>=buf.length)stop('done');
+  };
+  ctx.createMediaStreamSource(stream).connect(node);
+  node.connect(ctx.destination);
+}
+
+function show(){
+  const t=pos/rate;
+  let i=P.findIndex(p=>t<p.b);if(i<0)i=P.length-1;
+  const p=P[i];
+  if(i!==cur){
+    if(cur>=0)P[cur].el.classList.remove('on');
+    p.el.classList.add('on');cur=i;
+    $('list').scrollTo({top:p.el.offsetTop-10,behavior:'smooth'});
+  }
+  let k=0;p.sent.forEach((s,j)=>{if(t>=s.from)k=j});
+  p.sent.forEach((s,j)=>s.el.classList.toggle('now',j===k));
+  $('clock').textContent=fmt(t)+' / '+fmt(END);
+  $('left').textContent=state==='done'?'Poora ho gaya ✔':'Bacha: '+Math.ceil(p.b-t)+' sec';
+  $('fill').style.width=Math.min(100,(t-p.a)/(p.b-p.a)*100)+'%';
+}
+
+function buttons(){
+  $('go').textContent={idle:'● Record shuru karein',count:'✕ Ruko',rec:'❚❚ Pause',pause:'● Aage record karein',done:'✔ Recording poori'}[state];
+  $('go').disabled=state==='done';
+  $('undo').disabled=pos===0;
+  $('save').disabled=pos===0||state==='rec'||state==='count';
+}
+
+function halt(){clearInterval(timer);$('count').style.display='none';video.pause()}
+function stop(s){halt();state=s;buttons();show()}
+
+function countdown(){
+  halt();state='count';buttons();
+  let n=3;const c=$('count');c.style.display='flex';c.textContent=n;
+  if(video.src)video.currentTime=pos/rate;
+  timer=setInterval(()=>{
+    if(--n){c.textContent=n;return}
+    halt();state='rec';buttons();
+    if(video.src)video.play().catch(()=>{});
+  },1000);
+}
+
+function rewind(i){
+  const again=state==='rec'||state==='count';
+  halt();
+  pos=Math.round(P[i].a*rate);
+  state=pos?'pause':'idle';
+  show();buttons();
+  if(again)countdown();
+}
+
+$('go').onclick=async()=>{
+  if(state==='rec'||state==='count')return stop(pos?'pause':'idle');
+  try{if(!ctx)await setup();await ctx.resume()}
+  catch(e){ctx=null;alert('Mic nahi khula. Is file ko Chrome mein kholein aur mic Allow karein. ('+e.name+')');return}
+  try{await navigator.wakeLock.request('screen')}catch(e){}
+  countdown();
+};
+$('undo').onclick=()=>{
+  if(!pos)return;
+  const t=pos/rate;
+  let i=P.findIndex(p=>t<=p.b);if(i<0)i=P.length-1;
+  if(t-P[i].a<2&&i>0)i--;
+  rewind(i);
+};
+$('save').onclick=()=>{
+  const h=new DataView(new ArrayBuffer(44));
+  const w=(o,s)=>[...s].forEach((c,i)=>h.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');h.setUint32(4,36+pos*2,true);w(8,'WAVE');w(12,'fmt ');
+  h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);
+  h.setUint32(24,rate,true);h.setUint32(28,rate*2,true);h.setUint16(32,2,true);h.setUint16(34,16,true);
+  w(36,'data');h.setUint32(40,pos*2,true);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([h,buf.subarray(0,pos)],{type:'audio/wav'}));
+  a.download='voice-over.wav';a.click();
+};
+let fs=26;
+const size=d=>{fs=Math.max(18,Math.min(44,fs+d));document.body.style.setProperty('--fs',fs+'px')};
+$('big').onclick=()=>size(2);$('small').onclick=()=>size(-2);
+$('vf').onchange=e=>{const f=e.target.files[0];if(f){video.src=URL.createObjectURL(f);video.style.display='block'}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(state==='rec'||state==='count'))stop(pos?'pause':'idle')});
+window.onbeforeunload=e=>{if(pos){e.preventDefault();e.returnValue=''}};
+show();$('left').textContent='Taiyaar';buttons();
+</script>
+</body></html>

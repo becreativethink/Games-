@@ -9,6 +9,7 @@
 // Optional:        STAFF_SESSION_HOURS (default 24), STUDENT_SESSION_DAYS (default 7)
 // =====================================================================
 import { createClient } from "npm:@supabase/supabase-js@2";
+import webpush from "npm:web-push@3.6.7";
 
 const db = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -379,6 +380,50 @@ async function assertCanManage(c: Ctx, activityId: string) {
 }
 // ---------- in-app notifications (never allowed to break the action that triggers them) ----------
 const clip = (v: unknown, n: number) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
+// ---------- v12: real Web Push (native phone notifications, even when the site is closed) ----------
+let VAPID_PUBLIC = Deno.env.get("VAPID_PUBLIC") ?? "";
+let pushReady = false, pushTried = false;
+// keys live in the service-role-only table app_secrets (RLS on, no policies) unless set as function secrets
+async function initPush() {
+  if (pushReady || pushTried) return pushReady;
+  pushTried = true;
+  try {
+    let pub = VAPID_PUBLIC, priv = Deno.env.get("VAPID_PRIVATE") ?? "";
+    if (!pub || !priv) {
+      const { data } = await db.from("app_secrets").select("name, value").in("name", ["VAPID_PUBLIC", "VAPID_PRIVATE"]);
+      for (const r of data ?? []) { if (r.name === "VAPID_PUBLIC") pub = r.value; if (r.name === "VAPID_PRIVATE") priv = r.value; }
+    }
+    if (pub && priv) { webpush.setVapidDetails(Deno.env.get("VAPID_SUBJECT") ?? "mailto:becreativethink3@gmail.com", pub, priv); VAPID_PUBLIC = pub; pushReady = true; }
+  } catch (e) { console.error("vapid", e); }
+  return pushReady;
+}
+const PUSH_HEAD: Record<string, string> = { activity: "New activity", reminder: "Reminder", notice: "New notice", doubt: "Doubt", leave: "Leave", class: "Class", ticket: "Support", legal: "Terms / Privacy" };
+async function sendPush(rows: any[]) {
+  try {
+    if (!rows.length || !(await initPush())) return;
+    const sIds = [...new Set(rows.filter((r) => r.student_id).map((r) => r.student_id as string))];
+    const tIds = [...new Set(rows.filter((r) => r.staff_id).map((r) => r.staff_id as string))];
+    const subs: any[] = [];
+    for (let i = 0; i < sIds.length; i += 200) { const { data } = await db.from("push_subs").select("id, endpoint, p256dh, auth, student_id, staff_id, portal").in("student_id", sIds.slice(i, i + 200)); subs.push(...(data ?? [])); }
+    for (let i = 0; i < tIds.length; i += 200) { const { data } = await db.from("push_subs").select("id, endpoint, p256dh, auth, student_id, staff_id, portal").in("staff_id", tIds.slice(i, i + 200)); subs.push(...(data ?? [])); }
+    if (!subs.length) return;
+    const byUser = new Map<string, any>();
+    for (const r of rows) byUser.set((r.student_id ?? r.staff_id) as string, r); // newest row per person
+    const dead: string[] = [];
+    await Promise.all(subs.map(async (sub) => {
+      const r = byUser.get((sub.student_id ?? sub.staff_id) as string); if (!r) return;
+      const payload = JSON.stringify({ title: `ThinkDesk · ${PUSH_HEAD[r.kind] ?? "Update"}`, body: clip(r.title, 120), tag: `td-${r.kind}-${r.ref_id ?? ""}`, hash: `#/${sub.portal ?? (sub.student_id ? "student" : "teacher")}` });
+      try { await webpush.sendNotification({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, payload, { TTL: 86400, urgency: "high" }); }
+      catch (e: any) { if (e?.statusCode === 404 || e?.statusCode === 410) dead.push(sub.id); else console.error("push", e?.statusCode ?? e); }
+    }));
+    if (dead.length) await db.from("push_subs").delete().in("id", dead);
+  } catch (e) { console.error("sendPush", e); }
+}
+async function insertNotes(rows: any[]) {
+  const { error } = await db.from("notifications").insert(rows);
+  if (error) throw error;
+  await sendPush(rows);
+}
 async function notifyStudents(classId: string, kind: string, title: string, body: string | null, ref: string | null, only?: string[]) {
   try {
     if (only && !only.length) return 0;
@@ -386,7 +431,7 @@ async function notifyStudents(classId: string, kind: string, title: string, body
     if (only) q = q.in("id", only);
     const { data } = await q.limit(2000);
     const rows = (data ?? []).map((s: any) => ({ student_id: s.id, kind, title: clip(title, 200) || "ThinkDesk", body: body ? clip(body, 300) : null, ref_id: ref }));
-    for (let i = 0; i < rows.length; i += 500) await db.from("notifications").insert(rows.slice(i, i + 500));
+    for (let i = 0; i < rows.length; i += 500) await insertNotes(rows.slice(i, i + 500));
     return rows.length;
   } catch (e) { console.error("notifyStudents", e); return 0; }
 }
@@ -398,7 +443,7 @@ async function notifyTeachers(classId: string, kind: string, title: string, body
     const ids = [...new Set([...(tcs ?? []).map((t: any) => t.staff_id as string), ...(sas ?? []).map((t: any) => t.id as string)])].filter((x) => x !== except);
     const data = ids.map((id) => ({ staff_id: id }));
     const rows = (data ?? []).map((t: any) => ({ staff_id: t.staff_id, kind, title: clip(title, 200) || "ThinkDesk", body: body ? clip(body, 300) : null, ref_id: ref }));
-    if (rows.length) await db.from("notifications").insert(rows);
+    if (rows.length) await insertNotes(rows);
   } catch (e) { console.error("notifyTeachers", e); }
 }
 // v11: the privacy/terms documents that apply to this user (a class-specific one beats the "all classes" one)
@@ -418,7 +463,7 @@ async function notifyAdmins(kind: string, title: string, body: string | null, re
   try {
     const { data } = await db.from("staff").select("id").eq("role", "admin").eq("is_active", true);
     const rows = (data ?? []).map((a: any) => ({ staff_id: a.id, kind, title: clip(title, 200) || "ThinkDesk", body: body ? clip(body, 300) : null, ref_id: ref }));
-    if (rows.length) await db.from("notifications").insert(rows);
+    if (rows.length) await insertNotes(rows);
   } catch (e) { console.error("notifyAdmins", e); }
 }
 // who of the students of an activity's classes (that this staff member may see) has / has not submitted
@@ -1101,6 +1146,27 @@ const handlers: Record<string, Handler> = {
     }
     return { ok: true, notified: n };
   },
+  async push_key(c) {
+    need(c, "student", "teacher", "admin");
+    return { key: (await initPush()) ? VAPID_PUBLIC : null };
+  },
+  async push_subscribe(c) {
+    need(c, "student", "teacher", "admin");
+    const e = String(c.b.endpoint ?? ""), k = c.b.keys ?? {};
+    if (!/^https:\/\//.test(e) || e.length > 1000 || !k.p256dh || !k.auth) throw bad("Invalid subscription.");
+    await db.from("push_subs").delete().eq("endpoint", e);
+    const row: any = { endpoint: e, p256dh: String(k.p256dh).slice(0, 200), auth: String(k.auth).slice(0, 100), portal: ["student", "teacher", "admin"].includes(String(c.b.portal)) ? String(c.b.portal) : null };
+    if (c.who === "student") row.student_id = c.user.id; else row.staff_id = c.user.id;
+    const { error } = await db.from("push_subs").insert(row);
+    if (error) throw dbErr(error);
+    return { ok: true };
+  },
+  async push_unsubscribe(c) {
+    need(c, "student", "teacher", "admin");
+    const e = String(c.b.endpoint ?? "");
+    if (e) await db.from("push_subs").delete().eq("endpoint", e).eq(c.who === "student" ? "student_id" : "staff_id", c.user.id);
+    return { ok: true };
+  },
   async my_notifications(c) {
     need(c, "student", "teacher", "admin");
     const col = c.who === "student" ? "student_id" : "staff_id";
@@ -1175,7 +1241,7 @@ const handlers: Record<string, Handler> = {
       try {
         const { data: sas } = await db.from("staff").select("id").eq("role", "school_admin").eq("school_id", schoolId).eq("is_active", true).neq("id", c.user.id);
         const rows = (sas ?? []).map((a: any) => ({ staff_id: a.id, kind: "class", title: ttl, body: bd, ref_id: data.id }));
-        if (rows.length) await db.from("notifications").insert(rows);
+        if (rows.length) await insertNotes(rows);
       } catch (e) { console.error("sa notify", e); }
     }
     return { ok: true, id: data.id };
@@ -1727,7 +1793,7 @@ const handlers: Record<string, Handler> = {
       if (audience === "teacher") {
         const { data: st } = await db.from("staff").select("id").in("role", ["teacher", "school_admin"]).eq("is_active", true);
         const rows = (st ?? []).map((x: any) => ({ staff_id: x.id, kind: "legal", title: ttl, body: "Please open ThinkDesk and accept.", ref_id: null }));
-        for (let i = 0; i < rows.length; i += 500) await db.from("notifications").insert(rows.slice(i, i + 500));
+        for (let i = 0; i < rows.length; i += 500) await insertNotes(rows.slice(i, i + 500));
       } else {
         let cids: string[] = [];
         if (class_id) cids = [class_id];

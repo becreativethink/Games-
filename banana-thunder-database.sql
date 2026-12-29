@@ -695,3 +695,19 @@ alter table legal_docs enable row level security;
 alter table legal_accept enable row level security;
 revoke all on legal_docs, legal_accept from anon, authenticated;
 grant all on legal_docs, legal_accept to service_role;
+create table if not exists public.app_secrets (name text primary key, value text not null);
+alter table public.app_secrets enable row level security;
+revoke all on public.app_secrets from anon, authenticated;
+-- VAPID keys are inserted into app_secrets separately (never stored in this file)
+create table if not exists public.push_subs (
+ id uuid primary key default gen_random_uuid(),
+ student_id uuid references public.students(id) on delete cascade,
+ staff_id uuid references public.staff(id) on delete cascade,
+ endpoint text not null unique, p256dh text not null, auth text not null,
+ created_at timestamptz not null default now(),
+ check ((student_id is null) <> (staff_id is null)));
+create index if not exists push_subs_student_idx on public.push_subs(student_id);
+create index if not exists push_subs_staff_idx on public.push_subs(staff_id);
+alter table public.push_subs enable row level security;
+revoke all on public.push_subs from anon, authenticated;
+alter table public.push_subs add column if not exists portal text;

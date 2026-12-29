@@ -373,6 +373,8 @@ for (const [k, en, pa, hi] of ROWS) {
     DICT.hi[k] = hi;
 }
 DICT.hd = { ...DICT.hi };
+const HD_ROWS = { "notif_title": "सूचनाएँ", "notif_none": "अभी कोई सूचना नहीं।", "notif_all_read": "सभी पढ़ी हुई करें", "n_activity": "नई गतिविधि", "n_reminder": "याद दिलाना: अपना स्क्रीनशॉट जमा करें", "n_notice": "नया नोटिस", "n_doubt": "नया संदेह", "n_leave": "नया छुट्टी आवेदन", "allow_notif": "सूचनाओं की अनुमति दें", "notif_blocked": "आपकी ब्राउज़र सेटिंग में सूचनाएँ बंद हैं। अलर्ट पाने के लिए इस साइट के लिए अनुमति दें।", "welcome_title": "थिंकडेस्क में आपका स्वागत है!", "welcome_sub": "आवाज़ और एनिमेशन के साथ एक छोटा ट्यूटोरियल देखें।", "watch_tut": "ट्यूटोरियल देखें", "tut_title": "ट्यूटोरियल", "tut_next": "आगे ›", "tut_prev": "‹ पीछे", "tut_play": "चलाएँ", "tut_pause": "रोकें", "tut_voice_on": "🔊 आवाज़ चालू", "tut_voice_off": "🔇 आवाज़ बंद", "tut_done": "समाप्त", "tut_step": "चरण {a} / {b}", "tut_close": "बंद करें", "submitted_of": "{b} में से {a} विद्यार्थियों ने जमा किया", "late_n": "{n} देर से", "notify_pending_n": "जमा न करने वाले {n} विद्यार्थियों को सूचित करें", "show_pending": "जमा न करने वाले विद्यार्थी दिखाएँ", "hide_pending": "सूची छिपाएँ", "notified_n": "{n} विद्यार्थियों को सूचना भेज दी गई।", "view_subs": "स्क्रीनशॉट देखें", "all_done": "सभी ने जमा कर दिया। 🎉", "refresh": "रीफ़्रेश", "bar_acts": "स्थिति के अनुसार गतिविधियाँ", "bar_subs": "स्क्रीनशॉट: समय पर बनाम देर से", "bar_leaves": "छुट्टियाँ: अभी, आने वाली, बीती", "bar_doubts": "संदेह", "bar_photos": "विद्यार्थी फ़ोटो", "bar_tickets": "स्थिति के अनुसार सहायता अनुरोध", "on_time": "समय पर", "l_now": "अभी", "l_up": "आने वाली", "l_past": "बीती", "p_yes": "फ़ोटो सहित", "p_no": "फ़ोटो नहीं", "app": "स्कूल गतिविधि और छुट्टी पोर्टल", "student": "विद्यार्थी", "teacher": "शिक्षक", "admin": "एडमिन", "login": "लॉगिन", "logout": "लॉगआउट", "roll": "रोल नंबर", "password": "पासवर्ड", "epid": "ई-पंजाब आईडी", "dob": "जन्म तिथि", "first_time": "क्या यह मेरा पहली बार लॉगिन है?", "first_help": "ई-पंजाब आईडी और जन्म तिथि भी भरें।", "name": "विद्यार्थी का नाम", "father": "पिता का नाम", "class": "कक्षा", "section": "सेक्शन", "mobile": "मोबाइल नंबर", "photo": "फ़ोटो", "save": "सहेजें", "cancel": "रद्द करें", "submit": "जमा करें", "close_btn": "बंद करें", "retry": "दोबारा कोशिश करें", "activities": "गतिविधियाँ", "leave": "छुट्टी", "profile": "प्रोफ़ाइल", "no_activities": "अभी कोई गतिविधि नहीं।", "subject": "विषय", "start": "छुट्टी शुरू होने की तिथि", "end": "छुट्टी समाप्त होने की तिथि", "reason": "छुट्टी का कारण", "attachment": "सहायक दस्तावेज़ / चित्र", "optional": "वैकल्पिक", "file_rules": "JPG, PNG, WEBP या PDF, अधिकतम 10 MB", "img_rules": "JPG, PNG या WEBP चित्र, अधिकतम 10 MB", "deadline": "अंतिम तिथि", "posted": "प्रकाशित", "instructions": "निर्देश", "description": "विवरण", "reference": "संदर्भ फ़ाइल", "submitted": "जमा किया", "pending": "जमा नहीं किया", "late": "देर से", "closed": "बंद", "upload_shot": "स्क्रीनशॉट अपलोड करें", "resubmit": "दोबारा जमा करें (पुराना बदल जाएगा)", "choose_file": "फ़ाइल चुनें", "uploading": "अपलोड हो रहा है", "done_shot": "स्क्रीनशॉट सफलतापूर्वक जमा हो गया।", "done_leave": "छुट्टी का आवेदन जमा हो गया।", "app_id": "आवेदन आईडी", "my_leaves": "मेरे आवेदन", "no_leaves": "कोई छुट्टी आवेदन नहीं।", "auto_info": "आपका विवरण (अपने आप भरा हुआ)", "old_pw": "वर्तमान पासवर्ड", "new_pw": "नया पासवर्ड (कम से कम 8)", "confirm_pw": "नया पासवर्ड दोबारा लिखें", "change_pw": "पासवर्ड बदलें", "must_change": "आगे बढ़ने से पहले कृपया नया पासवर्ड बनाएँ।", "pw_mismatch": "पासवर्ड मेल नहीं खाते।", "pw_done": "पासवर्ड बदल दिया गया।", "storage_note": "तेज़ लॉगिन के लिए हम इस ब्राउज़र में आपका रोल नंबर याद रखते हैं। ब्राउज़र डेटा साफ़ करने या दूसरे उपकरण पर इसे दोबारा भरें।", "update_details": "सहेजा हुआ विवरण अपडेट करें", "updated": "विवरण अपडेट हो गया।", "language": "भाषा", "dashboard": "डैशबोर्ड", "leaves": "छुट्टी आवेदन", "submissions": "स्क्रीनशॉट", "students": "विद्यार्थी", "staff": "स्टाफ़", "tot_students": "कुल विद्यार्थी", "tot_leaves": "छुट्टी आवेदन", "tot_acts": "गतिविधियाँ", "tot_subs": "स्क्रीनशॉट जमा", "new_act": "नई गतिविधि", "edit": "संपादित करें", "title": "शीर्षक", "publish": "प्रकाशित करें", "allow_resub": "विद्यार्थियों को दोबारा जमा करने दें", "close_act": "बंद करें", "reopen": "फिर से खोलें", "archive": "संग्रहीत करें", "show_archived": "संग्रहीत दिखाएँ", "confirm_close": "यह गतिविधि बंद करें? विद्यार्थी जमा नहीं कर पाएँगे।", "confirm_archive": "यह गतिविधि संग्रहीत करें? यह विद्यार्थियों से छिप जाएगी।", "search": "नाम, रोल या ई-पंजाब आईडी खोजें", "from": "आरंभ तिथि", "to": "अंतिम तिथि", "apply": "लागू करें", "view": "देखें", "download": "डाउनलोड", "download_zip": "सब डाउनलोड करें (ZIP)", "all_acts": "सभी गतिविधियाँ", "submitted_on": "जमा करने की तिथि", "nothing": "कुछ नहीं मिला।", "add_student": "विद्यार्थी जोड़ें", "bulk": "थोक अपलोड (CSV)", "default_pw_note": "नए या रीसेट किए विद्यार्थी: लॉगिन पेज पर “पहली बार लॉगिन” पर टिक करें, रोल नंबर, ई-पंजाब आईडी और जन्म तिथि भरें, फिर नया पासवर्ड चुनें।", "reset_pw": "पासवर्ड रीसेट करें", "confirm_reset": "इस विद्यार्थी का पासवर्ड रीसेट करें? फिर विद्यार्थी को “पहली बार लॉगिन” (रोल नंबर, ई-पंजाब आईडी, जन्म तिथि) से नया पासवर्ड बनाना होगा।", "active": "सक्रिय", "inactive": "निष्क्रिय", "username": "यूज़रनेम", "role": "भूमिका", "add_staff": "शिक्षक / एडमिन जोड़ें", "saved": "सहेजा गया।", "loading": "लोड हो रहा है…", "school": "स्कूल", "schools": "स्कूल", "classes": "कक्षाएँ", "schools_classes": "स्कूल और कक्षाएँ", "select_school": "स्कूल चुनें", "select_class": "कक्षा चुनें", "all_schools": "सभी स्कूल", "all_classes": "सभी कक्षाएँ", "class_name": "कक्षा (उदाहरण: 11वीं)", "section_name": "सेक्शन (उदाहरण: Q)", "school_name": "स्कूल का नाम", "add_school": "स्कूल जोड़ें", "add_class": "कक्षा जोड़ें", "rename": "नाम बदलें", "students_n": "विद्यार्थी", "teachers_n": "शिक्षक", "assign_classes": "वे कक्षाएँ जिन तक यह शिक्षक पहुँच सकता है", "edit_access": "पहुँच बदलें", "no_class_access": "अभी आपको कोई कक्षा नहीं दी गई है। कृपया एडमिन से कहें।", "pick_class": "कृपया एक कक्षा चुनें।", "today": "आज", "apps_on": "आवेदन, तिथि:", "no_leaves_day": "इस तिथि पर कोई छुट्टी आवेदन नहीं।", "send_to": "इन कक्षाओं को भेजें", "tot_schools": "स्कूल", "tot_classes": "कक्षाएँ", "pick_one_class": "कम से कम एक कक्षा चुनें।", "locked": "अन्य कक्षाएँ भी शामिल (केवल देखने के लिए)", "no_classes_yet": "अभी कोई कक्षा नहीं।", "gender": "लिंग", "g_male": "पुरुष", "g_female": "महिला", "g_other": "अन्य", "g_pns": "बताना नहीं चाहते", "g_unset": "तय नहीं", "pick_gender": "लिंग चुनें", "all_genders": "सभी", "all_sections": "सभी सेक्शन", "reset_filters": "फ़िल्टर हटाएँ", "tot_teachers": "शिक्षक", "boys": "छात्र", "girls": "छात्राएँ", "others": "अन्य / तय नहीं", "open_tk": "खुले अनुरोध", "help": "सहायता", "tickets": "सहायता अनुरोध", "new_req": "नया अनुरोध", "category": "श्रेणी", "c_question": "प्रश्न", "c_technical": "तकनीकी समस्या", "c_complaint": "शिकायत", "c_request": "अनुरोध", "c_other": "अन्य", "s_open": "खुला", "s_in_progress": "प्रगति में", "s_resolved": "हल हुआ", "s_closed": "बंद", "all_status": "सभी स्थितियाँ", "all_roles": "सभी उपयोगकर्ता", "reply": "उत्तर", "send": "भेजें", "no_tickets": "अभी कोई अनुरोध नहीं।", "my_classes_nav": "मेरी कक्षाएँ", "page": "पृष्ठ", "prev": "पिछला", "next": "अगला", "edit_staff": "विवरण संपादित करें", "staff_name": "पूरा नाम", "created": "बनाया गया", "link_hint": "सुझाव: वेब लिंक (https://…) अपने आप क्लिक करने योग्य हो जाते हैं।", "shots": "स्क्रीनशॉट", "shots_hint": "JPG, PNG या WEBP · अधिकतम {n} चित्र · प्रत्येक 5 MB", "max_shots": "आप अधिकतम {n} स्क्रीनशॉट जोड़ सकते हैं।", "i_add": "जोड़ें", "open_image": "पूरा चित्र खोलें", "d_open": "खुला", "d_answered": "उत्तर दिया गया", "d_resolved": "हल हुआ", "mark_open": "फिर से खोलें", "mark_answered": "उत्तर दिया चिह्नित करें", "mark_resolved": "हल हुआ चिह्नित करें", "my_doubts": "मेरे संदेह", "ask_doubt": "संदेह पूछें", "no_doubts": "अभी कोई प्रश्न नहीं।", "doubt_sent": "आपका प्रश्न शिक्षक को भेज दिया गया।", "your_question": "आपका प्रश्न", "st_label": "स्थिति", "doubts": "संदेह", "i_preview": "पूर्वावलोकन (अभी सहेजा नहीं गया)", "remove_photo": "फ़ोटो हटाएँ", "csv_empty": "फ़ाइल में कोई पंक्ति नहीं है।", "csv_need_epid": "फ़ाइल में e_punjab_id कॉलम होना चाहिए।", "csv_max": "प्रति फ़ाइल अधिकतम 200 पंक्तियाँ।", "csv_help": "कॉलम (मौजूदा विद्यार्थियों के लिए केवल e_punjab_id ज़रूरी है; खाली खाने सहेजा डेटा कभी नहीं बदलते):", "i_template": "टेम्पलेट", "rows_ready": "पंक्तियाँ तैयार।", "check_file": "फ़ाइल जाँचें (पूर्वावलोकन)", "recent_imports": "हाल के इम्पोर्ट", "i_undo": "इम्पोर्ट वापस लें", "i_undone": "वापस लिया गया", "confirm_undo": "यह इम्पोर्ट वापस लें? अपडेट हुए विद्यार्थी पहले जैसे हो जाएँगे और नए जोड़े विद्यार्थी निष्क्रिय हो जाएँगे।", "grp_new": "नए विद्यार्थी", "grp_existing": "मौजूदा विद्यार्थी", "grp_review": "आपकी समीक्षा चाहिए", "grp_error": "त्रुटियाँ", "csv_rules": "मिलान: सटीक ई-पंजाब आईडी पर पहले भरोसा किया जाता है। मिलते-जुलते विद्यार्थी (स्कोर {h}%+ अपडेट सुझाया, {r}–{h}% हाथ से जाँच) अपने आप कभी नहीं मिलाए जाते।", "confidence": "मिलान", "existing_is": "मौजूदा रिकॉर्ड", "act_update": "वही विद्यार्थी – अपडेट करें", "act_create": "अलग विद्यार्थी – नया जोड़ें", "act_skip": "छोड़ें", "confirm_import": "इम्पोर्ट की पुष्टि करें", "i_back": "वापस", "import_done": "इम्पोर्ट पूरा हुआ", "i_total": "कुल", "i_added": "जोड़े गए", "i_updated": "अपडेट हुए", "i_skipped": "छोड़े गए", "i_failed": "असफल", "dups_prevented": "रोके गए डुप्लिकेट", "error_report": "त्रुटि रिपोर्ट डाउनलोड करें", "first_nopw": "पहले लॉगिन के लिए पासवर्ड नहीं चाहिए। हम आपकी ई-पंजाब आईडी और जन्म तिथि जाँचेंगे, फिर आप नया पासवर्ड बनाएँगे।", "start_date": "आरंभ तिथि (वैकल्पिक)", "save_draft": "ड्राफ़्ट के रूप में सहेजें", "st_draft": "ड्राफ़्ट", "st_published": "सक्रिय", "st_completed": "पूर्ण", "st_closed": "बंद", "st_archived": "संग्रहीत", "complete_act": "पूर्ण चिह्नित करें", "separate_note": "चुनी गई हर कक्षा के लिए अलग गतिविधि बनती है। एक कक्षा बंद करने से बाकी कभी बंद नहीं होतीं।", "other_classes": "अन्य कक्षाएँ", "starts": "आरंभ", "delete": "हटाएँ", "deleted": "हमेशा के लिए हटा दिया गया।", "delete_title": "हमेशा के लिए हटाएँ?", "del_forever": "यह वापस नहीं हो सकता।", "delete_forever": "हमेशा के लिए हटाएँ", "admin_pw": "आपका एडमिन पासवर्ड", "del_warn_school": "इस स्कूल को उसकी सभी कक्षाओं, शिक्षकों की पहुँच, विद्यार्थियों, गतिविधियों, जमा, छुट्टियों, संदेहों, नोटिसों और फ़ाइलों सहित हटा देगा।", "del_warn_class": "इस कक्षा को उसके विद्यार्थियों, गतिविधियों, जमा, छुट्टियों, संदेहों, नोटिसों और फ़ाइलों सहित हटा देगा।", "del_warn_teacher": "इस शिक्षक का खाता और शिक्षक के अपने सहायता अनुरोध हटा देगा। विद्यार्थी और गतिविधियाँ बनी रहेंगी।", "del_warn_student": "इस विद्यार्थी को उसकी छुट्टियों, जमा, संदेहों, फ़ोटो और फ़ाइलों सहित हटा देगा।", "del_warn_activity": "इस गतिविधि को सभी जमा, संदेहों और फ़ाइलों सहित हटा देगा।", "del_warn_submission": "यह जमा और उसका स्क्रीनशॉट हटा देगा।", "del_warn_leave": "यह छुट्टी आवेदन और उसका अटैचमेंट हटा देगा।", "del_warn_doubt": "यह संदेह सभी उत्तरों और स्क्रीनशॉट सहित हटा देगा।", "del_warn_ticket": "यह सहायता अनुरोध सभी उत्तरों और स्क्रीनशॉट सहित हटा देगा।", "del_warn_notice": "यह नोटिस हटा देगा।", "notices": "नोटिस", "new_notice": "नया नोटिस", "notice_title": "नोटिस का शीर्षक", "notice_body": "संदेश", "notice_for": "इन कक्षाओं को भेजें", "notice_sent": "नोटिस भेज दिया गया।", "no_notices": "अभी कोई नोटिस नहीं।", "monitor": "लाइव गतिविधि", "online_now": "अभी ऑनलाइन (5 मिनट)", "active_24h": "24 घंटों में सक्रिय", "logins_day": "लॉगिन (24 घंटे)", "logins_week": "लॉगिन (7 दिन)", "students_n2": "विद्यार्थी", "teachers_n2": "शिक्षक", "of_total": "में से", "who_online": "कौन ऑनलाइन है", "recent_logins": "हाल के लॉगिन", "nobody": "अभी कोई ऑनलाइन नहीं।", "auto_refresh": "हर 30 सेकंड में अपडेट होता है", "backup_reset": "बैकअप और रीस्टार्ट", "backup_h": "बैकअप डाउनलोड करें", "backup_p": "हर तालिका की एक CSV फ़ाइल वाली एक ZIP (पासवर्ड नहीं)। किसी भी बड़े डिलीट या रीस्टार्ट से पहले यह करें।", "backup_btn": "बैकअप ZIP डाउनलोड करें", "backup_done": "बैकअप डाउनलोड हो गया।", "reset_h": "वेबसाइट का पूरा रीस्टार्ट", "reset_p": "सब कुछ हटा देता है: सभी स्कूल, कक्षाएँ, शिक्षक, विद्यार्थी, गतिविधियाँ, छुट्टियाँ, संदेह, अनुरोध, नोटिस, फ़ोटो और फ़ाइलें, और यह एडमिन खाता भी। उसके बाद सेटअप कुंजी के साथ पहला सेटअप फिर शुरू होगा।", "setup_key": "सेटअप कुंजी", "type_reset": "पुष्टि के लिए RESET लिखें", "reset_btn": "सब हटाएँ और रीस्टार्ट करें", "reset_ok": "वेबसाइट रीसेट हो गई। सेटअप फिर शुरू होगा।", "export_csv": "CSV निर्यात करें", "roll_hint": "1 से 999 तक पूर्ण संख्या", "backup_warn": "CSV ZIP में केवल डेटा है। फ़ोटो, छुट्टी के अटैचमेंट, संदर्भ फ़ाइलें और स्क्रीनशॉट इसमें नहीं हैं। फ़ाइलों का बैकअप भी डाउनलोड करें। पूरा रीस्टार्ट डेटा और फ़ाइलें दोनों हटा देता है।", "backup_files_btn": "फ़ाइलों का बैकअप डाउनलोड करें (फ़ोटो और अटैचमेंट)", "files_done": "फ़ाइलों का बैकअप डाउनलोड हो गया।", "no_restore": "इस पोर्टल में अभी एक-क्लिक रीस्टोर नहीं है। ये बैकअप सुरक्षित रखें; रीस्टोर का मतलब CSV डेटा फिर इम्पोर्ट करना और फ़ाइलें हाथ से अपलोड करना है।", "search_nr": "नाम या रोल नंबर खोजें", "login_hint": "नया या रीसेट खाता? ऊपर “पहली बार लॉगिन” पर टिक करें और अपनी ई-पंजाब आईडी व जन्म तिथि इस्तेमाल करें। केवल डिफ़ॉल्ट पासवर्ड काम नहीं करता।", "err_invalid": "गलत विवरण। कृपया जाँचकर फिर कोशिश करें।", "err_rate": "बहुत ज़्यादा कोशिशें। कृपया कुछ मिनट रुककर फिर कोशिश करें।", "err_bad_pw": "आपका एडमिन पासवर्ड गलत है।", "err_forbidden": "आपको यह करने की अनुमति नहीं है।", "err_notfound": "नहीं मिला।", "err_mustchange": "कृपया पहले अपना पासवर्ड बदलें।", "err_server": "कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।", "err_school_off": "आपका स्कूल सक्रिय नहीं है। कृपया एडमिन से संपर्क करें।", "err_network": "नेटवर्क त्रुटि। कृपया अपना इंटरनेट जाँचें।", "file_type_bad": "इस प्रकार की फ़ाइल की अनुमति नहीं है।", "file_big": "फ़ाइल बहुत बड़ी है (अधिकतम {n} MB)।", "more_actions": "और विकल्प", "act_status": "स्थिति", "mk_in_progress": "प्रगति में चिह्नित करें", "contact_title": "संपर्क और साझा फ़ाइलें", "scan_qr": "QR स्कैन करें (या उस पर टैप करें), फ़ाइलें पढ़ें, फिर ईमेल करें।", "created_by": "निर्माता", "email_lbl": "ईमेल", "open_files": "साझा फ़ाइलें खोलें" };
+Object.assign(DICT.hd, HD_ROWS);
 const ROWS11 = [
     ["tut_skip", "Skip", "ਛੱਡੋ", "Skip", "छोड़ें"],
     ["allow_btn", "Allow", "ਇਜਾਜ਼ਤ", "Allow", "अनुमति दें"],
@@ -407,6 +409,8 @@ const ROWS11 = [
     ["legal_hint", "Tap the highlighted words to read everything, then agree at the bottom.", "ਸਭ ਕੁਝ ਪੜ੍ਹਨ ਲਈ ਚਮਕਦਾਰ ਸ਼ਬਦਾਂ ‘ਤੇ ਟੈਪ ਕਰੋ, ਫਿਰ ਹੇਠਾਂ ਸਹਿਮਤ ਹੋਵੋ।", "Sab kuch padhne ke liye highlighted words par tap karo, phir neeche agree karo.", "सब कुछ पढ़ने के लिए चमकते शब्दों पर टैप करें, फिर नीचे सहमत हों।"],
     ["legal_popup_title", "Terms and Conditions and Privacy Policy", "ਸ਼ਰਤਾਂ ਅਤੇ ਪ੍ਰਾਈਵੇਸੀ ਨੀਤੀ", "Terms and Conditions aur Privacy Policy", "नियम और शर्तें तथा गोपनीयता नीति"],
     ["legal_checkbox", "I have read everything and I agree", "ਮੈਂ ਸਭ ਪੜ੍ਹ ਲਿਆ ਹੈ ਅਤੇ ਮੈਂ ਸਹਿਮਤ ਹਾਂ", "Maine sab padh liya aur main agree hoon", "मैंने सब पढ़ लिया है और मैं सहमत हूँ"],
+    ["tk_gone", "This request was deleted.", "ਇਹ ਬੇਨਤੀ ਹਟਾ ਦਿੱਤੀ ਗਈ ਹੈ।", "Ye request delete ho chuki hai.", "यह अनुरोध हटा दिया गया है।"],
+    ["tut_tap", "Tap to hear the voice", "ਆਵਾਜ਼ ਸੁਣਨ ਲਈ ਟੈਪ ਕਰੋ", "Awaaz sunne ke liye tap karo", "आवाज़ सुनने के लिए टैप करें"],
     ["req_imgs", "Images each student must upload (1 to 10)", "ਹਰ ਵਿਦਿਆਰਥੀ ਕਿੰਨੀਆਂ ਤਸਵੀਰਾਂ ਅੱਪਲੋਡ ਕਰੇ (1 ਤੋਂ 10)", "Har student kitni images upload kare (1 se 10)", "हर विद्यार्थी कितने चित्र अपलोड करे (1 से 10)"],
     ["img_n_of", "Image {a} of {b}", "ਤਸਵੀਰ {a} / {b}", "Image {a} / {b}", "चित्र {a} / {b}"],
     ["imgs_need", "This activity needs {n} image(s).", "ਇਸ ਗਤੀਵਿਧੀ ਨੂੰ {n} ਤਸਵੀਰ(ਾਂ) ਚਾਹੀਦੀਆਂ ਹਨ।", "Is activity ko {n} image(s) chahiye.", "इस गतिविधि को {n} चित्र चाहिए।"],
@@ -690,10 +694,10 @@ function BarCard({ title, parts }) {
     const total = Math.max(1, parts.reduce((a, p) => a + p.n, 0));
     return (_jsxs(Card, { className: "td-up", children: [_jsx("p", { className: "mb-3 text-sm font-semibold text-[#1a213e]", children: title }), _jsx("div", { className: "flex h-4 overflow-hidden rounded-full bg-slate-100", children: parts.map((p) => _jsx("div", { className: `${p.c} transition-[width] duration-700`, style: { width: `${(p.n / total) * 100}%` } }, p.label)) }), _jsx("div", { className: "mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600", children: parts.map((p) => _jsxs("span", { className: "inline-flex items-center gap-1", children: [_jsx("i", { className: `inline-block h-2.5 w-2.5 rounded-full ${p.c}` }), p.label, " ", p.n] }, p.label)) })] }));
 }
-const NARR = { "student-1": ["Choose your school, class and roll number to sign in. New or reset account? Tick “First time login”, enter your e-Punjab ID and date of birth, then set your own password.", "ਆਪਣਾ ਸਕੂਲ, ਕਲਾਸ ਅਤੇ ਰੋਲ ਨੰਬਰ ਚੁਣ ਕੇ ਲਾਗਇਨ ਕਰੋ। ਨਵਾਂ ਜਾਂ ਰੀਸੈੱਟ ਖਾਤਾ ਹੈ ਤਾਂ “ਪਹਿਲੀ ਵਾਰ ਲਾਗਇਨ” ਚੁਣੋ, ਈ-ਪੰਜਾਬ ਆਈਡੀ ਅਤੇ ਜਨਮ ਮਿਤੀ ਭਰੋ, ਫਿਰ ਆਪਣਾ ਨਵਾਂ ਪਾਸਵਰਡ ਬਣਾਓ।", "Apna school, class aur roll number chun kar login karo. Naya ya reset account hai to “First time login” tick karo, e-Punjab ID aur date of birth bharo, phir apna naya password banao."], "student-2": ["The Activities tab shows every task from your teacher. Pending ones are marked. Tap an activity to read the details, instructions and deadline.", "ਗਤੀਵਿਧੀਆਂ ਟੈਬ ਵਿੱਚ ਤੁਹਾਡੇ ਅਧਿਆਪਕ ਦੇ ਸਾਰੇ ਕੰਮ ਦਿਖਦੇ ਹਨ। ਬਾਕੀ ਕੰਮਾਂ ‘ਤੇ ਨਿਸ਼ਾਨ ਹੁੰਦਾ ਹੈ। ਕਿਸੇ ਗਤੀਵਿਧੀ ‘ਤੇ ਟੈਪ ਕਰਕੇ ਵੇਰਵਾ, ਹਦਾਇਤਾਂ ਅਤੇ ਆਖ਼ਰੀ ਮਿਤੀ ਪੜ੍ਹੋ।", "Activities tab mein teacher ke saare kaam dikhte hain. Baaki kaam par Pending ka nishaan hota hai. Kisi activity par tap karke details, instructions aur deadline padho."], "student-3": ["Upload your screenshot as PNG, JPG, WEBP or PDF up to 10 MB. Late work is still accepted but marked Late. If your teacher allows it, you can replace your file.", "ਆਪਣਾ ਸਕ੍ਰੀਨਸ਼ਾਟ PNG, JPG, WEBP ਜਾਂ PDF ਵਿੱਚ, ਵੱਧ ਤੋਂ ਵੱਧ 10 MB ਤੱਕ ਅੱਪਲੋਡ ਕਰੋ। ਦੇਰ ਨਾਲ ਜਮ੍ਹਾਂ ਕੀਤਾ ਕੰਮ ਵੀ ਮਨਜ਼ੂਰ ਹੈ, ਪਰ “ਲੇਟ” ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ। ਅਧਿਆਪਕ ਇਜਾਜ਼ਤ ਦੇਵੇ ਤਾਂ ਫ਼ਾਈਲ ਬਦਲ ਸਕਦੇ ਹੋ।", "Apna screenshot PNG, JPG, WEBP ya PDF mein, max 10 MB tak upload karo. Late kaam bhi chalta hai, par Late likha jaata hai. Teacher allow kare to file badal bhi sakte ho."], "student-4": ["The bell at the top shows new activities, reminders and notices. Tap a notification to open it straight away. Allow browser notifications so you never miss anything.", "ਉੱਪਰ ਘੰਟੀ ਵਿੱਚ ਨਵੀਆਂ ਗਤੀਵਿਧੀਆਂ, ਯਾਦ-ਪੱਤਰ ਅਤੇ ਨੋਟਿਸ ਦਿਖਦੇ ਹਨ। ਕਿਸੇ ਨੋਟੀਫਿਕੇਸ਼ਨ ‘ਤੇ ਟੈਪ ਕਰਕੇ ਸਿੱਧਾ ਖੋਲ੍ਹੋ। ਬ੍ਰਾਊਜ਼ਰ ਨੋਟੀਫਿਕੇਸ਼ਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ ਤਾਂ ਜੋ ਕੁਝ ਵੀ ਖੁੰਝੇ ਨਾ।", "Upar bell mein nayi activities, reminders aur notices dikhte hain. Kisi notification par tap karke seedha kholo. Browser notifications allow karo taaki kuch miss na ho."], "student-5": ["Stuck on an activity? Ask a doubt and attach a screenshot. Your teacher replies in the same thread, and you can see the status: Open, Answered or Resolved.", "ਕਿਸੇ ਗਤੀਵਿਧੀ ਵਿੱਚ ਅਟਕ ਗਏ? ਸ਼ੱਕ ਪੁੱਛੋ ਅਤੇ ਸਕ੍ਰੀਨਸ਼ਾਟ ਨਾਲ ਲਗਾਓ। ਅਧਿਆਪਕ ਉਸੇ ਥ੍ਰੈੱਡ ਵਿੱਚ ਜਵਾਬ ਦਿੰਦਾ ਹੈ, ਅਤੇ ਸਥਿਤੀ ਦਿਖਦੀ ਹੈ: ਖੁੱਲ੍ਹਾ, ਜਵਾਬ ਦਿੱਤਾ ਜਾਂ ਹੱਲ।", "Kisi activity mein atak gaye? Doubt poochho aur screenshot lagao. Teacher usi thread mein reply karta hai, aur status dikhta hai: Open, Answered ya Resolved."], "student-6": ["Apply for leave with dates, a reason and an optional file. Overlapping dates are blocked, and all your past applications stay in your history.", "ਤਾਰੀਖਾਂ, ਕਾਰਨ ਅਤੇ ਚਾਹੋ ਤਾਂ ਫ਼ਾਈਲ ਨਾਲ ਛੁੱਟੀ ਦੀ ਅਰਜ਼ੀ ਦਿਓ। ਇੱਕ ਦੂਜੇ ਨਾਲ ਟਕਰਾਉਂਦੀਆਂ ਤਾਰੀਖਾਂ ਨਹੀਂ ਚੱਲਦੀਆਂ, ਅਤੇ ਪੁਰਾਣੀਆਂ ਅਰਜ਼ੀਆਂ ਤੁਹਾਡੇ ਇਤਿਹਾਸ ਵਿੱਚ ਰਹਿੰਦੀਆਂ ਹਨ।", "Dates, reason aur chaho to file ke saath leave apply karo. Overlap hone wali dates block hoti hain, aur purani applications history mein rehti hain."], "student-7": ["Need help? Open Help and Support to send a request, or email us from the contact card. You can change the language from the top, and your password from Profile.", "ਮਦਦ ਚਾਹੀਦੀ ਹੈ? ਮਦਦ ਅਤੇ ਸਹਾਇਤਾ ਖੋਲ੍ਹ ਕੇ ਬੇਨਤੀ ਭੇਜੋ, ਜਾਂ ਸੰਪਰਕ ਕਾਰਡ ਤੋਂ ਈਮੇਲ ਕਰੋ। ਭਾਸ਼ਾ ਉੱਪਰੋਂ ਅਤੇ ਪਾਸਵਰਡ ਪ੍ਰੋਫ਼ਾਈਲ ਤੋਂ ਬਦਲ ਸਕਦੇ ਹੋ।", "Madad chahiye? Help and Support kholkar request bhejo, ya contact card se email karo. Language upar se aur password Profile se badal sakte ho."], "teacher-1": ["Sign in with your username and password. The dashboard shows your students and colourful bars for submissions, leaves, doubts and activities.", "ਆਪਣੇ ਯੂਜ਼ਰਨੇਮ ਅਤੇ ਪਾਸਵਰਡ ਨਾਲ ਲਾਗਇਨ ਕਰੋ। ਡੈਸ਼ਬੋਰਡ ਵਿੱਚ ਤੁਹਾਡੇ ਵਿਦਿਆਰਥੀ ਅਤੇ ਜਮ੍ਹਾਂ ਕੰਮ, ਛੁੱਟੀਆਂ, ਸ਼ੱਕ ਅਤੇ ਗਤੀਵਿਧੀਆਂ ਦੇ ਰੰਗੀਨ ਬਾਰ ਦਿਖਦੇ ਹਨ।", "Username aur password se login karo. Dashboard mein aapke students aur submissions, leaves, doubts aur activities ke rangeen bars dikhte hain."], "teacher-2": ["Create an activity for one or many classes. Add instructions, a deadline and an optional file, then publish. Your students get a notification straight away.", "ਇੱਕ ਜਾਂ ਕਈ ਕਲਾਸਾਂ ਲਈ ਗਤੀਵਿਧੀ ਬਣਾਓ। ਹਦਾਇਤਾਂ, ਆਖ਼ਰੀ ਮਿਤੀ ਅਤੇ ਚਾਹੋ ਤਾਂ ਫ਼ਾਈਲ ਜੋੜੋ, ਫਿਰ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰੋ। ਵਿਦਿਆਰਥੀਆਂ ਨੂੰ ਤੁਰੰਤ ਨੋਟੀਫਿਕੇਸ਼ਨ ਮਿਲਦੀ ਹੈ।", "Ek ya kai classes ke liye activity banao. Instructions, deadline aur chaho to file jodo, phir publish karo. Students ko turant notification milti hai."], "teacher-3": ["Every activity shows how many students of the class have submitted. Tap the activity to open its screenshots.", "ਹਰ ਗਤੀਵਿਧੀ ਵਿੱਚ ਦਿਖਦਾ ਹੈ ਕਿ ਕਲਾਸ ਦੇ ਕਿੰਨੇ ਵਿਦਿਆਰਥੀਆਂ ਨੇ ਕੰਮ ਜਮ੍ਹਾਂ ਕੀਤਾ ਹੈ। ਗਤੀਵਿਧੀ ‘ਤੇ ਟੈਪ ਕਰਕੇ ਉਸਦੇ ਸਕ੍ਰੀਨਸ਼ਾਟ ਖੋਲ੍ਹੋ।", "Har activity mein dikhta hai ki class ke kitne students ne kaam jama kiya. Activity par tap karke uske screenshots kholo."], "teacher-4": ["On the Screenshots page the bar shows submitted out of total students. Open its three-dot menu to notify everyone who has not submitted, or to see who is pending.", "ਸਕ੍ਰੀਨਸ਼ਾਟ ਪੰਨੇ ‘ਤੇ ਬਾਰ ਵਿੱਚ ਕੁੱਲ ਵਿਦਿਆਰਥੀਆਂ ਵਿੱਚੋਂ ਜਮ੍ਹਾਂ ਕਰਨ ਵਾਲੇ ਦਿਖਦੇ ਹਨ। ਇਸਦੇ ਤਿੰਨ ਬਿੰਦੀਆਂ ਵਾਲੇ ਮੀਨੂ ਤੋਂ ਬਾਕੀ ਸਭ ਨੂੰ ਨੋਟੀਫਿਕੇਸ਼ਨ ਭੇਜੋ, ਜਾਂ ਦੇਖੋ ਕੌਣ ਰਹਿੰਦਾ ਹੈ।", "Screenshots page par bar mein total students mein se kitno ne jama kiya, ye dikhta hai. Uske teen-dot menu se baaki sabko notification bhejo, ya dekho kaun pending hai."], "teacher-5": ["On the Students page add, edit, reset a password or add a photo from the three-dot menu, or import many by CSV. New doubts and leave applications reach you as notifications.", "ਵਿਦਿਆਰਥੀ ਪੰਨੇ ‘ਤੇ ਤਿੰਨ ਬਿੰਦੀਆਂ ਵਾਲੇ ਮੀਨੂ ਤੋਂ ਸੋਧ, ਪਾਸਵਰਡ ਰੀਸੈੱਟ ਜਾਂ ਫ਼ੋਟੋ ਜੋੜੋ, ਜਾਂ CSV ਨਾਲ ਕਈ ਵਿਦਿਆਰਥੀ ਜੋੜੋ। ਨਵੇਂ ਸ਼ੱਕ ਅਤੇ ਛੁੱਟੀ ਦੀਆਂ ਅਰਜ਼ੀਆਂ ਨੋਟੀਫਿਕੇਸ਼ਨ ਵਜੋਂ ਮਿਲਦੀਆਂ ਹਨ।", "Students page par teen-dot menu se edit, password reset ya photo jodo, ya CSV se bahut saare students jodo. Naye doubts aur leave applications notification ke roop mein milte hain."], "teacher-6": ["Send a notice to one or more classes. Students see it in their Notices tab and as a notification.", "ਇੱਕ ਜਾਂ ਕਈ ਕਲਾਸਾਂ ਨੂੰ ਨੋਟਿਸ ਭੇਜੋ। ਵਿਦਿਆਰਥੀ ਇਸਨੂੰ ਨੋਟਿਸ ਟੈਬ ਵਿੱਚ ਅਤੇ ਨੋਟੀਫਿਕੇਸ਼ਨ ਵਜੋਂ ਦੇਖਦੇ ਹਨ।", "Ek ya kai classes ko notice bhejo. Students use Notices tab mein aur notification ke roop mein dekhte hain."], "teacher-7": ["Every card has a three-dot menu with edit and status actions such as publish, close and archive. This keeps the screen clean.", "ਹਰ ਕਾਰਡ ‘ਤੇ ਤਿੰਨ ਬਿੰਦੀਆਂ ਵਾਲਾ ਮੀਨੂ ਹੈ, ਜਿਸ ਵਿੱਚ ਸੋਧ ਅਤੇ ਸਥਿਤੀ ਦੇ ਕੰਮ ਹਨ, ਜਿਵੇਂ ਪ੍ਰਕਾਸ਼ਿਤ, ਬੰਦ ਅਤੇ ਆਰਕਾਈਵ। ਇਸ ਨਾਲ ਸਕ੍ਰੀਨ ਸਾਫ਼ ਰਹਿੰਦੀ ਹੈ।", "Har card par teen-dot menu hai jisme edit aur status actions hain, jaise publish, close aur archive. Isse screen saaf rehti hai."] };
+const NARR = { "student-1": ["Choose your school, class and roll number to sign in. New or reset account? Tick “First time login”, enter your e-Punjab ID and date of birth, then set your own password.", "ਆਪਣਾ ਸਕੂਲ, ਕਲਾਸ ਅਤੇ ਰੋਲ ਨੰਬਰ ਚੁਣ ਕੇ ਲਾਗਇਨ ਕਰੋ। ਨਵਾਂ ਜਾਂ ਰੀਸੈੱਟ ਖਾਤਾ ਹੈ ਤਾਂ “ਪਹਿਲੀ ਵਾਰ ਲਾਗਇਨ” ਚੁਣੋ, ਈ-ਪੰਜਾਬ ਆਈਡੀ ਅਤੇ ਜਨਮ ਮਿਤੀ ਭਰੋ, ਫਿਰ ਆਪਣਾ ਨਵਾਂ ਪਾਸਵਰਡ ਬਣਾਓ।", "Apna school, class aur roll number chun kar login karo. Naya ya reset account hai to “First time login” tick karo, e-Punjab ID aur date of birth bharo, phir apna naya password banao."], "student-2": ["The Activities tab shows every task from your teacher. Pending ones are marked. Tap an activity to read the details, instructions and deadline.", "ਗਤੀਵਿਧੀਆਂ ਟੈਬ ਵਿੱਚ ਤੁਹਾਡੇ ਅਧਿਆਪਕ ਦੇ ਸਾਰੇ ਕੰਮ ਦਿਖਦੇ ਹਨ। ਬਾਕੀ ਕੰਮਾਂ ‘ਤੇ ਨਿਸ਼ਾਨ ਹੁੰਦਾ ਹੈ। ਕਿਸੇ ਗਤੀਵਿਧੀ ‘ਤੇ ਟੈਪ ਕਰਕੇ ਵੇਰਵਾ, ਹਦਾਇਤਾਂ ਅਤੇ ਆਖ਼ਰੀ ਮਿਤੀ ਪੜ੍ਹੋ।", "Activities tab mein teacher ke saare kaam dikhte hain. Baaki kaam par Pending ka nishaan hota hai. Kisi activity par tap karke details, instructions aur deadline padho."], "student-3": ["Upload your screenshot as JPG, PNG or WEBP up to 10 MB. Late work is still accepted but marked Late. If your teacher allows it, you can replace your file.", "ਆਪਣਾ ਸਕ੍ਰੀਨਸ਼ਾਟ JPG, PNG ਜਾਂ WEBP ਵਿੱਚ, ਵੱਧ ਤੋਂ ਵੱਧ 10 MB ਤੱਕ ਅੱਪਲੋਡ ਕਰੋ। ਦੇਰ ਨਾਲ ਜਮ੍ਹਾਂ ਕੀਤਾ ਕੰਮ ਵੀ ਮਨਜ਼ੂਰ ਹੈ, ਪਰ “ਲੇਟ” ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ। ਅਧਿਆਪਕ ਇਜਾਜ਼ਤ ਦੇਵੇ ਤਾਂ ਫ਼ਾਈਲ ਬਦਲ ਸਕਦੇ ਹੋ।", "Apna screenshot JPG, PNG ya WEBP mein, max 10 MB tak upload karo. Late kaam bhi chalta hai, par Late likha jaata hai. Teacher allow kare to file badal bhi sakte ho."], "student-4": ["The bell at the top shows new activities, reminders and notices. Tap a notification to open it straight away. Allow browser notifications so you never miss anything.", "ਉੱਪਰ ਘੰਟੀ ਵਿੱਚ ਨਵੀਆਂ ਗਤੀਵਿਧੀਆਂ, ਯਾਦ-ਪੱਤਰ ਅਤੇ ਨੋਟਿਸ ਦਿਖਦੇ ਹਨ। ਕਿਸੇ ਨੋਟੀਫਿਕੇਸ਼ਨ ‘ਤੇ ਟੈਪ ਕਰਕੇ ਸਿੱਧਾ ਖੋਲ੍ਹੋ। ਬ੍ਰਾਊਜ਼ਰ ਨੋਟੀਫਿਕੇਸ਼ਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ ਤਾਂ ਜੋ ਕੁਝ ਵੀ ਖੁੰਝੇ ਨਾ।", "Upar bell mein nayi activities, reminders aur notices dikhte hain. Kisi notification par tap karke seedha kholo. Browser notifications allow karo taaki kuch miss na ho."], "student-5": ["Stuck on an activity? Ask a doubt and attach a screenshot. Your teacher replies in the same thread, and you can see the status: Open, Answered or Resolved.", "ਕਿਸੇ ਗਤੀਵਿਧੀ ਵਿੱਚ ਅਟਕ ਗਏ? ਸ਼ੱਕ ਪੁੱਛੋ ਅਤੇ ਸਕ੍ਰੀਨਸ਼ਾਟ ਨਾਲ ਲਗਾਓ। ਅਧਿਆਪਕ ਉਸੇ ਥ੍ਰੈੱਡ ਵਿੱਚ ਜਵਾਬ ਦਿੰਦਾ ਹੈ, ਅਤੇ ਸਥਿਤੀ ਦਿਖਦੀ ਹੈ: ਖੁੱਲ੍ਹਾ, ਜਵਾਬ ਦਿੱਤਾ ਜਾਂ ਹੱਲ।", "Kisi activity mein atak gaye? Doubt poochho aur screenshot lagao. Teacher usi thread mein reply karta hai, aur status dikhta hai: Open, Answered ya Resolved."], "student-6": ["Apply for leave with dates, a reason and an optional file. Overlapping dates are blocked, and all your past applications stay in your history.", "ਤਾਰੀਖਾਂ, ਕਾਰਨ ਅਤੇ ਚਾਹੋ ਤਾਂ ਫ਼ਾਈਲ ਨਾਲ ਛੁੱਟੀ ਦੀ ਅਰਜ਼ੀ ਦਿਓ। ਇੱਕ ਦੂਜੇ ਨਾਲ ਟਕਰਾਉਂਦੀਆਂ ਤਾਰੀਖਾਂ ਨਹੀਂ ਚੱਲਦੀਆਂ, ਅਤੇ ਪੁਰਾਣੀਆਂ ਅਰਜ਼ੀਆਂ ਤੁਹਾਡੇ ਇਤਿਹਾਸ ਵਿੱਚ ਰਹਿੰਦੀਆਂ ਹਨ।", "Dates, reason aur chaho to file ke saath leave apply karo. Overlap hone wali dates block hoti hain, aur purani applications history mein rehti hain."], "student-7": ["Need help? Open Help and Support to send a request, or email us from the contact card. You can change the language from the top, and your password from Profile.", "ਮਦਦ ਚਾਹੀਦੀ ਹੈ? ਮਦਦ ਅਤੇ ਸਹਾਇਤਾ ਖੋਲ੍ਹ ਕੇ ਬੇਨਤੀ ਭੇਜੋ, ਜਾਂ ਸੰਪਰਕ ਕਾਰਡ ਤੋਂ ਈਮੇਲ ਕਰੋ। ਭਾਸ਼ਾ ਉੱਪਰੋਂ ਅਤੇ ਪਾਸਵਰਡ ਪ੍ਰੋਫ਼ਾਈਲ ਤੋਂ ਬਦਲ ਸਕਦੇ ਹੋ।", "Madad chahiye? Help and Support kholkar request bhejo, ya contact card se email karo. Language upar se aur password Profile se badal sakte ho."], "teacher-1": ["Sign in with your username and password. The dashboard shows your students and colourful bars for submissions, leaves, doubts and activities.", "ਆਪਣੇ ਯੂਜ਼ਰਨੇਮ ਅਤੇ ਪਾਸਵਰਡ ਨਾਲ ਲਾਗਇਨ ਕਰੋ। ਡੈਸ਼ਬੋਰਡ ਵਿੱਚ ਤੁਹਾਡੇ ਵਿਦਿਆਰਥੀ ਅਤੇ ਜਮ੍ਹਾਂ ਕੰਮ, ਛੁੱਟੀਆਂ, ਸ਼ੱਕ ਅਤੇ ਗਤੀਵਿਧੀਆਂ ਦੇ ਰੰਗੀਨ ਬਾਰ ਦਿਖਦੇ ਹਨ।", "Username aur password se login karo. Dashboard mein aapke students aur submissions, leaves, doubts aur activities ke rangeen bars dikhte hain."], "teacher-2": ["Create an activity for one or many classes. Add instructions, a deadline and an optional file, then publish. Your students get a notification straight away.", "ਇੱਕ ਜਾਂ ਕਈ ਕਲਾਸਾਂ ਲਈ ਗਤੀਵਿਧੀ ਬਣਾਓ। ਹਦਾਇਤਾਂ, ਆਖ਼ਰੀ ਮਿਤੀ ਅਤੇ ਚਾਹੋ ਤਾਂ ਫ਼ਾਈਲ ਜੋੜੋ, ਫਿਰ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰੋ। ਵਿਦਿਆਰਥੀਆਂ ਨੂੰ ਤੁਰੰਤ ਨੋਟੀਫਿਕੇਸ਼ਨ ਮਿਲਦੀ ਹੈ।", "Ek ya kai classes ke liye activity banao. Instructions, deadline aur chaho to file jodo, phir publish karo. Students ko turant notification milti hai."], "teacher-3": ["Every activity shows how many students of the class have submitted. Tap the activity to open its screenshots.", "ਹਰ ਗਤੀਵਿਧੀ ਵਿੱਚ ਦਿਖਦਾ ਹੈ ਕਿ ਕਲਾਸ ਦੇ ਕਿੰਨੇ ਵਿਦਿਆਰਥੀਆਂ ਨੇ ਕੰਮ ਜਮ੍ਹਾਂ ਕੀਤਾ ਹੈ। ਗਤੀਵਿਧੀ ‘ਤੇ ਟੈਪ ਕਰਕੇ ਉਸਦੇ ਸਕ੍ਰੀਨਸ਼ਾਟ ਖੋਲ੍ਹੋ।", "Har activity mein dikhta hai ki class ke kitne students ne kaam jama kiya. Activity par tap karke uske screenshots kholo."], "teacher-4": ["On the Screenshots page the bar shows submitted out of total students. Open its three-dot menu to notify everyone who has not submitted, or to see who is pending.", "ਸਕ੍ਰੀਨਸ਼ਾਟ ਪੰਨੇ ‘ਤੇ ਬਾਰ ਵਿੱਚ ਕੁੱਲ ਵਿਦਿਆਰਥੀਆਂ ਵਿੱਚੋਂ ਜਮ੍ਹਾਂ ਕਰਨ ਵਾਲੇ ਦਿਖਦੇ ਹਨ। ਇਸਦੇ ਤਿੰਨ ਬਿੰਦੀਆਂ ਵਾਲੇ ਮੀਨੂ ਤੋਂ ਬਾਕੀ ਸਭ ਨੂੰ ਨੋਟੀਫਿਕੇਸ਼ਨ ਭੇਜੋ, ਜਾਂ ਦੇਖੋ ਕੌਣ ਰਹਿੰਦਾ ਹੈ।", "Screenshots page par bar mein total students mein se kitno ne jama kiya, ye dikhta hai. Uske teen-dot menu se baaki sabko notification bhejo, ya dekho kaun pending hai."], "teacher-5": ["On the Students page add, edit, reset a password or add a photo from the three-dot menu, or import many by CSV. New doubts and leave applications reach you as notifications.", "ਵਿਦਿਆਰਥੀ ਪੰਨੇ ‘ਤੇ ਤਿੰਨ ਬਿੰਦੀਆਂ ਵਾਲੇ ਮੀਨੂ ਤੋਂ ਸੋਧ, ਪਾਸਵਰਡ ਰੀਸੈੱਟ ਜਾਂ ਫ਼ੋਟੋ ਜੋੜੋ, ਜਾਂ CSV ਨਾਲ ਕਈ ਵਿਦਿਆਰਥੀ ਜੋੜੋ। ਨਵੇਂ ਸ਼ੱਕ ਅਤੇ ਛੁੱਟੀ ਦੀਆਂ ਅਰਜ਼ੀਆਂ ਨੋਟੀਫਿਕੇਸ਼ਨ ਵਜੋਂ ਮਿਲਦੀਆਂ ਹਨ।", "Students page par teen-dot menu se edit, password reset ya photo jodo, ya CSV se bahut saare students jodo. Naye doubts aur leave applications notification ke roop mein milte hain."], "teacher-6": ["Send a notice to one or more classes. Students see it in their Notices tab and as a notification.", "ਇੱਕ ਜਾਂ ਕਈ ਕਲਾਸਾਂ ਨੂੰ ਨੋਟਿਸ ਭੇਜੋ। ਵਿਦਿਆਰਥੀ ਇਸਨੂੰ ਨੋਟਿਸ ਟੈਬ ਵਿੱਚ ਅਤੇ ਨੋਟੀਫਿਕੇਸ਼ਨ ਵਜੋਂ ਦੇਖਦੇ ਹਨ।", "Ek ya kai classes ko notice bhejo. Students use Notices tab mein aur notification ke roop mein dekhte hain."], "teacher-7": ["Every card has a three-dot menu with edit and status actions such as publish, close and archive. This keeps the screen clean.", "ਹਰ ਕਾਰਡ ‘ਤੇ ਤਿੰਨ ਬਿੰਦੀਆਂ ਵਾਲਾ ਮੀਨੂ ਹੈ, ਜਿਸ ਵਿੱਚ ਸੋਧ ਅਤੇ ਸਥਿਤੀ ਦੇ ਕੰਮ ਹਨ, ਜਿਵੇਂ ਪ੍ਰਕਾਸ਼ਿਤ, ਬੰਦ ਅਤੇ ਆਰਕਾਈਵ। ਇਸ ਨਾਲ ਸਕ੍ਰੀਨ ਸਾਫ਼ ਰਹਿੰਦੀ ਹੈ।", "Har card par teen-dot menu hai jisme edit aur status actions hain, jaise publish, close aur archive. Isse screen saaf rehti hai."] };
 const NARRHD = {
     "student-2": "गतिविधियाँ टैब में शिक्षक के सारे काम दिखते हैं। बाकी कामों पर ‘पेंडिंग’ का निशान होता है। किसी गतिविधि पर टैप करके विवरण, निर्देश और अंतिम तिथि पढ़ें।",
-    "student-3": "अपना स्क्रीनशॉट PNG, JPG, WEBP या PDF में, अधिकतम 10 MB तक अपलोड करें। देर से किया काम भी चलता है, पर ‘लेट’ लिखा जाता है। शिक्षक अनुमति दे तो फ़ाइल बदल भी सकते हैं।",
+    "student-3": "अपना स्क्रीनशॉट JPG, PNG या WEBP में, अधिकतम 10 MB तक अपलोड करें। देर से किया काम भी चलता है, पर ‘लेट’ लिखा जाता है। शिक्षक अनुमति दे तो फ़ाइल बदल भी सकते हैं।",
     "student-4": "ऊपर घंटी में नई गतिविधियाँ, रिमाइंडर और नोटिस दिखते हैं। किसी सूचना पर टैप करके सीधे खोलें। ब्राउज़र की सूचनाओं की अनुमति दें ताकि कुछ छूटे नहीं।",
     "student-5": "किसी गतिविधि में अटक गए? शंका पूछें और स्क्रीनशॉट लगाएँ। शिक्षक उसी थ्रेड में जवाब देता है और स्थिति दिखती है: खुला, जवाब दिया या हल हुआ।",
     "student-6": "तारीखें, कारण और चाहें तो फ़ाइल के साथ छुट्टी के लिए आवेदन करें। टकराने वाली तारीखें रुक जाती हैं और पुराने आवेदन इतिहास में रहते हैं।",
@@ -720,12 +724,12 @@ const TUTS = {
     ],
     teacher: [
         { sel: tg("bars") + " || " + tg("page"), pre: tg("nav-dashboard"), text: ["This is your dashboard. The coloured bars summarise submissions, leaves, doubts and activities of your classes.", "ਇਹ ਤੁਹਾਡਾ ਡੈਸ਼ਬੋਰਡ ਹੈ। ਰੰਗੀਨ ਬਾਰ ਤੁਹਾਡੀਆਂ ਕਲਾਸਾਂ ਦੇ ਜਮ੍ਹਾਂ ਕੰਮ, ਛੁੱਟੀਆਂ, ਸ਼ੱਕ ਅਤੇ ਗਤੀਵਿਧੀਆਂ ਦਾ ਸਾਰ ਦਿੰਦੇ ਹਨ।", "Ye aapka dashboard hai. Rangeen bars aapki classes ke submissions, leaves, doubts aur activities ka saar dete hain.", "यह आपका डैशबोर्ड है। रंगीन बार आपकी कक्षाओं के जमा काम, छुट्टियों, शंकाओं और गतिविधियों का सार देते हैं।"] },
-        { sel: tg("new-activity") + " || " + tg("page"), pre: tg("nav-activities"), text: NN("teacher-2"), au: "teacher-2" },
-        { sel: "main .grid.items-stretch > :first-child || " + tg("page"), pre: tg("nav-activities"), text: NN("teacher-3"), au: "teacher-3" },
-        { sel: tg("progress") + " || " + tg("sub-activity") + " || " + tg("page"), pre: tg("nav-submissions"), text: NN("teacher-4"), au: "teacher-4" },
-        { sel: "main " + tg("kebab") + " || " + tg("add-student") + " || " + tg("page"), pre: tg("nav-students"), text: NN("teacher-5"), au: "teacher-5" },
-        { sel: tg("new-notice") + " || " + tg("page"), pre: tg("nav-notices"), text: NN("teacher-6"), au: "teacher-6" },
-        { sel: "main " + tg("kebab") + " || main .grid.items-stretch > :first-child || " + tg("page"), pre: tg("nav-activities"), text: NN("teacher-7"), au: "teacher-7" },
+        { sel: tg("f-title") + " || " + tg("new-activity") + " || " + tg("page"), pre: MODAL_CLOSE + ";;" + tg("nav-activities") + ";;" + tg("new-activity"), text: NN("teacher-2"), au: "teacher-2" },
+        { sel: "main .grid.items-stretch > :first-child || " + tg("page"), pre: MODAL_CLOSE + ";;" + tg("nav-activities"), text: NN("teacher-3"), au: "teacher-3" },
+        { sel: tg("progress") + " || " + tg("sub-activity") + " || " + tg("page"), pre: MODAL_CLOSE + ";;" + tg("nav-submissions"), text: NN("teacher-4"), au: "teacher-4" },
+        { sel: "main " + tg("kebab") + " || " + tg("add-student") + " || " + tg("page"), pre: MODAL_CLOSE + ";;" + tg("nav-students"), text: NN("teacher-5"), au: "teacher-5" },
+        { sel: tg("new-notice") + " || " + tg("page"), pre: MODAL_CLOSE + ";;" + tg("nav-notices"), text: NN("teacher-6"), au: "teacher-6" },
+        { sel: "main " + tg("kebab") + " || main .grid.items-stretch > :first-child || " + tg("page"), pre: MODAL_CLOSE + ";;" + tg("nav-activities"), text: NN("teacher-7"), au: "teacher-7" },
     ],
     // ----- small tutorials, shown the first time a feature is opened -----
     s_activities: [{ sel: "main [role='button'] || " + tg("page"), text: ["These are the tasks your teacher gave you. Green means submitted, orange means pending. Tap any card to open it.", "ਇਹ ਤੁਹਾਡੇ ਅਧਿਆਪਕ ਵੱਲੋਂ ਦਿੱਤੇ ਕੰਮ ਹਨ। ਹਰਾ ਮਤਲਬ ਜਮ੍ਹਾਂ ਹੋ ਗਿਆ, ਸੰਤਰੀ ਮਤਲਬ ਬਾਕੀ। ਕਿਸੇ ਵੀ ਕਾਰਡ ‘ਤੇ ਟੈਪ ਕਰਕੇ ਖੋਲ੍ਹੋ।", "Ye aapke teacher ke diye kaam hain. Hara matlab jama ho gaya, orange matlab baaki. Kisi bhi card par tap karke kholo.", "ये आपके शिक्षक के दिए काम हैं। हरा मतलब जमा हो गया, नारंगी मतलब बाकी। किसी भी कार्ड पर टैप करके खोलें।"] }],
@@ -826,6 +830,28 @@ function pickVoice(prefix) {
 // Plays the recorded voice (same voice every time). If this language has recorded clips but this step has none, it stays silent
 // instead of switching to a different (male/female) phone voice. Languages without clips use ONE fixed phone voice.
 // onProgress(0..1) drives the live caption and is always time-based, so the text never waits for the voice.
+// one audio element for the whole tutorial: unlocked by the first tap/key anywhere, then reused for every clip (phones block sound that starts without a tap)
+let TUT_AUDIO = null;
+const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAABErAAABAAgAZGF0YQAAAAA=";
+function unlockAudio() {
+    try {
+        if (!TUT_AUDIO)
+            TUT_AUDIO = new Audio();
+        TUT_AUDIO.src = SILENT;
+        TUT_AUDIO.volume = 0;
+        const p = TUT_AUDIO.play();
+        if (p && p.then)
+            p.then(() => { if (TUT_AUDIO && TUT_AUDIO.src === SILENT) {
+                TUT_AUDIO.pause();
+                TUT_AUDIO.volume = 1;
+            } }).catch(() => { TUT_AUDIO = null; });
+    }
+    catch { /* ignore */ }
+}
+if (typeof window !== "undefined")
+    for (const ev of ["pointerdown", "keydown", "touchend"])
+        window.addEventListener(ev, function once() { unlockAudio(); for (const e2 of ["pointerdown", "keydown", "touchend"])
+            window.removeEventListener(e2, once); }, { passive: true });
 function narrate(o) {
     let stopped = false, finished = false, audio = null, iv = null, best = 0;
     const done = () => { if (!stopped && !finished) {
@@ -873,7 +899,8 @@ function narrate(o) {
             u.onboundary = (e) => { if (typeof e.charIndex === "number")
                 push((e.charIndex + 12) / Math.max(1, o.text.length)); };
             u.onend = done;
-            u.onerror = () => { if (iv)
+            u.onerror = (e) => { if (e?.error === "not-allowed")
+                o.onBlocked?.(); if (iv)
                 clearInterval(iv); iv = null; clock(false); };
             ss.cancel();
             ss.speak(u);
@@ -894,11 +921,14 @@ function narrate(o) {
             if (!src)
                 return AUDIO_PACKS.includes(o.lang) ? clock(false) : speech();
             try {
-                audio = new Audio(src);
+                audio = TUT_AUDIO ?? (TUT_AUDIO = new Audio());
+                audio.volume = 1;
                 audio.onended = done;
                 audio.onerror = () => { audio = null; clock(false); };
+                audio.src = src;
                 clock(true);
-                audio.play().catch(() => { audio = null; if (iv)
+                audio.play().catch((er) => { audio = null; if (er && er.name === "NotAllowedError")
+                    o.onBlocked?.(); if (iv)
                     clearInterval(iv); iv = null; clock(false); });
             }
             catch {
@@ -911,7 +941,10 @@ function narrate(o) {
         if (iv)
             clearInterval(iv);
         try {
-            audio?.pause();
+            if (audio) {
+                audio.onended = null;
+                audio.pause();
+            }
         }
         catch { /* ignore */ }
         try {
@@ -949,6 +982,14 @@ function Coach({ tid, onClose }) {
     const step = steps[i];
     const text = step?.text[li] ?? "";
     const opened = useRef(false);
+    const [blocked, setBlocked] = useState(false), [kick, setKick] = useState(0);
+    useEffect(() => {
+        if (!blocked)
+            return;
+        const h = () => { setBlocked(false); setKick((k) => k + 1); };
+        window.addEventListener("pointerdown", h, { once: true });
+        return () => window.removeEventListener("pointerdown", h);
+    }, [blocked]);
     useEffect(() => {
         if (!step)
             return;
@@ -994,7 +1035,7 @@ function Coach({ tid, onClose }) {
         };
         let st;
         if (step.pre) {
-            if (/z-50/.test(step.sel + (step.pre ?? "")) || step.sel.includes("act-") || step.sel.includes("doubt-box") || (step.pre ?? "").includes("role='button'"))
+            if (/z-50/.test(step.sel + (step.pre ?? "")) || step.sel.includes("act-") || step.sel.includes("doubt-box") || (step.pre ?? "").includes("role='button'") || (step.pre ?? "").includes("new-activity"))
                 opened.current = true;
             clickSeq(step.pre, alive).then(() => { st = setTimeout(loc, 120); });
         }
@@ -1007,7 +1048,7 @@ function Coach({ tid, onClose }) {
         if (!playing || !step)
             return;
         let adv;
-        const stop = narrate({ text, lang, key: step.au, voice, idx: i, onProgress: setProg, onEnd: () => { setProg(1); adv = setTimeout(() => { if (i < steps.length - 1)
+        const stop = narrate({ text, lang, key: step.au, voice, idx: i, onBlocked: () => setBlocked(true), onProgress: setProg, onEnd: () => { setProg(1); adv = setTimeout(() => { if (i < steps.length - 1)
                 setI(i + 1);
             else {
                 setPlaying(false);
@@ -1015,7 +1056,7 @@ function Coach({ tid, onClose }) {
             } }, 1400); } });
         return () => { stop(); if (adv)
             clearTimeout(adv); };
-    }, [i, playing, voice, lang, tid]);
+    }, [i, playing, voice, lang, tid, kick]);
     // leaving the tutorial: stop the voice and close any pop-up the tutorial opened itself
     useEffect(() => () => { try {
         window.speechSynthesis?.cancel();
@@ -1034,7 +1075,7 @@ function Coach({ tid, onClose }) {
     const nw = prog >= 1 ? words.length : Math.max(1, Math.ceil(prog * words.length));
     const shown = words.slice(0, nw).join(" ");
     const low = !!rect && rect.top + rect.height / 2 > window.innerHeight / 2;
-    return (_jsxs("div", { "data-testid": "coach", className: "pointer-events-none fixed inset-0 z-[90]", children: [rect && (_jsx("div", { "data-testid": "coach-outline", "data-visible": vis ? "1" : "0", className: "td-glow absolute rounded-xl border-[3px] transition-[opacity,left,top,width,height] duration-200", style: { left: rect.left - 5, top: rect.top - 5, width: rect.width + 10, height: rect.height + 10, borderColor: c, opacity: vis ? 1 : 0, ["--c"]: c }, children: _jsx("span", { "data-testid": "coach-num", style: { background: c }, className: "absolute -left-3 -top-3 flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold text-white shadow-lg", children: i + 1 }) })), _jsxs("div", { role: "dialog", "aria-label": t("tut_title"), className: `td-up pointer-events-auto absolute inset-x-3 mx-auto max-w-xs ${low ? "top-2" : "bottom-2"} rounded-xl bg-white/95 p-2.5 shadow-xl ring-2 md:inset-x-auto md:right-4 md:mx-0 md:w-64`, style: { ["--tw-ring-color"]: c }, children: [_jsxs("div", { className: "mb-1 flex items-center justify-between gap-2", children: [_jsxs("p", { className: "truncate text-[11px] font-semibold text-slate-500", children: [t("tut_title"), " \u00B7 ", i + 1, "/", steps.length] }), _jsxs("button", { type: "button", "data-testid": "tut-close", onClick: onClose, className: "shrink-0 rounded-md px-1.5 py-0.5 text-[11px] font-semibold text-slate-500 hover:bg-slate-100", children: [t("tut_skip"), " \u2715"] })] }), _jsxs("p", { "data-testid": "tut-text", "data-full": text, className: "min-h-[2.4rem] text-[13px] leading-snug text-[#1a213e]", children: [shown, _jsx("span", { className: "td-caret" })] }), _jsx("div", { className: "mt-1.5 h-1 overflow-hidden rounded-full bg-slate-100", children: _jsx("div", { className: "h-full rounded-full", style: { width: `${Math.round(prog * 100)}%`, background: c } }) }), _jsxs("div", { className: "mt-2 flex items-center justify-between gap-1", children: [_jsx("button", { type: "button", "data-testid": "tut-prev", onClick: () => go(i - 1), disabled: i === 0, className: "rounded-md px-2 py-1 text-xs font-semibold text-[#4f52e1] ring-1 ring-indigo-200 disabled:opacity-40", children: "\u2039" }), _jsx("button", { type: "button", "data-testid": "tut-voice", onClick: toggleVoice, "aria-pressed": voice, className: `rounded-md px-2 py-1 text-xs font-semibold ring-1 ${voice ? "bg-orange-50 text-[#f47b3c] ring-orange-200" : "bg-slate-100 text-slate-500 ring-slate-200"}`, children: voice ? "🔊" : "🔇" }), _jsx("button", { type: "button", "data-testid": "tut-play", onClick: () => { if (fin) {
+    return (_jsxs("div", { "data-testid": "coach", className: "pointer-events-none fixed inset-0 z-[90]", children: [rect && (_jsx("div", { "data-testid": "coach-outline", "data-visible": vis ? "1" : "0", className: "td-glow absolute rounded-xl border-[3px] transition-[opacity,left,top,width,height] duration-200", style: { left: rect.left - 5, top: rect.top - 5, width: rect.width + 10, height: rect.height + 10, borderColor: c, opacity: vis ? 1 : 0, ["--c"]: c }, children: _jsx("span", { "data-testid": "coach-num", style: { background: c }, className: "absolute -left-3 -top-3 flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold text-white shadow-lg", children: i + 1 }) })), _jsxs("div", { role: "dialog", "aria-label": t("tut_title"), className: `td-up pointer-events-auto absolute inset-x-3 mx-auto max-w-xs ${low ? "top-2" : "bottom-2"} rounded-xl bg-white/95 p-2.5 shadow-xl ring-2 md:inset-x-auto md:right-4 md:mx-0 md:w-64`, style: { ["--tw-ring-color"]: c }, children: [_jsxs("div", { className: "mb-1 flex items-center justify-between gap-2", children: [_jsxs("p", { className: "truncate text-[11px] font-semibold text-slate-500", children: [t("tut_title"), " \u00B7 ", i + 1, "/", steps.length] }), _jsxs("button", { type: "button", "data-testid": "tut-close", onClick: onClose, className: "shrink-0 rounded-md px-1.5 py-0.5 text-[11px] font-semibold text-slate-500 hover:bg-slate-100", children: [t("tut_skip"), " \u2715"] })] }), blocked && voice && _jsxs("button", { type: "button", "data-testid": "tut-tap", onClick: () => { setBlocked(false); setKick((k) => k + 1); }, className: "mb-1 w-full rounded-md bg-orange-50 px-2 py-1 text-[11px] font-semibold text-[#f47b3c] ring-1 ring-orange-200", children: ["\uD83D\uDD0A ", t("tut_tap")] }), _jsxs("p", { "data-testid": "tut-text", "data-full": text, className: "min-h-[2.4rem] text-[13px] leading-snug text-[#1a213e]", children: [shown, _jsx("span", { className: "td-caret" })] }), _jsx("div", { className: "mt-1.5 h-1 overflow-hidden rounded-full bg-slate-100", children: _jsx("div", { className: "h-full rounded-full", style: { width: `${Math.round(prog * 100)}%`, background: c } }) }), _jsxs("div", { className: "mt-2 flex items-center justify-between gap-1", children: [_jsx("button", { type: "button", "data-testid": "tut-prev", onClick: () => go(i - 1), disabled: i === 0, className: "rounded-md px-2 py-1 text-xs font-semibold text-[#4f52e1] ring-1 ring-indigo-200 disabled:opacity-40", children: "\u2039" }), _jsx("button", { type: "button", "data-testid": "tut-voice", onClick: toggleVoice, "aria-pressed": voice, className: `rounded-md px-2 py-1 text-xs font-semibold ring-1 ${voice ? "bg-orange-50 text-[#f47b3c] ring-orange-200" : "bg-slate-100 text-slate-500 ring-slate-200"}`, children: voice ? "🔊" : "🔇" }), _jsx("button", { type: "button", "data-testid": "tut-play", onClick: () => { if (fin) {
                                     go(0);
                                     setPlaying(true);
                                 }
@@ -1266,7 +1307,8 @@ const CFG = (window.APP_CONFIG ?? {});
 const API = CFG.API_URL;
 const APIKEY = CFG.ANON_KEY || undefined;
 const TOKEN_KEY = { student: "sp_student", staff: "sp_staff" };
-const tokenStore = (r) => (r === "student" ? localStorage : sessionStorage);
+// everyone stays signed in (on this browser) until they press Logout
+const tokenStore = (_r) => localStorage;
 const trL = (k) => { let l = "hi"; try {
     l = localStorage.getItem("sp_lang") || "hi";
 }
@@ -1571,7 +1613,15 @@ function TicketThread({ id, role, isAdmin, onBack, onChanged }) {
             notify(x.message, "err");
         }
     };
+    const gone = !!err && err === t("err_notfound");
+    useEffect(() => { if (gone) {
+        notify(t("tk_gone"), "err");
+        onChanged();
+        onBack();
+    } }, [gone]);
     if (loading && !data)
+        return _jsx(Spinner, {});
+    if (gone)
         return _jsx(Spinner, {});
     if (err)
         return _jsx(ErrorBox, { msg: err, retry: reload });
@@ -1616,7 +1666,18 @@ function HelpTab({ role }) {
     return (_jsxs(_Fragment, { children: [_jsx(ContactCard, {}), _jsxs(Btn, { "data-tut": "new-req", onClick: () => setForm(true), children: [_jsx(Plus, { className: "h-4 w-4" }), t("new_req")] }), !(data?.tickets ?? []).length ? _jsx(Empty, { text: t("no_tickets") }) : data.tickets.map((k) => (_jsx("button", { onClick: () => setOpen(k.id), className: "block w-full text-left", children: _jsxs(Card, { className: "hover:ring-indigo-300", children: [_jsxs("div", { className: "mb-1 flex flex-wrap items-center gap-2", children: [_jsxs(Chip, { tone: "slate", children: ["#", k.ticket_no] }), _jsx(Chip, { tone: TK_TONE[k.status], children: t("s_" + k.status) }), _jsx(Chip, { tone: "slate", children: t("c_" + k.category) })] }), _jsx("p", { className: "font-semibold text-[#1a213e]", children: k.subject }), _jsx("p", { className: "text-xs text-slate-500", children: fmtTs(k.updated_at) })] }) }, k.id))), form && (_jsx(Modal, { title: t("new_req"), onClose: () => setForm(false), children: _jsxs("form", { onSubmit: create, className: "space-y-4", children: [_jsx(Field, { label: t("category"), children: _jsx("select", { className: inp, value: f.category, onChange: (e) => setF({ ...f, category: e.target.value }), children: TK_CATS.map((c) => _jsx("option", { value: c, children: t("c_" + c) }, c)) }) }), _jsx(Field, { label: t("subject"), children: _jsx("input", { className: inp, value: f.subject, maxLength: 150, minLength: 3, required: true, onChange: (e) => setF({ ...f, subject: e.target.value }) }) }), _jsxs(Field, { label: t("description"), children: [_jsx("textarea", { className: inp, rows: 5, maxLength: 4000, required: true, value: f.description, onChange: (e) => setF({ ...f, description: e.target.value }) }), _jsx(LinkHint, {})] }), _jsx(Err, { msg: fe }), _jsx(Btn, { type: "submit", busy: busy, className: "w-full", children: t("submit") })] }) }))] }));
 }
 const FileChoose = () => { const { t } = useT(); return _jsx(_Fragment, { children: t("choose_file") }); };
-const Err = ({ msg }) => (msg ? _jsx("div", { className: "rounded-xl bg-red-50 p-3 text-sm text-red-700", children: msg }) : null);
+const Err = ({ msg, k }) => {
+    const { t, lang } = useT();
+    const seen = useRef({ msg, lang });
+    if (seen.current.msg !== msg)
+        seen.current = { msg, lang };
+    const shown = k ? t(k) : msg;
+    if (!shown)
+        return null;
+    if (!k && seen.current.lang !== lang)
+        return null; // a message written in the old language is never left on screen
+    return _jsx("div", { className: "rounded-xl bg-red-50 p-3 text-sm text-red-700", children: shown });
+};
 /* ====================== v4: links, screenshots, doubts ====================== */
 const URL_RE = /((?:https?:\/\/|www\.)[^\s<>"'`]+)/gi;
 // Turns any http(s) / www. address inside plain text into a safe clickable link (only http/https are ever linked).
@@ -1944,12 +2005,13 @@ function BulkModal({ defaultClass, onClose, onDone }) {
 function ChangePassword({ role, forced, onDone }) {
     const { t } = useT();
     const [o, setO] = useState(""), [n, setN] = useState(""), [c, setC] = useState("");
-    const [busy, setBusy] = useState(false), [err, setErr] = useState("");
+    const [busy, setBusy] = useState(false), [err, setErr] = useState(""), [ek, setEk] = useState("");
     const go = async (e) => {
         e.preventDefault();
         setErr("");
+        setEk("");
         if (n !== c)
-            return setErr(t("pw_mismatch"));
+            return setEk("pw_mismatch");
         setBusy(true);
         try {
             const r = await api("change_password", { old_password: forced ? "" : o, new_password: n }, role);
@@ -1967,7 +2029,7 @@ function ChangePassword({ role, forced, onDone }) {
             setBusy(false);
         }
     };
-    const form = (_jsxs("form", { onSubmit: go, className: "space-y-4", children: [forced && _jsx("p", { className: "rounded-xl bg-amber-50 p-3 text-sm text-amber-800", children: t("must_change") }), !forced && _jsx(Field, { label: t("old_pw"), children: _jsx("input", { type: "password", className: inp, value: o, onChange: (e) => setO(e.target.value), autoComplete: "current-password", required: true }) }), _jsx(Field, { label: t("new_pw"), children: _jsx("input", { type: "password", className: inp, value: n, onChange: (e) => setN(e.target.value), autoComplete: "new-password", required: true, minLength: 8 }) }), _jsx(Field, { label: t("confirm_pw"), children: _jsx("input", { type: "password", className: inp, value: c, onChange: (e) => setC(e.target.value), autoComplete: "new-password", required: true }) }), _jsx(Err, { msg: err }), _jsxs(Btn, { type: "submit", busy: busy, className: "w-full", children: [_jsx(KeyRound, { className: "h-4 w-4" }), t("change_pw")] })] }));
+    const form = (_jsxs("form", { onSubmit: go, className: "space-y-4", children: [forced && _jsx("p", { className: "rounded-xl bg-amber-50 p-3 text-sm text-amber-800", children: t("must_change") }), !forced && _jsx(Field, { label: t("old_pw"), children: _jsx("input", { type: "password", className: inp, value: o, onChange: (e) => setO(e.target.value), autoComplete: "current-password", required: true }) }), _jsx(Field, { label: t("new_pw"), children: _jsx("input", { type: "password", className: inp, value: n, onChange: (e) => setN(e.target.value), autoComplete: "new-password", required: true, minLength: 8 }) }), _jsx(Field, { label: t("confirm_pw"), children: _jsx("input", { type: "password", className: inp, value: c, onChange: (e) => setC(e.target.value), autoComplete: "new-password", required: true }) }), _jsx(Err, { msg: err, k: ek }), _jsxs(Btn, { type: "submit", busy: busy, className: "w-full", children: [_jsx(KeyRound, { className: "h-4 w-4" }), t("change_pw")] })] }));
     return forced ? _jsx(AuthShell, { title: t("change_pw"), children: form }) : _jsx(Card, { className: "max-w-md", children: form });
 }
 /* ============================== STUDENT PORTAL ============================== */
@@ -2194,7 +2256,7 @@ function StaffApp({ portal }) {
     const [me, setMe] = useState(null), [boot, setBoot] = useState(true), [setup, setSetup] = useState(false);
     const load = useCallback(async () => {
         try {
-            if (sessionStorage.getItem(TOKEN_KEY.staff))
+            if (localStorage.getItem(TOKEN_KEY.staff))
                 setMe((await api("staff_me")).staff);
             else if (portal === "admin")
                 setSetup((await api("setup_status")).needsSetup);
@@ -2203,7 +2265,10 @@ function StaffApp({ portal }) {
         setBoot(false);
     }, [portal]);
     useEffect(() => { load(); }, [load]);
-    const logout = async () => { await pushOff("staff"); sessionStorage.removeItem(TOKEN_KEY.staff); location.reload(); };
+    const logout = async () => { await pushOff("staff"); localStorage.removeItem(TOKEN_KEY.staff); try {
+        sessionStorage.removeItem(TOKEN_KEY.staff);
+    }
+    catch { /* ignore */ } location.reload(); };
     useEffect(() => { if (me?.role === "school_admin")
         applyBrand("schooladmin"); }, [me]);
     if (boot)
@@ -2224,7 +2289,7 @@ function StaffLogin({ portal, onDone }) {
         setErr("");
         try {
             const r = await api("login_staff", { username: u, password: p });
-            sessionStorage.setItem(TOKEN_KEY.staff, r.token);
+            localStorage.setItem(TOKEN_KEY.staff, r.token);
             onDone();
         }
         catch (x) {
@@ -2282,6 +2347,8 @@ function StaffShell({ me, portal, logout }) {
     const [page, setPage] = useState("dashboard"), [menu, setMenu] = useState(false), [pre, setPre] = useState(null), [legalOk, setLegalOk] = useState(false), [nk, setNk] = useState(0);
     const isAdmin = me.role === "admin";
     const sc = useLoad(() => api("my_classes"), []);
+    useEffect(() => { if (page === "dashboard" || page === "schools")
+        sc.reload(); }, [page]); // schools added elsewhere show up without a browser reload
     const nav = [
         ["dashboard", LayoutDashboard, t("dashboard")], ["activities", ClipboardList, t("activities")], ["leaves", CalendarDays, t("leaves")],
         ["submissions", ImageIcon, t("submissions")], ["doubts", MessageSquare, t("doubts")], ["students", Users, t("students")], ["schools", Building2, isAdmin ? t("schools_classes") : t("my_classes_nav")],
@@ -2917,6 +2984,7 @@ function BackupPage() {
         setRb(true);
         try {
             await api("factory_reset", f);
+            localStorage.removeItem(TOKEN_KEY.staff);
             sessionStorage.removeItem(TOKEN_KEY.staff);
             localStorage.removeItem(TOKEN_KEY.student);
             notify(t("reset_ok"));
